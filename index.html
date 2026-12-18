@@ -160,14 +160,17 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   .pi b{display:block}
   .ph{margin:8px 0 0;max-width:320px}.ph img{width:100%;border-radius:10px;display:block}.ph figcaption{font-size:12px;color:var(--mut);margin-top:4px}
   .m .ph{max-width:100%}
-  .port{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(#3b4d6b,#8ea0b8);display:flex;align-items:flex-end;justify-content:center;margin:8px 0;transition:background 1s}
-  .port.sun{background:linear-gradient(#f0b46a,#f7e2b8)}.port.dusk{background:linear-gradient(#41365a,#c27a63)}.port.night{background:linear-gradient(#0d1020,#26304d)}
-  .fig{width:96px;animation:breath 4s ease-in-out infinite;transform-origin:50% 100%}@keyframes breath{50%{transform:scale(1.015,1.025)}}
-  .hair{animation:hair 3s ease-in-out infinite;transform-origin:75px 40px}@keyframes hair{50%{transform:rotate(2deg)}}
+  .port{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(#3b4d6b,#8ea0b8) center/cover;margin:8px 0}
+  .port::after{content:'';position:absolute;inset:0;pointer-events:none;background:transparent;transition:background 1s}
+  .port.dusk::after{background:#c2410c33}.port.night::after{background:#070a18aa}
+  .pcred{position:absolute;right:8px;bottom:6px;z-index:2;font-size:11px;color:#fffc;text-decoration:none;background:#0006;border-radius:6px;padding:1px 6px}
+  .pcred:empty{display:none}
+  .pill,.zz,#wx{z-index:2}#wx{position:absolute;inset:0;pointer-events:none}
+  .port.sun:not(.photo){background:linear-gradient(#f0b46a,#f7e2b8)}.port.dusk:not(.photo){background:linear-gradient(#41365a,#c27a63)}.port.night:not(.photo){background:linear-gradient(#0d1020,#26304d)}
   .pill{position:absolute;left:10px;top:10px;right:10px;width:max-content;max-width:calc(100% - 20px);background:#0009;color:#fff;font-size:13px;border-radius:99px;padding:4px 10px;display:flex;gap:6px;align-items:center}
   .pill .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #4ade8099}70%{box-shadow:0 0 0 8px #4ade8000}}
   .port.busy .dot{background:#fbbf24;animation:none}.port.zzz .dot{background:#94a3b8;animation:none}
-  .zz{position:absolute;right:30%;top:42px;color:#fff;font-weight:700;opacity:0}.port.zzz .zz{animation:zz 2.4s ease-in-out infinite}
+  .zz{position:absolute;right:42%;top:50px;font-size:20px;color:#fff;font-weight:700;opacity:0}.port.zzz .zz{animation:zz 2.4s ease-in-out infinite}
   @keyframes zz{0%{opacity:0;transform:translate(0,10px)}40%{opacity:1}100%{opacity:0;transform:translate(16px,-24px)}}
   .flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}@keyframes fall{to{transform:translate(20px,170px)}}
   .drop{position:absolute;top:-14px;width:2px;height:12px;background:#dbeafe;opacity:.7;animation:rain linear infinite}@keyframes rain{to{transform:translate(-14px,180px)}}
@@ -252,8 +255,7 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
     <div id="t-chat">
       <div class="row mut"><span>Quan hệ</span><select id="rel" style="width:auto"><option>Người quen</option><option>Bạn bè</option><option>Hẹn hò</option><option>Phức tạp</option><option>Kết hôn</option></select><span>Thân thiết</span><input id="close" type="number" min="0" max="100" value="20" style="width:80px"></div>
       <div class="port" id="port"><div class="pill"><span class="dot"></span><span id="pTxt"></span></div>
-        <svg class="fig" viewBox="0 0 150 210" aria-hidden="true"><path class="hair" d="M48 40c0-24 54-24 54 0 4 12 2 26-4 32-8-6-38-6-46 0-6-6-8-20-4-32Z" fill="#141210"/><path d="M58 70h34v16H58z" fill="#2a2420"/><path d="M20 210c4-70 26-120 55-124 29 4 51 54 55 124Z" fill="#141210"/><path d="M30 120c10-10 25-16 45-16s35 6 45 16" stroke="#2f2925" stroke-width="3" fill="none"/></svg>
-        <span class="zz">z z z</span><div id="wx"></div></div>
+        <span class="zz">z z z</span><div id="wx"></div><a class="pcred" id="pCred" target="_blank" rel="noopener"></a></div>
       <div id="scBar"></div>
       <div class="msgs" id="msgs"></div>
       <div class="chips" id="cActs"></div>
@@ -907,14 +909,16 @@ $('#cActs').onclick=e=>{const b=e.target.closest('.chip');if(!b||!C)return;
 
 /* lịch trình, trạng thái, giờ ngủ */
 async function ensureDay(force){if(!C||dayBusy||(!force&&chat.day?.date===today()))return;dayBusy=true;$('#dMsg').textContent='Đang tạo lịch…';
-  try{const{text}=await gemini({system:sysChar(),json:true,temp:1,contents:[{role:'user',parts:[{text:`Tạo lịch sinh hoạt 24 giờ hôm nay (${today()}) của ${C.name}, đúng tính cách, nghề nghiệp và thời đại trong truyện. Trả JSON {"thoi_tiet":"ngắn","tam_trang":"ngắn","lich":[{"tu":"HH:MM","den":"HH:MM","viec":"","o_dau":"","trang_thai":"ranh|ban|ngu|vang"}]}. 8-14 mục nối liền phủ đủ 24 giờ, có giờ ngủ.`}]}]});
+  try{const{text}=await gemini({system:sysChar(),json:true,temp:1,contents:[{role:'user',parts:[{text:`Tạo lịch sinh hoạt 24 giờ hôm nay (${today()}) của ${C.name}, đúng tính cách, nghề nghiệp và thời đại trong truyện. Trả JSON {"thoi_tiet":"ngắn","tam_trang":"ngắn","lich":[{"tu":"HH:MM","den":"HH:MM","viec":"","o_dau":"","anh":"từ khóa tiếng Anh 3-5 từ tìm ảnh thật của NƠI đó, không có người, hợp thời đại","trang_thai":"ranh|ban|ngu|vang"}]}. 8-14 mục nối liền phủ đủ 24 giờ, có giờ ngủ.`}]}]});
     const d=parseJSON(text);d.date=today();chat.day=d;await saveChat();$('#dMsg').textContent=''}catch(e){$('#dMsg').textContent=e.message}finally{dayBusy=false}renderDay();renderLive()}
 $('#dGen').onclick=()=>ensureDay(true);
 let wxKey='';
 function renderPort(){const port=$('#port');if(!port)return;if(!C){port.hidden=true;return}port.hidden=false;const s=nowSlot(),d=chat.day,hr=new Date().getHours(),sl=asleep();
   $('#pTxt').textContent=s?`${ST[s.trang_thai]||s.trang_thai} · ${s.viec}${s.o_dau?' · '+s.o_dau:''}${d?.thoi_tiet?' · '+d.thoi_tiet:''}`:C.name;
   const w=String(d?.thoi_tiet||'').toLowerCase(),wx=/tuyết|snow|giá rét/.test(w)?'snow':/mưa|rain|dông|bão/.test(w)?'rain':/nắng|quang|trong xanh|sun/.test(w)&&hr>=6&&hr<18?'sun':'';
-  port.className='port'+(sl||hr<5||hr>=21?' night':hr>=17?' dusk':wx==='sun'?' sun':'')+(sl?' zzz':/ban|vang/.test(s?.trang_thai||'')?' busy':'');
+  if(s&&s.anh&&!s.q)s.q=s.anh;const ph=s?.img;port.style.backgroundImage=ph?`url("${String(ph.thumb).replace(/"/g,'%22')}")`:'';const cr=$('#pCred');cr.textContent=ph?'Ảnh: '+ph.credit:'';if(ph)cr.href=ph.link;else cr.removeAttribute('href');
+  if(s&&s.q&&!ph&&!s.imgErr){const who=C;hydrate([s],saveChat,()=>{if(C===who)renderPort()})}
+  port.className='port'+(ph?' photo':'')+(sl||hr<5||hr>=21?' night':hr>=17?' dusk':wx==='sun'?' sun':'')+(sl?' zzz':/ban|vang/.test(s?.trang_thai||'')?' busy':'');
   if(wx!==wxKey){wxKey=wx;const box=$('#wx');box.innerHTML='';if(wx==='sun')box.innerHTML='<div class="glow"></div>';else if(wx)for(let i=0;i<(wx==='snow'?26:40);i++){const f=document.createElement('i');f.className=wx==='snow'?'flake':'drop';f.style.left=Math.random()*100+'%';f.style.animationDuration=(wx==='snow'?4+Math.random()*5:.6+Math.random()*.5)+'s';f.style.animationDelay=-Math.random()*6+'s';if(wx==='snow'){const z=2+Math.random()*4;f.style.width=f.style.height=z+'px'}box.appendChild(f)}}}
 function renderLive(){renderPort();if(!C){$('#live').textContent='';return}const s=nowSlot(),d=chat.day;
   $('#live').textContent=s?`${ST[s.trang_thai]||s.trang_thai} · ${s.viec}${s.o_dau?' · '+s.o_dau:''}${d?.thoi_tiet?' · '+d.thoi_tiet:''}${d?.tam_trang?' · tâm trạng '+d.tam_trang:''}`:'Chưa có lịch hôm nay'}
