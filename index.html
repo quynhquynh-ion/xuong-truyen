@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif:wght@400;600&family=Lora:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif:wght@400;600&family=Lora:wght@400;600&family=Noto+Sans:wght@400;600&family=Pangolin&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#171512);--card:light-dark(#fff,#211e1a);--ink:light-dark(#1d1b19,#ece6dc);--mut:light-dark(#6d665c,#a39a8c);--line:light-dark(#e3ddd3,#36312b);--acc:#c2410c;--acc2:light-dark(#fde6d8,#3b2516);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171)}
 *{box-sizing:border-box;min-width:0}
@@ -72,6 +72,24 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   .chip.on{background:var(--acc2);border-color:var(--acc);color:var(--ink)}
   .bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
   @media(max-width:760px){.bar{bottom:58px}}
+  .masc{display:flex;gap:12px;align-items:flex-end;margin:12px 0 0}
+  .duo{display:flex;align-items:flex-end;gap:2px;height:78px;position:relative;flex:none}
+  .muc{width:54px;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
+  .lid{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+  .pen,.drip{opacity:0}.pen{transform-box:fill-box;transform-origin:0 100%}
+  .writing .muc{animation:bob .5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px) rotate(-4deg)}}
+  .writing .pen{opacity:1;animation:scrib .25s linear infinite alternate}@keyframes scrib{to{transform:rotate(12deg)}}
+  .writing .drip{opacity:1;animation:drip 1s ease-in infinite}@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(20px);opacity:0}}
+  .done .muc{animation:jump .6s cubic-bezier(.3,1.6,.6,1) 3}@keyframes jump{50%{transform:translateY(-18px) scale(1.06,.94)}}
+  .splat{position:absolute;left:22px;bottom:20px;pointer-events:none}.splat i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:0}
+  .done .splat i{animation:splat .9s ease-out forwards}@keyframes splat{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+  .soi{width:42px;opacity:.25;transform:translateX(6px);transition:.4s}.reviewing .soi,.done .soi{opacity:1;transform:none}
+  .reviewing .soi{animation:scan 1.6s ease-in-out infinite}@keyframes scan{0%,100%{transform:rotate(-8deg)}50%{transform:translateX(-8px) rotate(6deg)}}
+  .reviewing .pupil{animation:look 1.6s ease-in-out infinite}@keyframes look{50%{transform:translateX(-4px)}}
+  .bub{position:relative;flex:1;background:var(--acc2);border-radius:14px;padding:9px 13px;font-size:15px;margin-bottom:8px}
+  .bub::before{content:'';position:absolute;left:-7px;bottom:14px;border:7px solid transparent;border-right-color:var(--acc2);border-left:0}
+  .bub.popin{animation:pop .35s ease}@keyframes pop{from{transform:scale(.9);opacity:.3}}
   #status{font-size:14px;color:var(--mut);text-align:end}
   .edit{border-top:1px solid var(--line);padding:12px 0}
   .old{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;font-family:Literata,serif}
@@ -86,6 +104,15 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
         <button id="goLock">Giữ nguyên đoạn đã chọn</button><button id="goCopy">Copy chương</button><button id="goTxt">Tải về .txt</button><button id="chRen">Đổi tên chương</button><button id="chDel">Xóa chương</button>
       </div></details>
     </div>
+    <div class="masc idle" id="masc"><div class="duo">
+      <svg class="muc" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4C38 30 12 52 12 78a38 38 0 0 0 76 0C88 52 62 30 50 4Z" fill="#1d1b19"/>
+        <ellipse cx="38" cy="74" rx="9" ry="11" fill="#fff"/><ellipse cx="62" cy="74" rx="9" ry="11" fill="#fff"/><circle cx="40" cy="77" r="4.5" fill="#1d1b19"/><circle cx="64" cy="77" r="4.5" fill="#1d1b19"/>
+        <rect class="lid" x="28" y="62" width="20" height="24" rx="9" fill="#1d1b19"/><rect class="lid" x="52" y="62" width="20" height="24" rx="9" fill="#1d1b19"/>
+        <path d="M42 96q8 6 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="pen"><rect x="76" y="56" width="6" height="34" rx="2" fill="#c2410c" transform="rotate(30 79 73)"/><path d="M86 88l-6 10 2-11z" fill="#1d1b19"/></g><circle class="drip" cx="50" cy="112" r="3.5" fill="#1d1b19"/></svg>
+      <div class="splat"><i style="--x:-40px;--y:-30px"></i><i style="--x:36px;--y:-40px"></i><i style="--x:-18px;--y:-52px"></i><i style="--x:48px;--y:-6px"></i><i style="--x:-50px;--y:4px"></i></div>
+      <svg class="soi" viewBox="0 0 80 110" aria-hidden="true"><rect x="34" y="64" width="11" height="40" rx="5" fill="#8a5a2b" transform="rotate(-18 40 84)"/><circle cx="40" cy="38" r="30" fill="#c8e4ef" stroke="#1d1b19" stroke-width="6"/><circle cx="40" cy="38" r="12" fill="#fff"/><circle class="pupil" cx="40" cy="39" r="6" fill="#1d1b19"/><path d="M22 24q6-8 14-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg>
+    </div><div class="bub" id="mSay"><b>Mực:</b> Gõ yêu cầu rồi bấm Viết nhé, mình chờ đây.</div></div>
     <details class="fold" id="reqBox"><summary>Yêu cầu cho chương <span class="mut" id="reqSum"></span></summary>
       <textarea id="ask" rows="3" placeholder="Cốt truyện chương này, cảnh cần có… Ví dụ: Cố Dịch lần đầu ra chiến trường."></textarea>
       <div class="chips" id="chips"></div>
@@ -93,7 +120,7 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
         <div class="row"><input id="chipName" placeholder="Tên nút" style="flex:1 1 120px"><input id="chipText" placeholder="Nội dung nhắc" style="flex:2 1 180px"><button id="chipAdd">Thêm</button></div>
         <div id="chipMan"></div><button class="ghost" id="chipReset" style="min-height:36px">Khôi phục bộ nút mặc định</button></details>
     </details>
-    <div class="row" style="justify-content:space-between;margin:12px 0 6px"><span class="mut" id="wc"></span><span id="status"></span></div>
+    <div class="row" style="justify-content:space-between;margin:12px 0 6px"><span class="mut" id="wc"></span><span id="status" hidden></span></div>
     <textarea id="txt" placeholder="Chương trống. Bấm Viết để Gemini bắt đầu."></textarea>
     <div class="bar">
       <button class="pri" id="goWrite" style="flex:1">Viết</button>
@@ -133,6 +160,43 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   .pi b{display:block}
   .ph{margin:8px 0 0;max-width:320px}.ph img{width:100%;border-radius:10px;display:block}.ph figcaption{font-size:12px;color:var(--mut);margin-top:4px}
   .m .ph{max-width:100%}
+  .port{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(#3b4d6b,#8ea0b8);display:flex;align-items:flex-end;justify-content:center;margin:8px 0;transition:background 1s}
+  .port.sun{background:linear-gradient(#f0b46a,#f7e2b8)}.port.dusk{background:linear-gradient(#41365a,#c27a63)}.port.night{background:linear-gradient(#0d1020,#26304d)}
+  .fig{width:96px;animation:breath 4s ease-in-out infinite;transform-origin:50% 100%}@keyframes breath{50%{transform:scale(1.015,1.025)}}
+  .hair{animation:hair 3s ease-in-out infinite;transform-origin:75px 40px}@keyframes hair{50%{transform:rotate(2deg)}}
+  .pill{position:absolute;left:10px;top:10px;right:10px;width:max-content;max-width:calc(100% - 20px);background:#0009;color:#fff;font-size:13px;border-radius:99px;padding:4px 10px;display:flex;gap:6px;align-items:center}
+  .pill .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #4ade8099}70%{box-shadow:0 0 0 8px #4ade8000}}
+  .port.busy .dot{background:#fbbf24;animation:none}.port.zzz .dot{background:#94a3b8;animation:none}
+  .zz{position:absolute;right:30%;top:42px;color:#fff;font-weight:700;opacity:0}.port.zzz .zz{animation:zz 2.4s ease-in-out infinite}
+  @keyframes zz{0%{opacity:0;transform:translate(0,10px)}40%{opacity:1}100%{opacity:0;transform:translate(16px,-24px)}}
+  .flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}@keyframes fall{to{transform:translate(20px,170px)}}
+  .drop{position:absolute;top:-14px;width:2px;height:12px;background:#dbeafe;opacity:.7;animation:rain linear infinite}@keyframes rain{to{transform:translate(-14px,180px)}}
+  .glow{position:absolute;right:16%;top:18px;width:44px;height:44px;border-radius:50%;background:#fff6d6;box-shadow:0 0 30px 12px #fff3c4aa;animation:glow 5s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.08)}}
+  .m.typing{display:flex;gap:4px;padding:12px 14px;width:max-content}.m.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:ty 1s infinite}
+  .m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}@keyframes ty{30%{transform:translateY(-5px);opacity:.5}}
+  .msgs .m:last-child{animation:slide .35s ease both}@keyframes slide{from{opacity:0;transform:translateY(10px)}}
+  .lockmsg{display:flex;gap:8px;align-items:center;border-style:dashed}.lockmsg svg{width:22px;flex:none}
+  .shk{transform-box:fill-box;transform-origin:0 100%;animation:unl .5s .4s cubic-bezier(.3,1.6,.6,1) forwards}@keyframes unl{to{transform:translateY(-3px) rotate(-30deg)}}
+  .book{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:10px 0 0;perspective:1600px;filter:drop-shadow(0 10px 16px #0002)}
+  .page{min-height:260px;background:#fffdf7;padding:18px 18px 14px;color:#1d1b19;background-image:repeating-linear-gradient(transparent 0 31px,#e9e2d3 31px 32px);background-position:0 48px}
+  .page.l{border-radius:14px 0 0 14px;border-right:1px solid #e3d9c4}.page.r{border-radius:0 14px 14px 0}
+  .book.cotrang .page{background-color:#f3e6c8;background-image:repeating-linear-gradient(90deg,transparent 0 37px,#e2d0a6 37px 38px)}
+  .book.codai .page{background:#c9a27a radial-gradient(#d8b48c 1px,transparent 1.5px) 0 0/9px 9px;color:#2b1a0e}
+  .page .date{font-size:13px;color:#6d665c;margin-bottom:6px}
+  .hand{font:21px/32px "Pangolin",cursive;color:#27406b;white-space:pre-wrap}.hand2{font:25px/32px "Dancing Script",cursive;color:#6b2a14;white-space:pre-wrap}
+  .book.codai .hand,.book.codai .hand2{color:#2b1a0e}
+  .flip{position:absolute;right:0;top:0;width:50%;height:100%;transform-origin:0 50%;background:#fffdf7;border-radius:0 14px 14px 0;backface-visibility:hidden;visibility:hidden;box-shadow:inset 12px 0 18px -12px #0003}
+  .flip.go{visibility:visible;animation:flip .8s ease-in-out forwards}@keyframes flip{to{transform:rotateY(-180deg)}}
+  .dotnew::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-inline-start:6px;vertical-align:middle}
+  @media(max-width:600px){.book{grid-template-columns:1fr}.page.l{border-radius:14px 14px 0 0;border-right:0;border-bottom:1px solid #e3d9c4}.page.r{border-radius:0 0 14px 14px}.flip{display:none}}
+  .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+  .actc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:12px 14px;min-height:96px}
+  .actc .mut{font-size:13px;font-weight:400}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px}
+  .opt{display:flex;flex-direction:column;gap:6px}.opt .ph{max-width:100%}
+  .scene{justify-content:space-between;background:var(--acc2);border-radius:10px;padding:4px 4px 4px 12px;margin:6px 0;font-size:14px}
+  .m.sc{background:none;border-style:dashed;font-family:var(--rf,Literata),serif;max-width:100%}
+  .tl{border-inline-start:3px solid var(--acc);padding:2px 0 2px 12px;margin:10px 0}
   .pi.now{background:var(--acc2);border-radius:8px;padding-inline:8px}
   .live{font-size:14px;color:var(--mut);margin:6px 0 0}
   </style>
@@ -170,11 +234,27 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
 
   <section id="v-char" hidden>
     <div class="row"><select id="cSel" style="flex:1"></select></div>
-    <p class="live" id="live"></p>
-    <div class="tabs" id="cTabs" style="overflow:visible;flex-wrap:wrap"><button data-t="chat" class="on">Trò chuyện</button><button data-t="phone">Điện thoại</button><button data-t="world">Tin đồn</button><button data-t="group">Nhóm</button>
-      <details class="menu"><summary style="min-height:38px;font-size:14px;padding:0 12px;letter-spacing:0">Thêm ▾</summary><div class="pop"><button data-t="day">Lịch trình</button><button data-t="money">Chi tiêu chung</button><button data-t="room">Phòng</button><button data-t="inbox">Thông báo</button><button data-t="mem">Kỷ niệm</button></div></details></div>
+    <p class="live" id="live" hidden></p>
+    <div class="tabs" id="cTabs" style="overflow:visible;flex-wrap:wrap"><button data-t="chat" class="on">Trò chuyện</button><button data-t="act">Hoạt động</button><button data-t="jr">Nhật ký</button><button data-t="phone">Điện thoại</button>
+      <details class="menu"><summary style="min-height:38px;font-size:14px;padding:0 12px;letter-spacing:0">Thêm ▾</summary><div class="pop"><button data-t="world">Tin đồn</button><button data-t="group">Nhóm</button><button data-t="day">Lịch trình</button><button data-t="money">Chi tiêu chung</button><button data-t="room">Phòng</button><button data-t="inbox">Thông báo</button><button data-t="mem">Kỷ niệm</button></div></details></div>
+    <div id="t-jr" hidden>
+      <p class="mut" id="jrHint"></p>
+      <div class="row" style="justify-content:space-between"><button class="ghost" id="jrPrev">‹ Trang trước</button><span class="mut" id="jrNav"></span><button class="ghost" id="jrNext">Trang sau ›</button></div>
+      <div class="book" id="jrBook"><div class="page l" id="jrL"></div><div class="page r" id="jrR"></div><div class="flip" id="jrFlip"></div></div>
+      <div class="row" style="margin-top:12px"><textarea id="jrIn" rows="3" style="flex:1" placeholder="Viết một trang vào sổ…"></textarea><button class="pri" id="jrSend">Viết vào sổ</button></div>
+    </div>
+    <div id="t-act" hidden>
+      <div class="acts" id="actList"></div>
+      <div id="actOut" style="margin-top:12px"></div>
+      <details class="fold"><summary>Ngày đặc biệt <span class="mut">nhân vật nhớ và chúc</span></summary>
+        <div class="row"><label for="bday" style="margin:0">Sinh nhật của bạn</label><input id="bday" placeholder="ngày/tháng, ví dụ 14/02" style="width:170px"><label for="anniv" style="margin:0">Ngày kỷ niệm</label><input id="anniv" placeholder="ngày/tháng" style="width:140px"><button id="spSave">Lưu</button><span class="mut" id="spMsg"></span></div></details>
+    </div>
     <div id="t-chat">
       <div class="row mut"><span>Quan hệ</span><select id="rel" style="width:auto"><option>Người quen</option><option>Bạn bè</option><option>Hẹn hò</option><option>Phức tạp</option><option>Kết hôn</option></select><span>Thân thiết</span><input id="close" type="number" min="0" max="100" value="20" style="width:80px"></div>
+      <div class="port" id="port"><div class="pill"><span class="dot"></span><span id="pTxt"></span></div>
+        <svg class="fig" viewBox="0 0 150 210" aria-hidden="true"><path class="hair" d="M48 40c0-24 54-24 54 0 4 12 2 26-4 32-8-6-38-6-46 0-6-6-8-20-4-32Z" fill="#141210"/><path d="M58 70h34v16H58z" fill="#2a2420"/><path d="M20 210c4-70 26-120 55-124 29 4 51 54 55 124Z" fill="#141210"/><path d="M30 120c10-10 25-16 45-16s35 6 45 16" stroke="#2f2925" stroke-width="3" fill="none"/></svg>
+        <span class="zz">z z z</span><div id="wx"></div></div>
+      <div id="scBar"></div>
       <div class="msgs" id="msgs"></div>
       <div class="chips" id="cActs"></div>
       <div class="row"><textarea id="cIn" rows="2" style="flex:1" placeholder="Nhắn gì đó…"></textarea><button class="pri" id="cSend">Gửi</button></div>
@@ -213,8 +293,12 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
       <label for="gTemp">Độ sáng tạo (temperature)</label><input id="gTemp" type="number" step="0.1" min="0" max="2"></details>
       <details class="fold"><summary>Rà &amp; sửa</summary>
       <label for="fixBy">Ai rà &amp; sửa</label>
-      <select id="fixBy"><option value="manual">Miễn phí: copy sang khung chat Claude rồi dán kết quả lại</option><option value="auto">Tự động: Claude, lỗi hoặc hết tiền thì chuyển Gemini</option><option value="claude">Chỉ Claude</option><option value="gemini">Chỉ Gemini (miễn phí)</option></select>
+      <select id="fixBy"><option value="duo">Hai người: người thứ hai soi lỗi, Gemini sửa (miễn phí)</option><option value="manual">Miễn phí: copy sang khung chat Claude rồi dán kết quả lại</option><option value="auto">Tự động: Claude, lỗi hoặc hết tiền thì chuyển Gemini</option><option value="claude">Chỉ Claude</option><option value="gemini">Chỉ Gemini (miễn phí)</option></select>
       <label for="gFix">Model Gemini dùng để sửa (để trống = giống model viết)</label><input id="gFix" list="gList">
+      <label for="r2Prov">Người rà thứ hai, chuyên soi lỗi (miễn phí, cần key riêng)</label>
+      <select id="r2Prov"><option value="">Không dùng: Gemini tự soi rồi tự sửa</option><option value="openrouter">OpenRouter (nhiều model miễn phí)</option><option value="groq">Groq (rất nhanh)</option></select>
+      <label for="r2Key">API key người rà thứ hai</label><input id="r2Key" type="password" autocomplete="off">
+      <label for="r2Model">Model người rà thứ hai</label><div class="row"><input id="r2Model" list="r2List" style="flex:1" placeholder="openrouter/free"><button id="r2Load">Tải danh sách</button></div><datalist id="r2List"></datalist>
       <label for="cKey">API key Anthropic (tính phí riêng theo lượt dùng, không liên quan gói Claude Pro)</label><input id="cKey" type="password" autocomplete="off">
       <label for="cModel">Model Claude</label><input id="cModel">
       <label for="cPct">Sửa tối đa (% số đoạn)</label><input id="cPct" type="number" min="5" max="60"></details>
@@ -254,7 +338,7 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=index
 const tx=async(m,f)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('kv',m);const q=f(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
 return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k)),keys:()=>tx('readonly',s=>s.getAllKeys())}})();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const DEF={gKey:'',gModel:'gemini-3.8-flash',gTemp:1,cKey:'',cModel:'claude-sonnet-5-5',cPct:30,wake:true,fixBy:'gemini',gFix:'',imgSrc:'openverse',pexKey:'',imgStrict:true};
+const DEF={gKey:'',gModel:'gemini-3.8-flash',gTemp:1,cKey:'',cModel:'claude-sonnet-5-5',cPct:30,wake:true,fixBy:'duo',gFix:'',r2Prov:'',r2Key:'',r2Model:'',imgSrc:'openverse',pexKey:'',imgStrict:true};
 const S=()=>({...DEF,...LS.get('xt-set',{})});
 
 /* ---------- quy tắc & thẻ thể loại ---------- */
@@ -266,7 +350,7 @@ const BASE=`QUY TẮC VĂN PHONG (luôn áp dụng):
 - Tránh câu sáo: "thời gian như ngừng trôi", "không khí như đông đặc", "một cảm giác khó tả", "trái tim như bị bóp nghẹt".
 - Văn tiếng Việt tự nhiên, kiểu truyện dịch đã biên tập kỹ; xưng hô đúng bối cảnh và nhất quán.
 - Nhân vật phụ có lợi ích và giọng nói riêng.
-- Không viết nội dung lãng mạn hay tình dục với nhân vật dưới 18 tuổi hoặc chưa rõ tuổi, giữa người trong gia đình, hay có cưỡng ép. Cảnh người lớn phải có đồng thuận rõ ràng.
+- Không viết nội dung lãng mạn hay tình dục với nhân vật dưới 18 tuổi hoặc chưa rõ tuổi, trong bối cảnh trường phổ thông hay quan hệ thầy trò, giữa người trong gia đình (kể cả kế, nuôi), hay có cưỡng ép. Cảnh người lớn phải có đồng thuận rõ ràng.
 - Chỉ trả về nội dung chương, không lời dẫn, không ghi chú.`;
 const G={
  co_trang:{n:'Cổ trang',era:'cotrang',c:`Nữ/nam chính giải quyết chuyện bằng nghề và đầu óc (y thuật, kinh doanh, thêu…), tả nghề bằng chi tiết thật: tên thuốc, tên huyệt, thao tác. Nhân vật phụ có toan tính, một câu thoại là một nước cờ. Thoại lễ phép bề ngoài, đối đáp sắc bên trong, có chút hài khô. Câu gọn, ít tả cảnh; cảm xúc qua động tác (đặt chén mạnh tay, liếc mắt, phủi vạt áo). Hán Việt vừa đủ, "chỉ e", "rốt cuộc" dùng trong thoại. CẤM: than thân trách phận, hoa rơi mưa gió làm ẩn dụ số phận.`},
@@ -280,9 +364,9 @@ const G={
  game:{n:'Game (mô phỏng text)',era:'modern',c:`Hệ thống là một nhân vật có giọng riêng, thông báo trong 【】 ngắn và lạnh, đôi khi bị người chơi làm cho cứng họng. Luật phó bản rõ từ đầu, nhân vật chính tìm kẽ hở người khác bỏ qua. Chỉ số ít nhưng có tác dụng, nhất quán giữa các chương. Người chơi phụ phản ứng làm nền. CẤM: bảng chỉ số dài vô dụng, chỉ số tăng vô lý, hệ thống nói năng như người kể chuyện.`}
 };
 const SKIN={
- modern:{msg:'tin nhắn',money:'chuyển khoản',call:'cuộc gọi nhỡ',photo:'ảnh',news:'mạng xã hội',music:'bài hát',unit:'đ',group:'nhóm chat'},
- cotrang:{msg:'thư tay hoặc ngọc giản truyền âm',money:'ngân phiếu, túi tiền',call:'người đưa tin đến mà không gặp',photo:'bức tranh hoặc bài thơ đề tặng',news:'lời đồn ở trà lâu, cáo thị',music:'khúc đàn',unit:' lượng bạc',group:'buổi tụ họp ở trà lâu'},
- codai:{msg:'vật nhắn gửi qua người hoặc tín hiệu khói',money:'đồ trao đổi (muối, da thú, răng thú)',call:'dấu vết để lại trước cửa hang',photo:'hình khắc trên vách hang',news:'chuyện kể bên đống lửa, tin từ bộ lạc khác',music:'điệu trống, tiếng hát',unit:' phần muối',group:'buổi ngồi quanh đống lửa'}
+ modern:{msg:'tin nhắn',money:'chuyển khoản',call:'cuộc gọi nhỡ',photo:'ảnh',news:'mạng xã hội',music:'bài hát',unit:'đ',group:'nhóm chat',journal:'cuốn sổ tay'},
+ cotrang:{msg:'thư tay hoặc ngọc giản truyền âm',money:'ngân phiếu, túi tiền',call:'người đưa tin đến mà không gặp',photo:'bức tranh hoặc bài thơ đề tặng',news:'lời đồn ở trà lâu, cáo thị',music:'khúc đàn',unit:' lượng bạc',group:'buổi tụ họp ở trà lâu',journal:'cuộn giấy'},
+ codai:{msg:'vật nhắn gửi qua người hoặc tín hiệu khói',money:'đồ trao đổi (muối, da thú, răng thú)',call:'dấu vết để lại trước cửa hang',photo:'hình khắc trên vách hang',news:'chuyện kể bên đống lửa, tin từ bộ lạc khác',music:'điệu trống, tiếng hát',unit:' phần muối',group:'buổi ngồi quanh đống lửa',journal:'tấm da thuộc'}
 };
 const CHIPS0=[
  {t:'Không tổng kết',p:'Tuyệt đối không có câu tổng kết hay câu triết lý ở cuối cảnh và cuối chương.'},
@@ -299,7 +383,9 @@ const CHIPS0=[
 /* ---------- trạng thái ---------- */
 let projects=[],P=null,chapters=[],CH=null,abort=null,chat=null;
 let chips=LS.get('xt-chips',CHIPS0),chipOn=new Set(LS.get('xt-chipon',['Không tổng kết','Không lặp','5000–8000 từ']));
-const status=t=>$('#status').textContent=t;
+let mascState='idle',mascT;
+function setMasc(s,t){mascState=s;const w=$('#masc');if(w)w.className='masc '+s;clearTimeout(mascT);if(s==='done')mascT=setTimeout(()=>setMasc('idle'),5000);if(t)status(t);const b=$('#mSay');if(b){b.classList.remove('popin');void b.offsetWidth;b.classList.add('popin')}}
+const status=t=>{$('#status').textContent=t;const b=$('#mSay');if(b)b.innerHTML=`<b>${mascState==='reviewing'?'Soi':'Mực'}:</b> `+esc(t)};
 
 /* ---------- API ---------- */
 async function gemini({system,contents,onText,signal,json=false,temp,model}){
@@ -333,6 +419,21 @@ async function fixLLM({system,user,onText,signal}){const s=S();
   const viaG=()=>gemini({system,json:true,temp:.7,model:s.gFix||s.gModel,signal,onText,contents:[{role:'user',parts:[{text:user}]}]}).then(r=>r.text);
   if(s.fixBy==='gemini'||(s.fixBy==='auto'&&!s.cKey))return viaG();
   try{return await claude({system,user,onText,signal})}catch(e){if(s.fixBy==='claude'||e.name==='AbortError')throw e;status('Claude lỗi ('+e.message.slice(0,60)+'), chuyển sang Gemini…');return viaG()}}
+const R2B={openrouter:'https://openrouter.ai/api/v1',groq:'https://api.groq.com/openai/v1'},R2M={openrouter:'openrouter/free',groq:'llama-3.3-70b-versatile'};
+async function oai({system,user,signal,onText}){const s=S(),base=R2B[s.r2Prov];if(!base||!s.r2Key)throw new Error('Chưa cài người rà thứ hai.');
+  const r=await fetch(base+'/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.r2Key,...(s.r2Prov==='openrouter'?{'X-Title':'Xuong Truyen'}:{})},
+    body:JSON.stringify({model:s.r2Model||R2M[s.r2Prov],stream:true,temperature:.4,messages:[{role:'system',content:system},{role:'user',content:user}]})});
+  if(!r.ok)throw new Error(s.r2Prov+' '+r.status+': '+(await r.text()).slice(0,200));
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';
+  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+    while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;
+      try{const t=JSON.parse(d).choices?.[0]?.delta?.content;if(t){text+=t;onText&&onText(text)}}catch{}}}
+  return text}
+$('#r2Prov').onchange=e=>{if(!$('#r2Model').value||Object.values(R2M).includes($('#r2Model').value))$('#r2Model').value=R2M[e.target.value]||''};
+$('#r2Load').onclick=async()=>{const pv=$('#r2Prov').value,k=$('#r2Key').value.trim();if(!pv){$('#sMsg').textContent='Chọn nhà cung cấp trước.';return}
+  try{const r=await fetch(R2B[pv]+'/models',{headers:k?{Authorization:'Bearer '+k}:{}});const d=await r.json();if(!r.ok)throw new Error(d.error?.message||r.status);
+    let ms=(d.data||[]).map(m=>m.id);if(pv==='openrouter')ms=['openrouter/free',...ms.filter(m=>m.endsWith(':free'))];
+    $('#r2List').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');$('#sMsg').textContent=ms.length+' model'+(pv==='openrouter'?' miễn phí':'')+'. Bấm vào ô Model để chọn.'}catch(e){$('#sMsg').textContent='Lỗi: '+e.message}};
 const parseJSON=t=>{const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('Không đọc được kết quả.');return JSON.parse(t.slice(a,b+1))};
 
 /* ---------- thông báo & giữ màn hình ---------- */
@@ -395,7 +496,7 @@ function sysWrite(){const g=G[P.genre];const on=chips.filter(c=>chipOn.has(c.t))
 function prevText(){const i=chapters.indexOf(CH);return chapters.slice(0,i).map(c=>`## ${c.title}\n${clean(c.text)}`).join('\n\n').slice(-40000)}
 async function write(){
   if(busy())return;const minW=Math.max(0,...chips.filter(c=>chipOn.has(c.t)).map(c=>c.min||0));
-  const ch=CH;abort=new AbortController();$('#goStop').disabled=false;$('#goWrite').disabled=true;$('#goClaude').disabled=true;await wake(true);
+  const ch=CH;abort=new AbortController();$('#goStop').disabled=false;$('#goWrite').disabled=true;$('#goClaude').disabled=true;await wake(true);setMasc('writing','Bắt đầu viết đây…');
   try{
     for(let round=0;round<4;round++){
       const cur=clean(ch.text).trim(),cont=!!cur;
@@ -411,9 +512,9 @@ async function write(){
       if(!minW||words(clean(ch.text))>=minW)break;
       status(`Mới ${words(ch.text)} từ, viết thêm cho đủ ${minW}…`);
     }
-    status(`Xong: ${words(ch.text).toLocaleString('vi')} từ. Bấm "Rà & sửa" nếu muốn chỉnh.`);
+    setMasc('done',`Xong! ${words(ch.text).toLocaleString('vi')} từ. Muốn soi lỗi thì bấm Rà & sửa.`);
     notify('Viết xong '+ch.title,words(ch.text).toLocaleString('vi')+' từ');afterChapter(ch);autoPlot(ch);
-  }catch(e){if(e.name==='AbortError')status('Đã dừng. Phần đã viết vẫn được lưu.');else{status(e.message);notify('Lỗi khi viết',e.message)}await saveCh()}
+  }catch(e){if(e.name==='AbortError')setMasc('idle','Dừng rồi. Phần đã viết vẫn được lưu.');else{setMasc('idle','Hỏng mất rồi: '+e.message);notify('Lỗi khi viết',e.message)}await saveCh()}
   finally{abort=null;$('#goStop').disabled=true;$('#goWrite').disabled=false;$('#goClaude').disabled=false;renderCh();wake(false)}
 }
 $('#goWrite').onclick=write;
@@ -447,19 +548,31 @@ Viết lại tối đa ${cap} đoạn (khoảng ${pct}% chương). Không đổi
 Không viết hay sửa nội dung lãng mạn hoặc tình dục liên quan nhân vật dưới 18 tuổi hoặc chưa rõ tuổi, người trong gia đình, hay có cưỡng ép; nếu gặp đoạn như vậy thì để nguyên và nêu trong nhận xét.
 Trả về DUY NHẤT JSON hợp lệ (escape dấu " trong chuỗi):
 {"nhan_xet":"2-4 câu về điểm yếu chính của chương","sua":[{"p":<số đoạn>,"loai":"thay"|"xoa"|"chen_sau","moi":"<văn bản mới, rỗng nếu xoa>","ly_do":"<ngắn>"}]}`;
-  const ctx=[`Thể loại: ${G[P.genre].n}. ${G[P.genre].c}`,profs().length&&`Nhân vật:\n${allProfText()}`].filter(Boolean).join('\n');
+  const STYLE=BASE.split('\n').slice(0,-1).join('\n');
+  const ctx=[`${STYLE}`,`THẺ THỂ LOẠI ${G[P.genre].n}: ${G[P.genre].c}`,profs().length&&`HỒ SƠ NHÂN VẬT:\n${allProfText()}`].filter(Boolean).join('\n\n');
   const user=`${ctx}\n\nCHƯƠNG (mỗi đoạn có số):\n${out.join('\n')}`;
   if(S().fixBy==='manual')return manualReview(sys+'\n\n'+user,free,cap);
   abort=new AbortController();$('#goStop').disabled=false;$('#goClaude').disabled=true;$('#goWrite').disabled=true;await wake(true);
   try{
-    const t=await fixLLM({system:sys,user,signal:abort.signal,onText:t=>status(`Đang rà… ${t.length.toLocaleString('vi')} ký tự`)});
-    const j=parseJSON(t);edits=(j.sua||[]).filter(e=>free.includes(+e.p)).slice(0,cap+2).map(e=>({...e,p:+e.p,ok:true}));
-    renderRev(j.nhan_xet||'');status(`Đề xuất ${edits.length} chỗ sửa.`);notify('Rà xong '+CH.title,edits.length+' chỗ sửa');
-  }catch(e){status(e.name==='AbortError'?'Đã dừng.':e.message)}
+    let t,crit=null;
+    if(S().fixBy==='duo'){setMasc('reviewing','Để mình soi xem nào…');crit=await critic(user,cap,abort.signal);setMasc('reviewing',`Soi ra ${crit.loi.length} chỗ. Mực sửa đi!`);await new Promise(r=>setTimeout(r,900));setMasc('writing','Rồi rồi, để mình sửa.');
+      t=(await gemini({system:sys,json:true,temp:.7,model:S().gFix||S().gModel,signal:abort.signal,onText:x=>status(`Gemini đang sửa… ${x.length.toLocaleString('vi')} ký tự`),
+        contents:[{role:'user',parts:[{text:user+`\n\nDANH SÁCH LỖI NGƯỜI SOI ĐÃ TÌM (ưu tiên sửa những chỗ này, chỗ nào thấy người soi sai thì bỏ qua):\n`+crit.loi.map(l=>`[${l.p}] ${l.loai}: ${l.mo_ta}`).join('\n')}]}]})).text}
+    else{setMasc('writing','Để mình rà rồi sửa luôn.');t=await fixLLM({system:sys,user,signal:abort.signal,onText:t=>status(`Đang rà… ${t.length.toLocaleString('vi')} ký tự`)})}
+    const j=parseJSON(t);if(crit?.nhan_xet)j.nhan_xet=`Người soi (${crit.who}): ${crit.nhan_xet}\nGemini: ${j.nhan_xet||''}`;edits=(j.sua||[]).filter(e=>free.includes(+e.p)).slice(0,cap+2).map(e=>({...e,p:+e.p,ok:true}));
+    renderRev(j.nhan_xet||'');setMasc('done',`Có ${edits.length} chỗ nên sửa, xem bên dưới rồi tick chọn nhé.`);notify('Rà xong '+CH.title,edits.length+' chỗ sửa');
+  }catch(e){setMasc('idle',e.name==='AbortError'?'Dừng rồi.':'Hỏng mất rồi: '+e.message)}
   finally{abort=null;$('#goStop').disabled=true;$('#goClaude').disabled=false;$('#goWrite').disabled=false;wake(false)}
 }
+async function critic(user,cap,signal){const s=S();
+  const sys=`Bạn là người soi lỗi khó tính cho truyện mạng tiếng Việt. Đọc chương, đối chiếu với quy tắc văn phong, thẻ thể loại và hồ sơ nhân vật ở đầu tin nhắn. Chỉ chỉ ra chỗ sai, KHÔNG viết lại. Tìm: câu tổng kết hay triết lý cuối cảnh; lặp từ, lặp hình ảnh, lặp cấu trúc; so sánh dồn dập, câu sáo; đoạn lê thê, nhàm, nhịp chùng; thoại cứng, nhân vật nói giống nhau; nhân vật lệch hồ sơ (tuổi, xưng hô, tính cách, hiện trạng); lỗi logic. Bỏ qua đoạn ghi "(đoạn khóa, bỏ qua)". Tối đa ${cap*2} lỗi, ưu tiên lỗi nặng.
+Trả DUY NHẤT JSON: {"nhan_xet":"2-3 câu","loi":[{"p":<số đoạn>,"loai":"tổng kết|lặp|sáo|nhàm|thoại|lệch hồ sơ|logic","mo_ta":"ngắn, cụ thể"}]}`;
+  const viaG=async()=>({...parseJSON((await gemini({system:sys,json:true,temp:.3,model:s.gFix||s.gModel,signal,contents:[{role:'user',parts:[{text:user}]}]})).text),who:'Gemini'});
+  let out;if(s.r2Prov&&s.r2Key){try{out={...parseJSON(await oai({system:sys,user,signal,onText:t=>status(`Người rà thứ hai đang soi… ${t.length.toLocaleString('vi')} ký tự`)})),who:s.r2Model||R2M[s.r2Prov]}}catch(e){if(e.name==='AbortError')throw e;status('Người rà thứ hai lỗi ('+e.message.slice(0,60)+'), Gemini tự soi…');out=await viaG()}}
+  else{status('Gemini đang soi lỗi…');out=await viaG()}
+  out.loi=(out.loi||[]).filter(l=>Number.isFinite(+l.p)).map(l=>({...l,p:+l.p}));return out}
 function renderRev(note){
-  $('#rev').innerHTML=`<div class="card" style="margin-top:12px"><h3>Nhận xét</h3><p>${esc(note)}</p>
+  $('#rev').innerHTML=`<div class="card" style="margin-top:12px"><h3>Nhận xét</h3><p style="white-space:pre-line">${esc(note)}</p>
   <div class="row"><button class="pri" id="rApply">Áp dụng các chỗ đã chọn</button><button id="rAll">Chọn hết</button><button class="ghost" id="rNone">Bỏ hết</button></div>
   ${edits.map((e,i)=>`<div class="edit"><label class="row" style="color:var(--ink);margin:0"><input type="checkbox" data-i="${i}" ${e.ok?'checked':''} style="width:auto"> Đoạn ${e.p} · ${esc({thay:'Thay',xoa:'Xóa',chen_sau:'Chèn sau'}[e.loai]||e.loai)}</label>
    ${e.loai!=='chen_sau'?`<div class="old">${esc(lines[e.p])}</div>`:''}${e.moi?`<div class="new">${esc(e.moi)}</div>`:''}<div class="why">${esc(e.ly_do)}</div></div>`).join('')}</div>`;
@@ -482,23 +595,29 @@ function manualReview(prompt,free,cap){
 $('#goClaude').onclick=review;
 
 /* ---------- hồ sơ nhân vật ---------- */
-const FIELDS=[['tuoi','Tuổi'],['gioi_tinh','Giới tính / phân hóa'],['ngoai_hinh','Ngoại hình'],['tinh_cach','Tính cách'],['giong_noi','Cách nói chuyện, xưng hô'],['qua_khu','Quá khứ'],['quan_he','Quan hệ với nhân vật khác'],['nang_luc','Năng lực, nghề nghiệp'],['muc_tieu','Mục tiêu'],['bi_mat','Bí mật'],['hien_trang','Hiện trạng (thương tích, vị trí, cấp bậc…)'],['ghi_chu','Ghi chú khác']];
+const FIELDS=[['tuoi','Tuổi'],['gioi_tinh','Giới tính / phân hóa'],['ngoai_hinh','Ngoại hình'],['tinh_cach','Tính cách'],['giong_noi','Cách nói chuyện, xưng hô'],['qua_khu','Quá khứ'],['quan_he','Quan hệ với nhân vật khác'],['nang_luc','Năng lực, nghề nghiệp'],['muc_tieu','Mục tiêu'],['bi_mat','Bí mật'],['hien_trang','Hiện trạng (thương tích, vị trí, cấp bậc…)'],['kieu_nhan','Kiểu nhắn tin (viết tắt, emoji, độ dài)'],['kieu_ghi','Kiểu ghi chép (nhật ký, ghi chú)'],['mau_tin','Tin nhắn mẫu để bắt chước (mỗi dòng một tin)'],['ghi_chu','Ghi chú khác']];
 const FK=FIELDS.map(f=>f[0]);
+const STYLES=[['Nghiêm túc','Câu đủ, có dấu, ít viết tắt, không emoji. Nói thẳng, gọn.'],['Cà rỡn','Viết thường, viết tắt nhẹ (ko, z, ui, iu, ehe, vl khi thân), hay trêu, tách nhiều tin ngắn liên tiếp, kéo chữ nhẹ (dễ thw z).'],['Lạnh, cụt lủn','Rất ít chữ, hay chỉ "ừ", "ok", "biết rồi", có dấu chấm cuối, không emoji.'],['Lắm lời','Nhắn liên tục 3-4 tin, kể lan man, hay hỏi lại, dùng "á", "nè", "đó".'],['Ngại ngùng','Câu ngắn, hay ngập ngừng "ờm…", "thì…", ít khi nói thẳng điều mình muốn.'],['Nói ngược','Ngoài miệng chê, cằn nhằn, nhưng việc làm thì quan tâm.']];
 const profs=()=>{if(!P.profiles){P.profiles=(P.chars||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(':');return{id:uid(),name:(i>0?l.slice(0,i):l).trim(),f:{ghi_chu:i>0?l.slice(i+1).trim():''},log:[]}})}return P.profiles};
 const profText=(p,full=true)=>p.name+': '+FIELDS.filter(([k])=>p.f[k]).filter(([k])=>full||['tuoi','gioi_tinh','tinh_cach','giong_noi','quan_he','hien_trang'].includes(k)).map(([k,t])=>`${t}: ${p.f[k]}`).join('; ');
 const allProfText=(full=true)=>profs().map(p=>'- '+profText(p,full)).join('\n');
 const findProf=n=>profs().find(p=>p.name.trim().toLowerCase()===String(n||'').trim().toLowerCase());
-const SCHEMA=`{"ten":"","tuoi":"","gioi_tinh":"","ngoai_hinh":"","tinh_cach":"","giong_noi":"","qua_khu":"","quan_he":"","nang_luc":"","muc_tieu":"","bi_mat":"","hien_trang":"","ghi_chu":""}`;
+const SCHEMA=JSON.stringify(Object.fromEntries([['ten',''],...FIELDS.map(f=>[f[0],''])]));
 function renderProf(){const L=profs();$('#pfCount').textContent=L.length;$('#uMode').value=P.autoUpd||'off';
   $('#uCh').innerHTML=chapters.map(c=>`<option value="${esc(c.id)}"${c.id===CH?.id?' selected':''}>${esc(c.title)}</option>`).join('');
   $('#pfList').innerHTML=L.map((p,i)=>`<details class="card pc" data-i="${i}"><summary>${esc(p.name)} <span class="mut">${esc([p.f.tuoi,p.f.gioi_tinh].filter(Boolean).join(' · '))}</span></summary>
    <label>Tên</label><input data-k="name" value="${esc(p.name)}">
-   <div class="grid">${FIELDS.map(([k,t])=>`<div><label>${t}</label><textarea data-k="${k}" rows="2">${esc(p.f[k]||'')}</textarea></div>`).join('')}</div>
+   <div class="grid">${FIELDS.map(([k,t])=>`<div><label>${t}</label><textarea data-k="${k}" rows="${k==='mau_tin'?4:2}">${esc(p.f[k]||'')}</textarea>${k==='kieu_nhan'?`<div class="chips">${STYLES.map((s,j)=>`<button class="chip" data-sty="${j}">${esc(s[0])}</button>`).join('')}</div>`:''}</div>`).join('')}</div>
+   <button class="ghost" data-a="sty">Gemini gợi ý kiểu nhắn, kiểu ghi chép và tin mẫu từ tính cách</button>
    ${p.log.length?`<h3 style="margin-top:12px">Quá trình phát triển</h3>${p.log.map(l=>`<div class="log"><b>${esc(l.ch)}</b> · ${esc(l.t)}</div>`).join('')}`:''}
    <div class="row" style="margin-top:10px"><button class="pri" data-a="save">Lưu</button><button class="ghost" data-a="del">Xóa nhân vật</button></div></details>`).join('')||'<p class="mut">Chưa có nhân vật nào.</p>';
   const pend=(P.pending||[]).length;$('#updSum').textContent=pend?pend+' đề xuất chờ duyệt':({off:'đang tắt',ask:'tự đề xuất',apply:'tự áp dụng'}[P.autoUpd||'off']);$('[data-v=prof]').innerHTML='Hồ sơ'+(pend?`<span class="badge">${pend}</span>`:'');if(pend&&!$('#uProp').innerHTML)renderProp(P.pending)}
 const saveProf=async()=>{await saveP();renderChars()};
 $('#pfList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('details'),p=profs()[box.dataset.i];
+  if(b.dataset.sty!=null){const ta=box.querySelector('[data-k=kieu_nhan]');ta.value=STYLES[b.dataset.sty][1];return}
+  if(b.dataset.a==='sty'){b.textContent='Gemini đang nghĩ…';const cur={};for(const el of box.querySelectorAll('[data-k]'))cur[el.dataset.k]=el.value.trim();
+    try{const{text}=await gemini({json:true,temp:.9,system:`Bạn dựng kiểu nhắn tin và kiểu ghi chép cho một nhân vật tiểu thuyết, đúng tuổi, tính cách và thời đại (${{modern:'hiện đại, nhắn tin điện thoại',cotrang:'cổ trang, viết thư, nói chuyện cổ phong',codai:'bộ lạc tiền sử, lời nói mộc'}[P.era]}). Hiện đại: như người Việt nhắn thật, người nghiêm túc câu đủ, người cà rỡn viết tắt nhẹ; không meme lố (sigma, slay, real, flex), không chuỗi emoji. Cổ trang, cổ đại: không tiếng lóng hiện đại, không emoji. Tin mẫu là chuyện thường ngày, không lãng mạn. Trả JSON {"kieu_nhan":"1-2 câu","kieu_ghi":"1-2 câu","mau_tin":"4 tin mẫu, mỗi tin một dòng"}`,contents:[{role:'user',parts:[{text:'Nhân vật: '+cur.name+'\n'+FIELDS.filter(([k])=>cur[k]&&!['kieu_nhan','kieu_ghi','mau_tin'].includes(k)).map(([k,t])=>t+': '+cur[k]).join('\n')}]}]});
+      const j=parseJSON(text);for(const k of['kieu_nhan','kieu_ghi','mau_tin'])if(j[k])box.querySelector(`[data-k=${k}]`).value=String(j[k]);b.textContent='Đã điền, xem lại rồi bấm Lưu'}catch(err){b.textContent='Lỗi: '+err.message.slice(0,60)}return}
   if(b.dataset.a==='save'){const old=p.name,chg=[];for(const el of box.querySelectorAll('[data-k]')){const v=el.value.trim();if(el.dataset.k==='name'){if(v&&v!==p.name){p.name=v;chg.push('tên')}}else if(v!==(p.f[el.dataset.k]||'')){p.f[el.dataset.k]=v;chg.push(FIELDS.find(f=>f[0]===el.dataset.k)[1].toLowerCase())}}
     const dup=profs().find(x=>x!==p&&x.name.trim().toLowerCase()===p.name.trim().toLowerCase());if(dup){p.name=old;b.textContent='Tên này đã có nhân vật khác dùng';setTimeout(()=>b.textContent='Lưu',2500);return}
     if(!chg.length){b.textContent='Không có gì thay đổi';setTimeout(()=>b.textContent='Lưu',1500);return}
@@ -633,11 +752,92 @@ Thể loại: ${G[P.genre].n}. Thiết lập: ${P.world||''}\nNhân vật đã c
     $('#dMsg').textContent='Xem và duyệt ở mục Cập nhật bên dưới.';renderProp([{ten:n.ten||roll.ten?.v||'Nhân vật mới',moi:!findProf(n.ten),thay_doi:ch,ghi_nhan:'Dựng từ xúc xắc'}],'Xúc xắc');$('#uProp').scrollIntoView({behavior:'smooth'})}
   catch(e){$('#dMsg').textContent=e.message}};
 
+/* ---------- nhật ký chung ---------- */
+let jrPos=null,jrBusy=false;
+function spreads(){const S=[];for(const e of chat?.journal||[]){const last=S[S.length-1];if(e.who==='u')S.push({l:e,r:null});else if(!e.sneak&&last&&last.l&&!last.r)last.r=e;else S.push({l:null,r:e})}return S}
+const pageHTML=(e,side)=>e?`<div class="date">${new Date(e.at).toLocaleDateString('vi')} · ${e.who==='u'?'Bạn':esc(C.name)}${e.sneak?' · tự viết, không ai bảo':''}</div><div class="${e.who==='u'?'hand':'hand2'}">${esc(e.t)}</div>`
+  :`<div class="date">${side==='l'?'Trang này để trống':jrBusy?esc(C.name)+' đang viết…':'Chưa có trang đáp'}</div>`;
+function renderJr(flip){if(!C){$('#jrHint').textContent='Tạo nhân vật trong mục Hồ sơ trước.';return}const S=spreads();if(jrPos==null||jrPos>=S.length)jrPos=Math.max(0,S.length-1);const sp=S[jrPos]||{};
+  $('#jrHint').textContent=`${SKIN[P.era].journal[0].toUpperCase()+SKIN[P.era].journal.slice(1)} chung của bạn và ${C.name}. Bạn viết, ${C.name} viết đáp. Thỉnh thoảng ${C.name} tự viết thêm, tùy tính cách.`;
+  $('#jrBook').className='book '+P.era;$('#jrL').innerHTML=pageHTML(sp.l,'l');$('#jrR').innerHTML=pageHTML(sp.r,'r');$('#jrNav').textContent=S.length?`${jrPos+1}/${S.length}`:'Sổ còn trống';
+  $('#jrPrev').disabled=jrPos<=0;$('#jrNext').disabled=jrPos>=S.length-1;if(flip){const f=$('#jrFlip');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+  $('#cTabs [data-t=jr]').classList.toggle('dotnew',!!chat.jrNew&&ctab!=='jr')}
+$('#jrPrev').onclick=()=>{jrPos--;renderJr(true)};$('#jrNext').onclick=()=>{jrPos++;renderJr(true)};
+$('#jrSend').onclick=async()=>{const t=$('#jrIn').value.trim();if(!t||!C||jrBusy)return;const who=C,ck0=chat;$('#jrIn').value='';(chat.journal=chat.journal||[]).push({who:'u',t,at:Date.now()});jrPos=null;jrBusy=true;await saveChat();renderJr(true);
+  try{const ctx=chat.journal.slice(-7,-1).map(e=>(e.who==='u'?'Người dùng':who.name)+': '+e.t).join('\n');
+    const{text}=await gemini({system:sysChar(`\nBạn đang viết vào ${SKIN[P.era].journal} chung với người dùng, không phải nhắn tin. Viết một trang đáp lại trang họ vừa viết theo đúng "Kiểu ghi chép" trong mô tả của bạn (nếu có): ngôi thứ nhất, 2-6 câu, giọng riêng, có thể kể chuyện của bạn hôm nay. Không tổng kết, không câu sáo. Không dùng dòng [ẢNH].`),temp:1,
+      contents:[{role:'user',parts:[{text:(ctx?`Các trang trước:\n${ctx}\n\n`:'')+'Trang người dùng vừa viết:\n'+t}]}]});
+    ck0.journal.push({who:'c',t:text.replace(/\[ẢNH:[^\]]*\]/g,'').trim(),at:Date.now()})}catch(e){ck0.journal.push({who:'c',t:'(Chưa viết được: '+e.message+')',at:Date.now()})}
+  jrBusy=false;await idb.set(ck('chat',who),ck0);if(C===who){jrPos=null;renderJr(true)}};
+async function maybeSneak(){if(!C||!$('#auto').checked||chat.sneakDay===today()||asleep()||new Date().getHours()<20)return;chat.sneakDay=today();await saveChat();const who=C,ck0=chat;
+  try{const{text}=await gemini({json:true,temp:1,system:sysChar(`\nQuyết định đúng theo tính cách của bạn: tối nay bạn có tự viết vào ${SKIN[P.era].journal} chung không. Người lười, ít nói, ghét viết thì hầu như không viết; người kỹ tính, đa cảm, cô đơn thì hay viết. Nếu viết: một trang ngắn theo đúng "Kiểu ghi chép" trong mô tả của bạn, ngôi thứ nhất, về chuyện hôm nay, có thể nhắc tới người dùng. Không dùng dòng [ẢNH].`),contents:[{role:'user',parts:[{text:'Trả JSON {"viet":true hoặc false,"trang":"nội dung nếu viết"}'}]}]});
+    const j=parseJSON(text);if(j.viet&&j.trang){(ck0.journal=ck0.journal||[]).push({who:'c',t:String(j.trang).replace(/\[ẢNH:[^\]]*\]/g,'').trim(),at:Date.now(),sneak:true});ck0.jrNew=true;await idb.set(ck('chat',who),ck0);logInbox(`${who.name} vừa tự viết vào sổ`,'Mở tab Nhật ký để đọc.');if(C===who)renderJr()}}catch{}}
+/* ---------- hoạt động ---------- */
+const memT=m=>typeof m==='string'?m:m.t;
+function addMem(t,kind){chat.mem.push({t,at:Date.now(),kind});saveChat();renderMem()}
+const ACTS=()=>{const e=P.era;return[
+ ['meet','Gặp mặt','Chuyển từ nhắn tin sang gặp trực tiếp, kể như một cảnh truyện ngắn.'],
+ ['quiz','Đố nhau','Nhân vật hỏi 5 câu xem bạn nhớ được bao nhiêu chuyện giữa hai người.'],
+ ['outfit',e==='codai'?'Chọn đồ đi săn':'Chọn đồ cho nhau','Ba bộ đồ từ ảnh thật trên mạng, không lộ mặt. Bạn chọn, nhân vật nhận xét.'],
+ ['trip',e==='modern'?'Chọn nơi đi chơi':'Chọn nơi dạo chơi','Ba địa điểm hợp bối cảnh, chọn một để lên lịch hẹn.'],
+ ['luck',{modern:'Rút thẻ may mắn',cotrang:'Xin xăm ở miếu',codai:'Đọc vết nứt trên xương'}[e],'Một quẻ vui trong ngày, nhân vật đọc giúp và bình luận.'],
+ ['watch',e==='modern'?'Cùng xem phim':'Cùng nghe kể chuyện','Bạn nêu tên một bộ phim hay câu chuyện, nhân vật xem cùng và nói cảm nghĩ.']]};
+let actData=null;
+function renderAct(){if(!C){$('#actList').innerHTML='<p class="mut">Tạo nhân vật trong mục Hồ sơ trước.</p>';return}
+  $('#actList').innerHTML=ACTS().map(([k,t,d])=>`<button class="actc" data-act="${k}"><b>${esc(t)}</b><span class="mut">${esc(d)}</span></button>`).join('');
+  const sp=chat.special||{};$('#bday').value=sp.bday||'';$('#anniv').value=sp.anniv||'';renderActOut()}
+function renderActOut(){const d=actData;if(!d||d.who!==C){$('#actOut').innerHTML='';return}
+  if(d.kind==='meet')$('#actOut').innerHTML=`<div class="card"><h3>Gặp ở đâu?</h3><div class="chips">${d.places.map((p,i)=>`<button class="chip" data-pl="${i}">${esc(p)}</button>`).join('')}<button class="chip" data-pl="-1">Để ${esc(C.name)} chọn</button></div></div>`;
+  else if(d.kind==='watch')$('#actOut').innerHTML=`<div class="card"><div class="row"><input id="wTitle" placeholder="Tên phim hoặc câu chuyện" style="flex:1"><button class="pri" id="wGo">Bắt đầu</button></div></div>`;
+  else if(d.kind==='outfit'||d.kind==='trip')$('#actOut').innerHTML=`<div class="card"><h3>${d.kind==='outfit'?'Chọn một bộ':'Chọn một nơi'}</h3><span class="mut">${esc(d.msg||'')}</span>
+    <div class="opts">${d.items.map((x,i)=>`<div class="opt">${figHTML(x,`data-osw="${i}"`)}<b>${esc(x.ten)}</b><span class="mut">${esc(x.mo_ta||'')}</span><button class="pri" data-pick="${i}">${d.kind==='outfit'?'Chọn bộ này cho '+esc(C.name):'Hẹn đi chỗ này'}</button></div>`).join('')}</div>
+    ${d.kind==='outfit'?`<button id="oLet" style="margin-top:10px">Để ${esc(C.name)} chọn cho bạn</button>`:''}</div>`;
+  if(d.items){const who=C;hydrate(d.items,async()=>{},()=>{if(C===who&&actData===d)renderActOut()})}}
+$('#actList').onclick=async e=>{const b=e.target.closest('[data-act]');if(!b||!C)return;const k=b.dataset.act,sk=SKIN[P.era];
+  if(k==='meet'){const pl=[...new Set((chat.day?.lich||[]).map(x=>x.o_dau).filter(Boolean))].slice(0,5);actData={kind:'meet',who:C,places:pl};renderActOut()}
+  else if(k==='watch'){actData={kind:'watch',who:C};renderActOut()}
+  else if(k==='quiz'){chat.quiz={n:1,score:0};await saveChat();ctab='chat';showTab();say('','\nBắt đầu trò "đố nhau": hỏi người dùng câu 1/5 về những chuyện giữa hai người (dựa trên kỷ niệm và các tin nhắn trước). Chỉ hỏi, chưa chấm.')}
+  else if(k==='luck'){ctab='chat';showTab();const lb=ACTS().find(a=>a[0]==='luck')[1];say(`(${lb})`,`\nNgười dùng vừa ${lb.toLowerCase()}. Đọc quẻ cho họ: viết lời quẻ 1-2 câu trong ngoặc kép, rồi bình luận theo tính cách của bạn. Vui thôi, không phán chuyện sức khỏe hay tiền bạc nghiêm trọng.`)}
+  else{b.querySelector('b').textContent='Đang chuẩn bị…';
+    try{const q=k==='outfit'?`Đề xuất 3 bộ đồ khác hẳn nhau hợp với ${C.name}, thời đại và hoàn cảnh hiện tại. Trường "anh" là từ khóa tiếng Anh tìm ảnh thật của BỘ ĐỒ (flat lay, đồ treo móc, vải, giày), tuyệt đối không có người hay mặt người.`:`Đề xuất 3 địa điểm khác hẳn nhau để hai người đi chơi, có thật trong thế giới truyện và hợp thời đại. Trường "anh" là từ khóa tiếng Anh tìm ảnh phong cảnh thật, không có mặt người.`;
+      const{text}=await gemini({system:sysChar(),json:true,temp:1.1,contents:[{role:'user',parts:[{text:q+' Trả JSON {"loi":"một câu bạn nói khi đưa ra lựa chọn","ds":[{"ten":"","mo_ta":"1 câu","anh":""}]}'}]}]});
+      const j=parseJSON(text);actData={kind:k,who:C,msg:j.loi,items:(j.ds||[]).slice(0,3).map(x=>({...x,q:x.anh||x.ten}))}}catch(err){actData=null;$('#actOut').innerHTML=`<p class="mut">${esc(err.message)}</p>`}
+    renderAct()}};
+$('#actOut').onclick=async e=>{const d=actData;if(!d)return;const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pl!=null){const p=b.dataset.pl==='-1'?'':d.places[b.dataset.pl];chat.scene={place:p,at:Date.now(),from:chat.msgs.length};chat.msgs.push({r:'s',t:p?`Buổi gặp ở ${p} bắt đầu.`:'Buổi gặp bắt đầu.'});actData=null;await saveChat();ctab='chat';showTab();renderAct();say('',`\nHai người vừa gặp nhau${p?' tại '+p:' ở một nơi bạn chọn'}. Mở cảnh.`)}
+  else if(b.id==='wGo'){const t=$('#wTitle').value.trim();if(!t)return;actData=null;renderAct();ctab='chat';showTab();say(`Cùng xem "${t}" nhé.`,`\nHai người cùng xem hoặc nghe "${t}". Bình luận cảm nhận, đoán tình tiết, hỏi ý người dùng, như đang ngồi xem cùng. Không trích lời thoại hay lời bài hát, không kể hết nội dung; nếu không biết tác phẩm thì nói thật và hỏi người dùng kể.`)}
+  else if(b.dataset.osw!=null){swapImg(d.items[b.dataset.osw]);renderActOut()}
+  else if(b.dataset.pick!=null){const x=d.items[b.dataset.pick];actData=null;renderAct();ctab='chat';showTab();
+    if(d.kind==='outfit')say(`Mình chọn cho bạn bộ này: ${x.ten}.`,`\nNgười dùng vừa chọn đồ cho bạn: ${x.ten} (${x.mo_ta||''}). Phản ứng theo tính cách: thích, chê, trêu, hay chịu mặc thử.`);
+    else{(chat.dates=chat.dates||[]).push({place:x.ten,at:Date.now()});await saveChat();renderDay();say(`Mình đi ${x.ten} nhé?`,`\nNgười dùng chọn đi ${x.ten}. Nhận lời (hoặc mặc cả giờ giấc) theo tính cách, chốt một thời điểm cụ thể.`)}}
+  else if(b.id==='oLet'){const list=d.items.map(x=>x.ten).join('; ');actData=null;renderAct();ctab='chat';showTab();say('',`\nChọn giúp người dùng một trong các bộ: ${list}. Nói vì sao, theo kiểu của bạn.`)}};
+$('#spSave').onclick=async()=>{if(!C)return;chat.special={...(chat.special||{}),bday:$('#bday').value.trim(),anniv:$('#anniv').value.trim()};await saveChat();$('#spMsg').textContent='Đã lưu.';setTimeout(()=>$('#spMsg').textContent='',1500)};
+function renderScene(){const s=chat?.scene;$('#scBar').innerHTML=s?`<div class="scene row"><span>Đang gặp${s.place?' ở '+esc(s.place):''}</span><button class="ghost" id="scEnd" style="min-height:36px">Kết thúc buổi gặp</button></div>`:''}
+$('#scBar').onclick=async e=>{if(e.target.id!=='scEnd'||!chat.scene)return;const s=chat.scene,part=chat.msgs.slice(s.from).filter(m=>m.r!=='s').map(m=>(m.r==='u'?'Bạn: ':C.name+': ')+m.t).join('\n');chat.scene=null;
+  chat.msgs.push({r:'s',t:'Buổi gặp kết thúc.'});await saveChat();renderChat();
+  try{const{text}=await gemini({temp:.5,system:'Tóm tắt buổi gặp thành MỘT câu kỷ niệm ngắn, cụ thể (ai, ở đâu, chuyện gì đáng nhớ), giọng trung tính. Chỉ trả về câu đó.',contents:[{role:'user',parts:[{text:part.slice(-8000)||'(không có gì)'}]}]});addMem(text.trim(),'Buổi gặp')}catch{}};
+/* mở khóa thư mục khi đủ thân thiết */
+function checkUnlock(before,after){if(!C||after<=before)return;const L=(phone?.thu_muc_khoa||[]).filter(x=>{const n=+x.mo_khi||50;return before<n&&after>=n});
+  for(const x of L){chat.msgs.push({r:'s',unlock:true,t:`Mở khóa trong điện thoại của ${C.name}: ${x.noi_dung}`});notify(`Mở khóa: điện thoại của ${C.name}`,x.noi_dung.slice(0,120))}
+  if(L.length){saveChat();renderPhone()}}
+/* thân thiết tăng dần + cột mốc */
+function gainClose(){const d=today();chat.gain=chat.gain?.date===d?chat.gain:{date:d,n:0};if(chat.gain.n>=5)return;chat.gain.n++;const before=chat.close;chat.close=Math.min(100,chat.close+1);
+  const m=[25,50,75,100].find(x=>before<x&&chat.close>=x);if(m){chat.msgs.push({r:'s',t:`Mốc thân thiết ${m}/100 với ${C.name}.`});addMem(`Thân thiết với ${C.name} đạt ${m}/100.`,'Mốc');notify('Mốc thân thiết',`${C.name}: ${m}/100`)}
+  checkUnlock(before,chat.close);$('#close').value=chat.close}
+
 /* ---------- nhân vật ---------- */
 const charList=()=>profs().map(p=>({id:p.id,name:p.name,desc:profText(p).slice(p.name.length+2)}));
 const ck=(kind,c)=>`${kind}:${P.id}:${c.id}`;
 async function loadKey(kind,c){let v=await idb.get(ck(kind,c));if(v==null){const old=`${kind}:${P.id}:${c.name}`;v=await idb.get(old);if(v!=null){await idb.set(ck(kind,c),v);await idb.del(old)}}return v}
-const RULES=`Không viết nội dung lãng mạn hay tình dục với nhân vật dưới 18 tuổi hoặc mô tả không ghi rõ từ 18 tuổi trở lên (khi đó giữ quan hệ ở mức bạn bè), giữa người trong gia đình (kể cả kế, nuôi), hay có cưỡng ép, lợi dụng. Cảnh người lớn phải luôn có đồng thuận.`;
+const TXT={modern:`CÁCH NHẮN TIN (như người Việt nhắn thật):
+- Theo đúng "Kiểu nhắn tin" và "Tin nhắn mẫu" trong mô tả của bạn nếu có; không có thì suy ra từ tuổi và tính cách.
+- Người nghiêm túc: câu đủ, có dấu câu, ít viết tắt. Người cà rỡn: được viết thường, viết tắt quen (ko, k, dc, z, ui, iu, hihi, ehe, vl khi đủ thân), kéo chữ nhẹ. Người lạnh: cụt, ít chữ.
+- Được tách thành 1-4 tin ngắn liên tiếp, MỖI TIN MỘT DÒNG.
+- KHÔNG dùng meme lố (sigma, slay, real, flex, ét o ét), teencode nặng, chuỗi emoji hay icon trang trí. Cả lượt tối đa 1 emoji, phần lớn không dùng.
+- Chỉ là tin nhắn: không dẫn chuyện, không mô tả hành động trong ngoặc.`,
+ cotrang:`CÁCH LIÊN LẠC (cổ trang): lời lẽ cổ phong theo tính cách. Người nghiêm trang viết thư chỉn chu; người tinh nghịch câu ngắn, trêu ghẹo. Không tiếng lóng hiện đại, không emoji. Được tách 1-3 đoạn ngắn, mỗi đoạn một dòng.`,
+ codai:`CÁCH NÓI (bộ lạc): lời nói mộc, ngắn, theo tính cách. Không từ hiện đại, không emoji. Được tách 1-3 câu, mỗi câu một dòng.`};
+const RULES=`Không viết nội dung lãng mạn hay tình dục với nhân vật dưới 18 tuổi hoặc mô tả không ghi rõ từ 18 tuổi trở lên (khi đó giữ quan hệ ở mức bạn bè), giữa người trong gia đình (kể cả kế, nuôi), hay có cưỡng ép, lợi dụng. Không lãng mạn trong bối cảnh trường phổ thông hay quan hệ thầy trò. Cảnh người lớn phải luôn có đồng thuận.`;
 let C=null,ctab='chat',phone=null,phTab=null,grp={mem:[],msgs:[]},dayBusy=false;
 const blankChat=()=>({msgs:[],mem:[],rel:'Người quen',close:20,world:[],trend:[],ledger:[],room:[],day:null,pending:false,seen:0});
 const pad=n=>String(n).padStart(2,'0'),hm=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())},today=()=>new Date().toLocaleDateString('sv');
@@ -651,40 +851,49 @@ function renderChars(){const cs=charList(),keep=C&&chat&&cs.find(c=>c.id===C.id)
 async function openC(c){C=c;chat=c?{...blankChat(),...((await loadKey('chat',c))||{}),_pid:P.id}:null;
   phone=c?await loadKey('phone',c):null;phTab=null;renderAllC();showTab();if(!C)return;
   await ensureDay();const gone=chat.seen?Math.round((Date.now()-chat.seen)/3600e3):0;chat.seen=Date.now();await saveChat();
+  const dm=(()=>{const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)})(),norm=s=>String(s||'').split(/[\/.-]/).map(x=>+x).slice(0,2).join('/'),yr=new Date().getFullYear(),sp=chat.special||{};
+  for(const[k,lb]of[['bday','sinh nhật của người dùng'],['anniv','ngày kỷ niệm của hai người']])if(sp[k]&&norm(sp[k])===dm&&!(sp.sent||{})[k+yr]&&!asleep()){sp.sent={...(sp.sent||{}),[k+yr]:1};chat.special=sp;await saveChat();await say('',`\nHôm nay là ${lb}. Chúc theo cách riêng của bạn, có thể kèm một món quà nhỏ hợp thời đại.`);addMem(`${C.name} nhớ ${lb}.`,'Ngày đặc biệt');return}
+  const hr=new Date().getHours();if($('#auto').checked&&chat.greet!==today()&&hr>=5&&hr<11&&!asleep()){chat.greet=today();await saveChat();return say('','\nĐây là lần đầu người dùng mở app sáng nay. Chào buổi sáng theo cách riêng, nhắc thời tiết hoặc việc bạn sắp làm hôm nay.')}
   if(gone>=4&&$('#auto').checked&&!asleep())say('',`\nNgười dùng vắng mặt khoảng ${gone} giờ. Gửi 1-2 tin như thể bạn đã nhắn trong lúc họ vắng (ghi giờ trong ngoặc vuông), kể chuyện trong ngày.`)}
-function renderAllC(){renderChat();renderPhone();renderWorld();renderMem();renderDay();renderMoney();renderRoom();renderInbox();renderLive()}
+function renderAllC(){renderAct();renderJr();renderChat();renderPhone();renderWorld();renderMem();renderDay();renderMoney();renderRoom();renderInbox();renderLive()}
 const saveChat=()=>C&&idb.set(ck('chat',C),chat);
 $('#cSel').onchange=e=>openC(charList().find(c=>c.id===e.target.value));
 $('#cTabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;ctab=b.dataset.t;showTab();const m=b.closest('details');if(m)m.open=false};
-function showTab(){$$('#cTabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===ctab));const more=$('#cTabs .menu summary'),mb=$(`#cTabs .pop [data-t=${ctab}]`);more.textContent=mb?mb.textContent+' ▾':'Thêm ▾';more.style.background=mb?'var(--ink)':'';more.style.color=mb?'var(--bg)':'';for(const t of['chat','day','phone','world','group','money','room','inbox','mem'])$('#t-'+t).hidden=t!==ctab;if(ctab==='inbox')renderInbox()}
+function showTab(){$$('#cTabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===ctab));const more=$('#cTabs .menu summary'),mb=$(`#cTabs .pop [data-t=${ctab}]`);more.textContent=mb?mb.textContent+' ▾':'Thêm ▾';more.style.background=mb?'var(--ink)':'';more.style.color=mb?'var(--bg)':'';for(const t of['chat','act','jr','day','phone','world','group','money','room','inbox','mem'])$('#t-'+t).hidden=t!==ctab;if(ctab==='inbox')renderInbox();if(ctab==='jr'&&chat?.jrNew){chat.jrNew=false;saveChat()}if(C)renderJr()}
 function sysChar(extra=''){const sk=SKIN[P.era],g=G[P.genre],s=nowSlot(),d=chat.day;
   return `Bạn nhập vai ${C.name} trong truyện "${P.title}" (${g.n}). Mô tả: ${C.desc||'(chưa có)'}.
 Thiết lập: ${P.world||'(trống)'}\nCốt truyện: ${P.plot||'(trống)'}\nCác nhân vật khác:\n${allProfText(false)}
 Gần đây trong truyện: ${clean(chapters.map(c=>c.text).join('\n')).slice(-6000)}
-Quan hệ với người dùng: ${chat.rel}, độ thân thiết ${chat.close}/100. Kỷ niệm chung: ${chat.mem.slice(-15).join(' | ')||'chưa có'}.
+Quan hệ với người dùng: ${chat.rel}, độ thân thiết ${chat.close}/100. Kỷ niệm chung: ${chat.mem.slice(-15).map(memT).join(' | ')||'chưa có'}.${(chat.dates||[]).length?` Lịch hẹn đã chốt: ${chat.dates.slice(-3).map(x=>x.place).join(', ')}.`:''}
 ${d?`Hôm nay: thời tiết ${d.thoi_tiet||'?'}, tâm trạng ${d.tam_trang||'?'}. `:''}${s?`Lúc này (${hm()}) bạn: ${s.viec}${s.o_dau?' tại '+s.o_dau:''} (${ST[s.trang_thai]||s.trang_thai}). Bận thì trả lời ngắn, mệt hay buồn thì nhắn ít, trời xấu thì muốn ở nhà.`:''}
 Thời đại: mọi thứ phải đúng bối cảnh. Liên lạc là ${sk.msg}; tiền bạc là ${sk.money}; tin tức là ${sk.news}.
-Luôn trong vai, nói đúng giọng nhân vật, ngắn gọn như nhắn tin thật, có thể từ chối, trêu, giận. Không tổng kết, không triết lý.
-${IMGRULE}
+Luôn trong vai, nói đúng giọng nhân vật, có thể từ chối, trêu, giận. Không tổng kết, không triết lý.
+${chat.scene?'':TXT[P.era]}
+${chat.scene?`ĐANG GẶP TRỰC TIẾP${chat.scene.place?' tại '+chat.scene.place:''}, không phải nhắn tin. Viết như một đoạn truyện ngắn: 2-5 câu kể ngôi thứ ba về hành động, không gian, chi tiết giác quan của ${C.name}, xen lời thoại. Gọi người dùng là "bạn" trong lời kể. Theo quy tắc văn phong: không tổng kết, không câu sáo, không gọi tên cảm xúc. Không dùng dòng [ẢNH].`:IMGRULE}
 ${RULES}${extra}`}
 
 /* trò chuyện */
 function renderChat(){if(!C){$('#msgs').innerHTML='<p class="mut">Tạo nhân vật trong mục Hồ sơ trước.</p>';$('#cActs').innerHTML='';return}
   $('#rel').value=chat.rel;$('#close').value=chat.close;
-  $('#msgs').innerHTML=chat.msgs.map((m,i)=>`<div class="m ${m.r==='u'?'me':m.r==='s'?'sys':''}">${esc(m.t)}${m.r==='c'?`<button class="star" data-i="${i}" aria-label="Lưu kỷ niệm">★</button>`:''}${figHTML(m,`data-sw="${i}"`)}</div>`).join('');
+  renderScene();$('#msgs').innerHTML=chat.msgs.map((m,i)=>m.r==='c'&&m.t==='…'?'<div class="m typing"><i></i><i></i><i></i></div>':m.unlock?`<div class="m sys lockmsg"><svg viewBox="0 0 52 60"><path class="shk" d="M14 28V18a12 12 0 0 1 24 0v10" stroke="currentColor" stroke-width="6" fill="none"/><rect x="6" y="26" width="40" height="30" rx="6" fill="#c2410c"/></svg><span>${esc(m.t)}</span></div>`:`<div class="m ${m.r==='u'?'me':m.r==='s'?'sys':m.sc?'sc':''}">${esc(m.t)}${m.r==='c'?`<button class="star" data-i="${i}" aria-label="Lưu kỷ niệm">★</button>`:''}${figHTML(m,`data-sw="${i}"`)}</div>`).join('');
   const who=C;hydrate(chat.msgs,saveChat,()=>{if(C===who)renderChat()});
   $('#msgs').scrollTop=1e9;const sk=SKIN[P.era];
   $('#cActs').innerHTML=[['qa','Hỏi đáp riêng'],['gift','Gửi '+sk.money.split(',')[0]],['date','Rủ đi chơi'],['checkin','Hỏi hôm nay thế nào']].map(([k,t])=>`<button class="chip" data-a="${k}">${esc(t)}</button>`).join('')}
-$('#rel').onchange=e=>{chat.rel=e.target.value;saveChat()};$('#close').onchange=e=>{chat.close=+e.target.value;saveChat();renderPhone()};
-$('#msgs').onclick=e=>{const s=e.target.closest('[data-sw]');if(s){swapImg(chat.msgs[s.dataset.sw]);saveChat();renderChat();return}const b=e.target.closest('.star');if(!b)return;chat.mem.push(chat.msgs[b.dataset.i].t);saveChat();renderMem();b.textContent='✓'};
+$('#rel').onchange=e=>{chat.rel=e.target.value;saveChat()};$('#close').onchange=e=>{const b0=chat.close;chat.close=Math.max(0,Math.min(100,+e.target.value||0));checkUnlock(b0,chat.close);saveChat();renderPhone()};
+$('#msgs').onclick=e=>{const s=e.target.closest('[data-sw]');if(s){swapImg(chat.msgs[s.dataset.sw]);saveChat();renderChat();return}const b=e.target.closest('.star');if(!b)return;addMem(chat.msgs[b.dataset.i].t,'Kỷ niệm');b.textContent='✓'};
 async function say(userText,extra=''){if(!C)return null;
   if(userText&&asleep()){chat.msgs.push({r:'u',t:userText});if(!chat.pending)chat.msgs.push({r:'s',t:`${C.name} đang ngủ, sẽ trả lời khi thức dậy.`});chat.pending=true;await saveChat();renderChat();return null}
-  if(userText)chat.msgs.push({r:'u',t:userText});renderChat();
+  if(userText){chat.msgs.push({r:'u',t:userText});gainClose()}
+  const quiz=chat.quiz&&userText?chat.quiz:null;if(quiz)extra+=`\nĐang chơi đố nhau, vừa xong câu ${quiz.n}/5. Chấm câu trả lời của người dùng dựa trên những gì hai người từng nói: mở đầu bằng [ĐÚNG] hoặc [SAI], phản ứng theo tính cách, rồi ${quiz.n<5?`hỏi câu ${quiz.n+1}/5`:'báo số câu đúng (đang là '+quiz.score+' trước câu này) bằng một câu ngắn kiểu của bạn'}.`;
+  renderChat();
   const hist=chat.msgs.slice(-30).filter(m=>m.r!=='s');const contents=[];for(const m of hist){const role=m.r==='u'?'user':'model';const last=contents[contents.length-1];if(last&&last.role===role)last.parts[0].text+='\n'+m.t;else contents.push({role,parts:[{text:m.t}]})}
   if(!contents.length||contents[0].role!=='user')contents.unshift({role:'user',parts:[{text:'(bắt đầu)'}]});
   if(contents[contents.length-1].role!=='user')contents.push({role:'user',parts:[{text:'(chờ nhân vật phản hồi)'}]});
-  const who=C,m={r:'c',t:'…'};chat.msgs.push(m);renderChat();
-  try{const{text}=await gemini({system:sysChar(extra),contents,temp:1.1,onText:t=>{m.t=t;if(C===who){const el=$('#msgs').lastElementChild;if(el)el.firstChild.textContent=t}}});const sp=splitImg(text.trim());m.t=sp.t;m.q=sp.q}
+  const who=C,m={r:'c',t:'…',sc:!!chat.scene};chat.msgs.push(m);renderChat();
+  try{const{text}=await gemini({system:sysChar(extra),contents,temp:1.1,onText:t=>{m.t=t;if(C===who){const el=$('#msgs').lastElementChild;if(el){el.classList.remove('typing');el.textContent=t}}}});const sp=splitImg(text.trim());m.t=sp.t;m.q=chat.scene?null:sp.q;
+    if(!chat.scene&&!quiz){const parts=m.t.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(parts.length>1){m.t=parts[0];const q=m.q;m.q=null;
+      for(let i=1;i<parts.length;i++){const n={r:'c',t:'…'};chat.msgs.push(n);if(C===who)renderChat();await new Promise(r=>setTimeout(r,450+Math.min(1400,parts[i].length*25)));n.t=parts[i];if(i===parts.length-1)n.q=q;if(C===who)renderChat()}}}
+    if(quiz){const ok=/\[ĐÚNG\]/i.test(m.t);m.t=m.t.replace(/\[(ĐÚNG|SAI)\]\s*/gi,'');if(ok)quiz.score++;quiz.n++;if(quiz.n>5){chat.quiz=null;const b0=chat.close;chat.close=Math.min(100,chat.close+quiz.score);checkUnlock(b0,chat.close);addMem(`Chơi đố nhau với ${C.name}: đúng ${quiz.score}/5.`,'Trò chơi');$('#close').value=chat.close}}}
   catch(e){m.r='s';m.t=e.message}chat.seen=Date.now();await saveChat();if(C===who)renderChat();return m}
 $('#cSend').onclick=()=>{const t=$('#cIn').value.trim();if(!t)return;$('#cIn').value='';say(t)};
 $('#cIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#cSend').click()}};
@@ -701,20 +910,26 @@ async function ensureDay(force){if(!C||dayBusy||(!force&&chat.day?.date===today(
   try{const{text}=await gemini({system:sysChar(),json:true,temp:1,contents:[{role:'user',parts:[{text:`Tạo lịch sinh hoạt 24 giờ hôm nay (${today()}) của ${C.name}, đúng tính cách, nghề nghiệp và thời đại trong truyện. Trả JSON {"thoi_tiet":"ngắn","tam_trang":"ngắn","lich":[{"tu":"HH:MM","den":"HH:MM","viec":"","o_dau":"","trang_thai":"ranh|ban|ngu|vang"}]}. 8-14 mục nối liền phủ đủ 24 giờ, có giờ ngủ.`}]}]});
     const d=parseJSON(text);d.date=today();chat.day=d;await saveChat();$('#dMsg').textContent=''}catch(e){$('#dMsg').textContent=e.message}finally{dayBusy=false}renderDay();renderLive()}
 $('#dGen').onclick=()=>ensureDay(true);
-function renderLive(){if(!C){$('#live').textContent='';return}const s=nowSlot(),d=chat.day;
+let wxKey='';
+function renderPort(){const port=$('#port');if(!port)return;if(!C){port.hidden=true;return}port.hidden=false;const s=nowSlot(),d=chat.day,hr=new Date().getHours(),sl=asleep();
+  $('#pTxt').textContent=s?`${ST[s.trang_thai]||s.trang_thai} · ${s.viec}${s.o_dau?' · '+s.o_dau:''}${d?.thoi_tiet?' · '+d.thoi_tiet:''}`:C.name;
+  const w=String(d?.thoi_tiet||'').toLowerCase(),wx=/tuyết|snow|giá rét/.test(w)?'snow':/mưa|rain|dông|bão/.test(w)?'rain':/nắng|quang|trong xanh|sun/.test(w)&&hr>=6&&hr<18?'sun':'';
+  port.className='port'+(sl||hr<5||hr>=21?' night':hr>=17?' dusk':wx==='sun'?' sun':'')+(sl?' zzz':/ban|vang/.test(s?.trang_thai||'')?' busy':'');
+  if(wx!==wxKey){wxKey=wx;const box=$('#wx');box.innerHTML='';if(wx==='sun')box.innerHTML='<div class="glow"></div>';else if(wx)for(let i=0;i<(wx==='snow'?26:40);i++){const f=document.createElement('i');f.className=wx==='snow'?'flake':'drop';f.style.left=Math.random()*100+'%';f.style.animationDuration=(wx==='snow'?4+Math.random()*5:.6+Math.random()*.5)+'s';f.style.animationDelay=-Math.random()*6+'s';if(wx==='snow'){const z=2+Math.random()*4;f.style.width=f.style.height=z+'px'}box.appendChild(f)}}}
+function renderLive(){renderPort();if(!C){$('#live').textContent='';return}const s=nowSlot(),d=chat.day;
   $('#live').textContent=s?`${ST[s.trang_thai]||s.trang_thai} · ${s.viec}${s.o_dau?' · '+s.o_dau:''}${d?.thoi_tiet?' · '+d.thoi_tiet:''}${d?.tam_trang?' · tâm trạng '+d.tam_trang:''}`:'Chưa có lịch hôm nay'}
 function renderDay(){const L=chat?.day?.date===today()?chat.day.lich||[]:[];const s=nowSlot();
-  $('#day').innerHTML=L.map((x,i)=>`<div class="pi${x===s?' now':''}"><b>${esc(x.tu)}–${esc(x.den)} · ${esc(x.viec)}</b><span class="mut">${esc(ST[x.trang_thai]||x.trang_thai)}${x.o_dau?' · '+esc(x.o_dau):''}</span>${x.o_dau?` <button class="ghost" data-i="${i}" style="min-height:32px">Mời gặp ở đây</button>`:''}</div>`).join('')||'<p class="mut">Chưa có lịch.</p>'}
+  $('#day').innerHTML=((chat?.dates||[]).length?`<h3 style="margin-top:12px">Lịch hẹn với bạn</h3>${chat.dates.slice(-5).reverse().map((x,i)=>`<div class="pi"><b>${esc(x.place)}</b><span class="mut">chốt ngày ${new Date(x.at).toLocaleDateString('vi')}</span></div>`).join('')}<h3 style="margin-top:12px">Hôm nay</h3>`:'')+L.map((x,i)=>`<div class="pi${x===s?' now':''}"><b>${esc(x.tu)}–${esc(x.den)} · ${esc(x.viec)}</b><span class="mut">${esc(ST[x.trang_thai]||x.trang_thai)}${x.o_dau?' · '+esc(x.o_dau):''}</span>${x.o_dau?` <button class="ghost" data-i="${i}" style="min-height:32px">Mời gặp ở đây</button>`:''}</div>`).join('')||'<p class="mut">Chưa có lịch.</p>'}
 $('#day').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=chat.day.lich[b.dataset.i];ctab='chat';showTab();say(`Lát mình qua ${x.o_dau} gặp bạn nhé?`)};
 
 /* tự nhắn + thức dậy trả lời + qua ngày mới */
-const SPONT=['cuộc gọi nhỡ rồi nhắn giải thích','tin nhắn thoại (viết lời thoại, ghi chú giọng điệu trong ngoặc)','gửi {photo} kèm một câu, nhớ có dòng [ẢNH: …]','thiệp mời dự một buổi gặp mặt hoặc sự kiện','chia sẻ {music} và nói vì sao nó khiến nhớ người dùng','bất ngờ đề nghị gặp ngay hôm nay','nhắc một ngày đặc biệt hoặc kỷ niệm','kể một chuyện vừa xảy ra trong ngày'];
+const SPONT=['cuộc gọi nhỡ rồi nhắn giải thích','tin nhắn thoại (viết lời thoại, ghi chú giọng điệu trong ngoặc)','gửi {photo} kèm một câu, nhớ có dòng [ẢNH: …]','thiệp mời dự một buổi gặp mặt hoặc sự kiện','chia sẻ {music} và nói vì sao nó khiến nhớ người dùng','bất ngờ đề nghị gặp ngay hôm nay','nhắc một ngày đặc biệt hoặc kỷ niệm','kể một chuyện vừa xảy ra trong ngày','gửi lại cho người dùng một món quà nhỏ hoặc {money} kèm lời nhắn'];
 let nextAt=Date.now()+rand();function rand(){return(20+Math.random()*40)*60000}
-setInterval(async()=>{if(!C||abort)return;renderLive();
+setInterval(async()=>{if(!C||abort)return;renderLive();maybeSneak();
   if(chat.day?.date!==today())return ensureDay();
   if(chat.pending&&!asleep()){chat.pending=false;const m=await say('','\nBạn vừa thức dậy, thấy các tin người dùng gửi lúc bạn ngủ. Trả lời họ và kể ngắn chuyện xảy ra trong lúc đó.');if(m?.r==='c')notify(C.name,m.t.slice(0,120));return}
   if(!$('#auto').checked||asleep()||Date.now()<nextAt)return;nextAt=Date.now()+rand();const sk=SKIN[P.era];
-  const k=SPONT[Math.floor(Math.random()*SPONT.length)].replace('{photo}',sk.photo).replace('{music}',sk.music).replace('cuộc gọi nhỡ',sk.call);
+  const k=SPONT[Math.floor(Math.random()*SPONT.length)].replace('{photo}',sk.photo).replace('{music}',sk.music).replace('{money}',sk.money.split(',')[0]).replace('cuộc gọi nhỡ',sk.call);
   const m=await say('',`\nNgười dùng không nhắn gì. Bạn tự chủ động: ${k}. Đúng thời đại, mở đầu bằng loại liên lạc trong ngoặc vuông.`);
   if(m?.r==='c')notify(C.name,m.t.slice(0,120))},60000);
 $('#auto').onchange=e=>{LS.set('xt-auto',e.target.checked);nextAt=Date.now()+(e.target.checked?5*60000:rand())};
@@ -764,7 +979,7 @@ async function groupTurn(userText){const cs=charList().filter(c=>grp.mem.include
   if(userText)grp.msgs.push({ai:'Bạn',t:userText});renderGroup();$('#gMsg').textContent='Đang trò chuyện…';
   const sys=`Bạn điều khiển các nhân vật trong ${SKIN[P.era].group} của truyện "${P.title}" (${G[P.genre].n}). Thành viên:\n${cs.map(c=>c.name+': '+c.desc).join('\n')}
 Thiết lập: ${P.world||''}\nCốt truyện: ${P.plot||''}\nGần đây trong truyện: ${clean(chapters.map(c=>c.text).join('\n')).slice(-4000)}
-Mỗi nhân vật nói đúng giọng riêng, có thể trêu, cãi nhau, tạo drama nhẹ, nhắc chuyện trong truyện. Ngắn như nhắn tin thật, đúng thời đại. Không tổng kết. ${RULES}
+Mỗi nhân vật nhắn đúng giọng và đúng "Kiểu nhắn tin" của riêng mình (không meme lố, không chuỗi emoji), có thể trêu, cãi nhau, tạo drama nhẹ, nhắc chuyện trong truyện. Ngắn như nhắn tin thật, đúng thời đại. Không tổng kết. ${RULES}
 Trả JSON {"tin":[{"ai":"tên thành viên","noi":"..."}]} gồm 2-6 tin.`;
   try{const{text}=await gemini({system:sys,json:true,temp:1.1,contents:[{role:'user',parts:[{text:(grp.msgs.slice(-40).map(m=>m.ai+': '+m.t).join('\n')||'(nhóm vừa lập)')+'\n\nTiếp tục cuộc trò chuyện.'}]}]});
     const tin=parseJSON(text).tin||[];for(const m of tin)grp.msgs.push({ai:m.ai,t:m.noi});await saveGrp();renderGroup();$('#gMsg').textContent='';if(tin[0])notify(SKIN[P.era].group,tin[0].ai+': '+tin[0].noi)}
@@ -796,13 +1011,13 @@ async function logInbox(title,body){if(!P)return;const k='inbox:'+P.id,l=(await 
 async function renderInbox(){if(!P)return;const l=(await idb.get('inbox:'+P.id))||[];
   $('#inbox').innerHTML=l.map(n=>`<div class="pi"><b>${esc(n.title)}</b>${esc(n.body)} <span class="mut">${new Date(n.at).toLocaleString('vi')}</span></div>`).join('')||'<p class="mut">Chưa có thông báo.</p>'}
 $('#ibClear').onclick=async()=>{await idb.set('inbox:'+P.id,[]);renderInbox()};
-function renderMem(){$('#mem').innerHTML=(chat?.mem||[]).map((m,i)=>`<div class="card" style="margin-top:10px">${esc(m)} <button class="ghost" data-i="${i}" style="min-height:32px">Bỏ</button></div>`).join('')||'<p class="mut">Bấm ★ cạnh tin nhắn để lưu kỷ niệm.</p>'}
+function renderMem(){$('#mem').innerHTML=(chat?.mem||[]).map((m,i)=>[m,i]).reverse().map(([m,i])=>`<div class="tl"><span class="mut">${typeof m==='string'?'Kỷ niệm':esc(m.kind||'Kỷ niệm')+' · '+new Date(m.at).toLocaleDateString('vi')}</span><div>${esc(memT(m))}</div><button class="ghost" data-i="${i}" style="min-height:30px">Bỏ</button></div>`).join('')||'<p class="mut">Kỷ niệm tự ghi lại khi kết thúc buổi gặp, chơi đố nhau, đạt mốc thân thiết, hoặc khi bạn bấm ★ cạnh tin nhắn.</p>'}
 $('#mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;chat.mem.splice(b.dataset.i,1);saveChat();renderMem()};
 
 /* ---------- cài đặt ---------- */
-function renderSet(){const s=S();for(const k of['gKey','gModel','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey'])$('#'+k).value=s[k];$('#wake').checked=s.wake;$('#imgStrict').checked=s.imgStrict;
+function renderSet(){const s=S();for(const k of['gKey','gModel','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model'])$('#'+k).value=s[k];$('#wake').checked=s.wake;$('#imgStrict').checked=s.imgStrict;
   $('#nMsg').textContent='Notification'in window?({granted:'Đã bật',denied:'Bị chặn trong cài đặt trình duyệt',default:''}[Notification.permission]):'Trình duyệt không hỗ trợ'}
-$('#sSave').onclick=()=>{const s={};for(const k of['gKey','gModel','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey'])s[k]=$('#'+k).value.trim();s.wake=$('#wake').checked;s.imgStrict=$('#imgStrict').checked;LS.set('xt-set',s);$('#sMsg').textContent='Đã lưu.';setTimeout(()=>$('#sMsg').textContent='',2000)};
+$('#sSave').onclick=()=>{const s={};for(const k of['gKey','gModel','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model'])s[k]=$('#'+k).value.trim();s.wake=$('#wake').checked;s.imgStrict=$('#imgStrict').checked;LS.set('xt-set',s);$('#sMsg').textContent='Đã lưu.';setTimeout(()=>$('#sMsg').textContent='',2000)};
 $('#gLoad').onclick=async()=>{const k=$('#gKey').value.trim();if(!k){$('#sMsg').textContent='Nhập key trước.';return}
   try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key='+encodeURIComponent(k));const d=await r.json();if(!r.ok)throw new Error(d.error?.message||r.status);
     const ms=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''));
