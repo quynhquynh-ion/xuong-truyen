@@ -28,6 +28,16 @@ label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mut{color:var(--mut);font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+.menu{position:relative}
+.menu>summary{min-height:44px;min-width:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;letter-spacing:1px}
+.pop{position:absolute;right:0;top:calc(100% + 6px);z-index:9;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:230px;box-shadow:0 10px 28px #0003}
+.pop button{border:0;text-align:start;background:none;font-weight:400}.pop button:hover{background:var(--acc2)}
+.fold{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;margin-top:12px}
+.fold>summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
+.fold>summary::after{content:'+';font-size:20px;font-weight:400;color:var(--mut)}.fold[open]>summary::after{content:'–'}
+.fold[open]{padding-bottom:14px}
+.fold>summary .mut{font-weight:400;margin-inline-start:auto}
 </style>
 </head>
 <body>
@@ -62,33 +72,33 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   .chip.on{background:var(--acc2);border-color:var(--acc);color:var(--ink)}
   .bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
   @media(max-width:760px){.bar{bottom:58px}}
-  #status{font-size:14px;color:var(--mut);min-height:22px}
+  #status{font-size:14px;color:var(--mut);text-align:end}
   .edit{border-top:1px solid var(--line);padding:12px 0}
   .old{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;font-family:Literata,serif}
   .new{color:var(--ok);font-family:Literata,serif}
   .why{font-size:13px;color:var(--mut)}
   </style>
   <section id="v-write">
-    <div class="row">
-      <select id="chSel" style="flex:1 1 180px"></select>
-      <button id="chNew">Chương mới</button>
-      <button id="chRen" class="ghost">Đổi tên</button>
-      <button id="chDel" class="ghost">Xóa</button>
+    <div class="row" style="flex-wrap:nowrap">
+      <select id="chSel" style="flex:1"></select>
+      <button id="chNew" class="ghost">+ Chương</button>
+      <details class="menu"><summary aria-label="Thêm thao tác">···</summary><div class="pop">
+        <button id="goLock">Giữ nguyên đoạn đã chọn</button><button id="goCopy">Copy chương</button><button id="goTxt">Tải về .txt</button><button id="chRen">Đổi tên chương</button><button id="chDel">Xóa chương</button>
+      </div></details>
     </div>
-    <label for="ask">Yêu cầu cho Gemini (cốt truyện chương này, cảnh cần có…)</label>
-    <textarea id="ask" rows="3" placeholder="Ví dụ: Cố Dịch lần đầu ra chiến trường, gặp lại đồng đội cũ…"></textarea>
-    <div class="chips" id="chips"></div>
-    <div class="row"><input id="chipName" placeholder="Tên nút mới" style="flex:1 1 140px"><input id="chipText" placeholder="Nội dung nhắc" style="flex:2 1 200px"><button id="chipAdd">Thêm nút</button></div>
-    <label for="txt">Nội dung chương <span id="wc"></span></label>
+    <details class="fold" id="reqBox"><summary>Yêu cầu cho chương <span class="mut" id="reqSum"></span></summary>
+      <textarea id="ask" rows="3" placeholder="Cốt truyện chương này, cảnh cần có… Ví dụ: Cố Dịch lần đầu ra chiến trường."></textarea>
+      <div class="chips" id="chips"></div>
+      <details><summary class="mut" style="font-size:14px;min-height:36px;display:flex;align-items:center">+ Tạo nút nhắc của riêng bạn</summary>
+        <div class="row"><input id="chipName" placeholder="Tên nút" style="flex:1 1 120px"><input id="chipText" placeholder="Nội dung nhắc" style="flex:2 1 180px"><button id="chipAdd">Thêm</button></div>
+        <div id="chipMan"></div><button class="ghost" id="chipReset" style="min-height:36px">Khôi phục bộ nút mặc định</button></details>
+    </details>
+    <div class="row" style="justify-content:space-between;margin:12px 0 6px"><span class="mut" id="wc"></span><span id="status"></span></div>
     <textarea id="txt" placeholder="Chương trống. Bấm Viết để Gemini bắt đầu."></textarea>
-    <div id="status"></div>
     <div class="bar">
-      <button class="pri" id="goWrite">Viết</button>
-      <button id="goStop" disabled>Dừng</button>
-      <button id="goClaude">Rà &amp; sửa</button>
-      <button id="goLock" class="ghost">Giữ nguyên đoạn đã chọn</button>
-      <button id="goCopy" class="ghost">Copy</button>
-      <button id="goTxt" class="ghost">Tải .txt</button>
+      <button class="pri" id="goWrite" style="flex:1">Viết</button>
+      <button id="goClaude" style="flex:1">Rà &amp; sửa</button>
+      <button id="goStop" class="ghost" disabled>Dừng</button>
     </div>
     <div id="rev"></div>
   </section>
@@ -102,7 +112,8 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
       <select id="pEra"><option value="modern">Hiện đại / tương lai</option><option value="cotrang">Cổ trang</option><option value="codai">Cổ đại (bộ lạc, tiền sử)</option></select>
       <label for="pWorld">Thiết lập thế giới</label><textarea id="pWorld" rows="4"></textarea>
       <p class="mut" style="margin:12px 0 0">Nhân vật quản lý ở mục Hồ sơ.</p>
-      <label for="pPlot">Tóm tắt cốt truyện đến hiện tại</label><textarea id="pPlot" rows="4"></textarea>
+      <label for="pPlot">Tóm tắt cốt truyện đến hiện tại</label><textarea id="pPlot" rows="6"></textarea>
+      <div class="row" style="margin-top:6px"><button id="plotAll">Tóm tắt lại từ đầu</button><label class="row" style="margin:0;color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="plotAuto" style="width:auto"> Tự cập nhật sau mỗi chương</label></div>
       <label for="pStyle">Đoạn văn mẫu bạn muốn bắt chước (tùy chọn)</label><textarea id="pStyle" rows="4"></textarea>
       <div class="row" style="margin-top:14px"><button class="pri" id="pSave">Lưu</button><button class="ghost" id="pDel">Xóa truyện</button><span class="mut" id="pMsg"></span></div>
     </div>
@@ -134,35 +145,34 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   .badge{background:var(--acc);color:#fff;border-radius:999px;font-size:12px;padding:0 7px;margin-inline-start:6px}
   </style>
   <section id="v-prof" hidden>
-    <div class="card" style="margin-bottom:12px">
-      <h3>Xúc xắc nhân vật</h3>
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Hồ sơ (<span id="pfCount">0</span>)</h3><button id="pfNew">Thêm trống</button></div>
+    <div id="pfList"></div>
+    <h3 style="margin:22px 0 0">Công cụ</h3>
+    <details class="fold"><summary>Xúc xắc nhân vật <span class="mut">tránh mô típ</span></summary>
       <p class="mut">App gieo ngẫu nhiên từ kho chi tiết đời thường để tránh mô típ quen. Đổi từng mục, giữ mục ưng ý, bỏ tick mục không cần. Muốn lạ hơn thì bấm Gemini gợi ý lạ.</p>
       <div class="row"><button class="pri" id="dAll">Gieo cả nhân vật</button><button id="dBuild">Gemini dựng thành hồ sơ</button><button class="ghost" id="dSend">Chép vào ô mô tả</button></div>
       <span class="mut" id="dMsg"></span>
       <div id="dList"></div>
-    </div>
-    <div class="card">
-      <h3>Dựng nhân vật từ mô tả</h3>
+    </details>
+    <details class="fold"><summary>Dựng từ mô tả <span class="mut">gõ tự do</span></summary>
       <p class="mut">Gõ thoải mái, dài bao nhiêu cũng được, một hay nhiều nhân vật cùng lúc. Gemini sẽ sắp xếp thành hồ sơ. Nếu trùng tên nhân vật đã có thì bổ sung vào hồ sơ cũ.</p>
       <textarea id="bIn" rows="6" placeholder="Build cho tôi nhân vật Cố Dịch, 21 tuổi, Càn Dương phân hóa muộn, mất chân trái từ năm 13 tuổi…"></textarea>
       <div class="row" style="margin-top:8px"><button class="pri" id="bGo">Tạo hồ sơ</button><span class="mut" id="bMsg"></span></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3>Cập nhật theo diễn biến truyện</h3>
+    </details>
+    <details class="fold" id="updBox"><summary>Cập nhật theo truyện <span class="mut" id="updSum"></span></summary>
       <div class="row"><select id="uCh" style="flex:1 1 160px"></select><button class="pri" id="uGo">Đọc chương và đề xuất cập nhật</button></div>
       <label for="uMode">Sau mỗi lần Gemini viết xong một chương</label>
       <select id="uMode"><option value="off">Không tự cập nhật</option><option value="ask">Tự đề xuất, tôi duyệt</option><option value="apply">Tự áp dụng luôn</option></select>
       <span class="mut" id="uMsg"></span>
       <div id="uProp"></div>
-    </div>
-    <div class="row" style="margin-top:16px;justify-content:space-between"><h3 style="margin:0">Hồ sơ (<span id="pfCount">0</span>)</h3><button id="pfNew">Thêm trống</button></div>
-    <div id="pfList"></div>
-  </section>
+    </details>
+</section>
 
   <section id="v-char" hidden>
     <div class="row"><select id="cSel" style="flex:1"></select></div>
     <p class="live" id="live"></p>
-    <div class="tabs" id="cTabs"><button data-t="chat" class="on">Trò chuyện</button><button data-t="day">Lịch trình</button><button data-t="phone">Điện thoại</button><button data-t="world">Tin đồn</button><button data-t="group">Nhóm</button><button data-t="money">Chi tiêu chung</button><button data-t="room">Phòng</button><button data-t="inbox">Thông báo</button><button data-t="mem">Kỷ niệm</button></div>
+    <div class="tabs" id="cTabs" style="overflow:visible;flex-wrap:wrap"><button data-t="chat" class="on">Trò chuyện</button><button data-t="phone">Điện thoại</button><button data-t="world">Tin đồn</button><button data-t="group">Nhóm</button>
+      <details class="menu"><summary style="min-height:38px;font-size:14px;padding:0 12px;letter-spacing:0">Thêm ▾</summary><div class="pop"><button data-t="day">Lịch trình</button><button data-t="money">Chi tiêu chung</button><button data-t="room">Phòng</button><button data-t="inbox">Thông báo</button><button data-t="mem">Kỷ niệm</button></div></details></div>
     <div id="t-chat">
       <div class="row mut"><span>Quan hệ</span><select id="rel" style="width:auto"><option>Người quen</option><option>Bạn bè</option><option>Hẹn hò</option><option>Phức tạp</option><option>Kết hôn</option></select><span>Thân thiết</span><input id="close" type="number" min="0" max="100" value="20" style="width:80px"></div>
       <div class="msgs" id="msgs"></div>
@@ -196,36 +206,37 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   </section>
 
   <section id="v-set" hidden>
-    <div class="card">
-      <h3>Gemini (viết)</h3>
+    <div>
+      <details class="fold" open><summary>Gemini (viết)</summary>
       <label for="gKey">API key AI Studio</label><input id="gKey" type="password" autocomplete="off">
       <label for="gModel">Model</label><div class="row"><input id="gModel" list="gList" style="flex:1"><button id="gLoad">Tải danh sách model</button></div><datalist id="gList"></datalist>
-      <label for="gTemp">Độ sáng tạo (temperature)</label><input id="gTemp" type="number" step="0.1" min="0" max="2">
-      <h3 style="margin-top:22px">Rà &amp; sửa</h3>
+      <label for="gTemp">Độ sáng tạo (temperature)</label><input id="gTemp" type="number" step="0.1" min="0" max="2"></details>
+      <details class="fold"><summary>Rà &amp; sửa</summary>
       <label for="fixBy">Ai rà &amp; sửa</label>
       <select id="fixBy"><option value="manual">Miễn phí: copy sang khung chat Claude rồi dán kết quả lại</option><option value="auto">Tự động: Claude, lỗi hoặc hết tiền thì chuyển Gemini</option><option value="claude">Chỉ Claude</option><option value="gemini">Chỉ Gemini (miễn phí)</option></select>
       <label for="gFix">Model Gemini dùng để sửa (để trống = giống model viết)</label><input id="gFix" list="gList">
       <label for="cKey">API key Anthropic (tính phí riêng theo lượt dùng, không liên quan gói Claude Pro)</label><input id="cKey" type="password" autocomplete="off">
       <label for="cModel">Model Claude</label><input id="cModel">
-      <label for="cPct">Sửa tối đa (% số đoạn)</label><input id="cPct" type="number" min="5" max="60">
-      <h3 style="margin-top:22px">Ảnh trong truyện</h3>
+      <label for="cPct">Sửa tối đa (% số đoạn)</label><input id="cPct" type="number" min="5" max="60"></details>
+      <details class="fold"><summary>Ảnh trong truyện</summary>
       <p class="mut">Không dùng ảnh AI. App tìm ảnh chụp thật trên mạng, rồi Gemini xem từng ảnh để loại ảnh giống AI tạo, ảnh lộ rõ mặt người, ảnh có chữ hay logo.</p>
       <label for="imgSrc">Nguồn ảnh</label><select id="imgSrc"><option value="openverse">Openverse (không cần key, ít lượt)</option><option value="pexels">Pexels (key miễn phí, ảnh đẹp hơn)</option></select>
       <label for="pexKey">API key Pexels</label><input id="pexKey" type="password" autocomplete="off">
-      <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="imgStrict" style="width:auto"> Chỉ hiện ảnh đã kiểm được (bỏ ảnh mà Gemini không xem được)</label>
-      <h3 style="margin-top:22px">Chạy nền &amp; thông báo</h3>
+      <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="imgStrict" style="width:auto"> Chỉ hiện ảnh đã kiểm được (bỏ ảnh mà Gemini không xem được)</label></details>
+      <details class="fold"><summary>Chạy nền &amp; thông báo</summary>
       <div class="row"><button id="nOn">Bật thông báo</button><span class="mut" id="nMsg"></span></div>
-      <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="wake" style="width:auto"> Giữ màn hình sáng khi đang viết (giúp điện thoại không ngắt giữa chừng)</label>
-      <h3 style="margin-top:22px">Giao diện</h3>
+      <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="wake" style="width:auto"> Giữ màn hình sáng khi đang viết (giúp điện thoại không ngắt giữa chừng)</label></details>
+      <details class="fold"><summary>Giao diện</summary>
       <div class="chips" id="thList"></div>
       <div class="grid" id="thEdit"></div>
       <div class="row" style="margin-top:8px"><label for="thFont" style="margin:0">Font chữ khi đọc, viết</label><select id="thFont" style="width:auto"><option>Literata</option><option>Noto Serif</option><option>Lora</option><option>Be Vietnam Pro</option><option>Noto Sans</option></select>
         <label for="thSize" style="margin:0">Cỡ chữ</label><input id="thSize" type="number" min="14" max="26" style="width:80px"></div>
-      <div class="row" style="margin-top:8px"><input id="thName" placeholder="Tên theme của bạn" style="flex:1"><button id="thSave">Lưu thành theme của tôi</button></div>
-      <h3 style="margin-top:22px">Sao lưu</h3>
+      <div class="row" style="margin-top:8px"><input id="thName" placeholder="Tên theme của bạn" style="flex:1"><button id="thSave">Lưu thành theme của tôi</button></div></details>
+      <details class="fold"><summary>Sao lưu</summary>
       <div class="row"><button id="exp">Xuất toàn bộ (.json)</button><label class="mut" style="margin:0"><input type="file" id="imp" accept=".json" style="width:auto"></label></div>
       <p class="mut">Key chỉ lưu trên máy này. Truyện lưu trong trình duyệt của từng máy, dùng Xuất/Nhập để chuyển giữa điện thoại và MacBook.</p>
-      <div class="row"><button class="pri" id="sSave">Lưu cài đặt</button><span class="mut" id="sMsg"></span></div>
+      </details>
+      <div class="row bar"><button class="pri" id="sSave" style="flex:1">Lưu cài đặt</button><span class="mut" id="sMsg"></span></div>
     </div>
   </section>
 </main>
@@ -342,34 +353,37 @@ const saveCh=()=>idb.set('ch:'+P.id,chapters);
 function renderTop(){$('#pname').textContent=P.title;$('#pgenre').textContent=G[P.genre]?.n||''}
 function renderLib(){$('#pSel').innerHTML=projects.map(p=>`<option value="${esc(p.id)}"${p.id===P.id?' selected':''}>${esc(p.title)}</option>`).join('');
   $('#pGenre').innerHTML=Object.entries(G).map(([k,g])=>`<option value="${k}"${k===P.genre?' selected':''}>${esc(g.n)}</option>`).join('');
-  for(const k of['title','era','world','plot','style'])$('#p'+k[0].toUpperCase()+k.slice(1)).value=P[k]||''}
-$('#pSel').onchange=e=>openP(projects.find(p=>p.id===e.target.value));
+  for(const k of['title','era','world','plot','style'])$('#p'+k[0].toUpperCase()+k.slice(1)).value=P[k]||'';$('#plotAuto').checked=P.autoPlot!==false}
+$('#pSel').onchange=e=>{if(busy()){e.target.value=P.id;return}openP(projects.find(p=>p.id===e.target.value))};
 $('#pGenre').onchange=e=>{$('#pEra').value=G[e.target.value].era};
-$('#pNew').onclick=async()=>{const p=blankP();projects.push(p);await saveP();await openP(p)};
+$('#pNew').onclick=async()=>{if(busy())return;const p=blankP();projects.push(p);await saveP();await openP(p)};
 $('#pSave').onclick=async()=>{for(const k of['title','era','world','plot','style'])P[k]=$('#p'+k[0].toUpperCase()+k.slice(1)).value;P.genre=$('#pGenre').value;
   await saveP();renderTop();renderLib();renderChars();$('#pMsg').textContent='Đã lưu.';setTimeout(()=>$('#pMsg').textContent='',2000)};
-$('#pDel').onclick=async()=>{if($('#pDel').dataset.sure!=='1'){$('#pDel').dataset.sure='1';$('#pDel').textContent='Bấm lần nữa để xóa hẳn';return}
-  $('#pDel').dataset.sure='';$('#pDel').textContent='Xóa truyện';projects=projects.filter(p=>p.id!==P.id);await idb.del('ch:'+P.id);
+$('#pDel').onclick=async()=>{if(busy())return;if($('#pDel').dataset.sure!=='1'){$('#pDel').dataset.sure='1';$('#pDel').textContent='Bấm lần nữa để xóa hẳn';return}
+  $('#pDel').dataset.sure='';$('#pDel').textContent='Xóa truyện';projects=projects.filter(p=>p.id!==P.id);for(const k of await idb.keys())if(k==='ch:'+P.id||k==='grp:'+P.id||k==='inbox:'+P.id||String(k).startsWith(`chat:${P.id}:`)||String(k).startsWith(`phone:${P.id}:`))await idb.del(k);
   if(!projects.length)projects=[blankP()];await saveP();await openP(projects[0])};
 
 /* ---------- chương ---------- */
+const busy=()=>{if(!abort)return false;status('Đang chạy, bấm Dừng trước đã.');return true};
 function renderCh(){$('#chSel').innerHTML=chapters.map(c=>`<option value="${esc(c.id)}"${c.id===CH.id?' selected':''}>${esc(c.title)}</option>`).join('');
-  $('#txt').value=CH.text;wc();$('#goWrite').textContent=CH.text.trim()?'Viết tiếp':'Viết';$('#rev').innerHTML=''}
-function wc(){$('#wc').textContent='· '+words($('#txt').value).toLocaleString('vi')+' từ'}
-let tSave;$('#txt').oninput=()=>{CH.text=$('#txt').value;wc();clearTimeout(tSave);tSave=setTimeout(saveCh,600);$('#goWrite').textContent=CH.text.trim()?'Viết tiếp':'Viết'};
-$('#chSel').onchange=e=>{CH=chapters.find(c=>c.id===e.target.value);renderCh()};
-$('#chNew').onclick=async()=>{CH={id:uid(),title:'Chương '+(chapters.length+1),text:''};chapters.push(CH);await saveCh();renderCh()};
-$('#chRen').onclick=()=>{const b=$('#chRen');if(b.dataset.ed){CH.title=$('#chName').value||CH.title;saveCh();b.dataset.ed='';b.textContent='Đổi tên';$('#chName').replaceWith($('#chSel'));renderCh();return}
-  const i=document.createElement('input');i.id='chName';i.value=CH.title;i.style.flex='1';$('#chSel').replaceWith(i);i.focus();b.dataset.ed='1';b.textContent='Xong'};
-$('#chDel').onclick=async()=>{const b=$('#chDel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Chắc chưa?';return}
-  b.dataset.sure='';b.textContent='Xóa';chapters=chapters.filter(c=>c.id!==CH.id);if(!chapters.length)chapters=[{id:uid(),title:'Chương 1',text:''}];CH=chapters[chapters.length-1];await saveCh();renderCh()};
+  $('#txt').value=CH.text;$('#ask').value=CH.ask||'';wc();$('#goWrite').textContent=CH.text.trim()?'Viết tiếp':'Viết';$('#rev').innerHTML=''}
+function wc(){$('#wc').textContent=CH.title+' · '+words($('#txt').value).toLocaleString('vi')+' từ'}
+let tSave;$('#ask').oninput=()=>{CH.ask=$('#ask').value;clearTimeout(tSave);tSave=setTimeout(saveCh,600)};$('#txt').oninput=()=>{CH.text=$('#txt').value;wc();clearTimeout(tSave);tSave=setTimeout(saveCh,600);$('#goWrite').textContent=CH.text.trim()?'Viết tiếp':'Viết'};
+$('#chSel').onchange=e=>{if(busy()){e.target.value=CH.id;return}CH=chapters.find(c=>c.id===e.target.value);renderCh()};
+$('#chNew').onclick=async()=>{if(busy())return;CH={id:uid(),title:'Chương '+(chapters.length+1),text:''};chapters.push(CH);await saveCh();renderCh()};
+$('#chRen').onclick=()=>{const sel=$('#chSel');if(!sel)return;const i=document.createElement('input');i.id='chName';i.value=CH.title;i.style.flex='1';i.setAttribute('aria-label','Tên chương');sel.replaceWith(i);i.focus();i.select();
+  let fin=false;const done=()=>{if(fin||!i.isConnected)return;fin=true;CH.title=i.value.trim()||CH.title;saveCh();i.replaceWith(sel);renderCh();renderProf()};i.onblur=done;i.onkeydown=e=>{if(e.key==='Enter')done();if(e.key==='Escape'){i.value=CH.title;done()}};status('Gõ tên mới rồi bấm Enter.')};
+$('#chDel').onclick=async()=>{if(busy())return;const b=$('#chDel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Bấm lần nữa để xóa chương';setTimeout(()=>{b.dataset.sure='';b.textContent='Xóa chương'},4000);return}
+  b.dataset.sure='';b.textContent='Xóa chương';b.closest('details').open=false;chapters=chapters.filter(c=>c.id!==CH.id);if(!chapters.length)chapters=[{id:uid(),title:'Chương 1',text:''}];CH=chapters[chapters.length-1];await saveCh();renderCh()};
 
 /* ---------- nút nhanh ---------- */
-function renderChips(){$('#chips').innerHTML=chips.map((c,i)=>`<button class="chip${chipOn.has(c.t)?' on':''}" data-i="${i}" title="${esc(c.p)}">${esc(c.t)}</button>`).join('')}
+function renderChips(){const n=chips.filter(c=>chipOn.has(c.t)).length;$('#reqSum').textContent=n?n+' nút đang bật':'';$('#chipMan').innerHTML=chips.map((c,i)=>`<div class="pi row" style="justify-content:space-between;flex-wrap:nowrap"><span><b style="display:inline">${esc(c.t)}</b> <span class="mut">${esc(c.p)}</span></span><button class="ghost" data-x="${i}" style="min-height:34px">Xóa</button></div>`).join('');$('#chips').innerHTML=chips.map((c,i)=>`<button class="chip${chipOn.has(c.t)?' on':''}" data-i="${i}" title="${esc(c.p)}">${esc(c.t)}</button>`).join('')}
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=chips[b.dataset.i];
   if(e.altKey||b.dataset.hold){chips.splice(b.dataset.i,1);LS.set('xt-chips',chips)}else chipOn.has(c.t)?chipOn.delete(c.t):chipOn.add(c.t);
   LS.set('xt-chipon',[...chipOn]);renderChips()};
 $('#chips').oncontextmenu=e=>{const b=e.target.closest('.chip');if(!b)return;e.preventDefault();if(b.dataset.hold){chips.splice(b.dataset.i,1);LS.set('xt-chips',chips);renderChips()}else{b.dataset.hold='1';b.textContent='Xóa nút này?';setTimeout(renderChips,2500)}};
+$('#chipMan').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;chipOn.delete(chips[b.dataset.x].t);chips.splice(b.dataset.x,1);LS.set('xt-chips',chips);LS.set('xt-chipon',[...chipOn]);renderChips()};
+$('#chipReset').onclick=()=>{chips=CHIPS0.map(c=>({...c}));LS.set('xt-chips',chips);renderChips()};
 $('#chipAdd').onclick=()=>{const t=$('#chipName').value.trim(),p=$('#chipText').value.trim();if(!t||!p)return;chips.push({t,p});chipOn.add(t);LS.set('xt-chips',chips);LS.set('xt-chipon',[...chipOn]);$('#chipName').value=$('#chipText').value='';renderChips()};
 
 /* ---------- viết bằng Gemini ---------- */
@@ -380,40 +394,46 @@ function sysWrite(){const g=G[P.genre];const on=chips.filter(c=>chipOn.has(c.t))
     P.style&&`ĐOẠN VĂN MẪU (bắt chước giọng văn, nhịp câu; không chép nội dung):\n${P.style}`,on.length&&'YÊU CẦU THÊM:\n- '+on.map(c=>c.p).join('\n- ')].filter(Boolean).join('\n\n')}
 function prevText(){const i=chapters.indexOf(CH);return chapters.slice(0,i).map(c=>`## ${c.title}\n${clean(c.text)}`).join('\n\n').slice(-40000)}
 async function write(){
-  if(abort)return;const minW=Math.max(0,...chips.filter(c=>chipOn.has(c.t)).map(c=>c.min||0));
-  abort=new AbortController();$('#goStop').disabled=false;$('#goWrite').disabled=true;await wake(true);
+  if(busy())return;const minW=Math.max(0,...chips.filter(c=>chipOn.has(c.t)).map(c=>c.min||0));
+  const ch=CH;abort=new AbortController();$('#goStop').disabled=false;$('#goWrite').disabled=true;$('#goClaude').disabled=true;await wake(true);
   try{
     for(let round=0;round<4;round++){
-      const cur=clean(CH.text).trim(),cont=!!cur;
+      const cur=clean(ch.text).trim(),cont=!!cur;
       const ask=$('#ask').value.trim();
       const u=[prevText()&&`CÁC CHƯƠNG TRƯỚC (để nối mạch, không viết lại):\n${prevText()}`,
-        `YÊU CẦU CHO CHƯƠNG "${CH.title}":\n${ask||'Tự phát triển tiếp theo mạch truyện.'}`,
+        `YÊU CẦU CHO CHƯƠNG "${ch.title}":\n${ask||'Tự phát triển tiếp theo mạch truyện.'}`,
         cont&&`PHẦN ĐÃ VIẾT CỦA CHƯƠNG NÀY:\n${cur.slice(-30000)}\n\nViết tiếp ngay từ chữ cuối cùng ở trên. Không lặp lại, không tóm tắt.${minW?` Chương hiện có ${words(cur)} từ, cần đạt ít nhất ${minW} từ.`:''}`].filter(Boolean).join('\n\n');
-      const base=CH.text.replace(/\s+$/,'');const sep=base?'\n\n':'';
+      const base=ch.text.replace(/\s+$/,'');const sep=base?'\n\n':'';
       const{text,finish}=await gemini({system:sysWrite(),contents:[{role:'user',parts:[{text:u}]}],signal:abort.signal,
-        onText:t=>{CH.text=base+sep+t;$('#txt').value=CH.text;wc();status(`Gemini đang viết… ${words(CH.text).toLocaleString('vi')} từ`)}});
-      CH.text=base+sep+text.trim();await saveCh();
+        onText:t=>{ch.text=base+sep+t;if(CH===ch){$('#txt').value=ch.text;wc()}status(`Gemini đang viết… ${words(ch.text).toLocaleString('vi')} từ`)}});
+      ch.text=base+sep+text.trim();await saveCh();
       if(finish&&finish!=='STOP'&&finish!=='MAX_TOKENS')throw new Error('Gemini dừng: '+finish);
-      if(!minW||words(clean(CH.text))>=minW)break;
-      status(`Mới ${words(CH.text)} từ, viết thêm cho đủ ${minW}…`);
+      if(!minW||words(clean(ch.text))>=minW)break;
+      status(`Mới ${words(ch.text)} từ, viết thêm cho đủ ${minW}…`);
     }
-    status(`Xong: ${words(CH.text).toLocaleString('vi')} từ. Bấm "Rà & sửa" nếu muốn chỉnh.`);
-    notify('Viết xong '+CH.title,words(CH.text).toLocaleString('vi')+' từ');afterChapter(CH);
+    status(`Xong: ${words(ch.text).toLocaleString('vi')} từ. Bấm "Rà & sửa" nếu muốn chỉnh.`);
+    notify('Viết xong '+ch.title,words(ch.text).toLocaleString('vi')+' từ');afterChapter(ch);autoPlot(ch);
   }catch(e){if(e.name==='AbortError')status('Đã dừng. Phần đã viết vẫn được lưu.');else{status(e.message);notify('Lỗi khi viết',e.message)}await saveCh()}
-  finally{abort=null;$('#goStop').disabled=true;$('#goWrite').disabled=false;renderCh();wake(false)}
+  finally{abort=null;$('#goStop').disabled=true;$('#goWrite').disabled=false;$('#goClaude').disabled=false;renderCh();wake(false)}
 }
 $('#goWrite').onclick=write;
 $('#goStop').onclick=()=>abort&&abort.abort();
 $('#goLock').onclick=()=>{const t=$('#txt'),a=t.selectionStart,b=t.selectionEnd;if(a===b){status('Bôi đen đoạn cần giữ nguyên trước đã.');return}
   const v=t.value;const s=v.lastIndexOf('\n',a-1)+1;let e=v.indexOf('\n',b);if(e<0)e=v.length;
-  CH.text=v.slice(0,s)+LOCK_A+'\n'+v.slice(s,e)+'\n'+LOCK_B+v.slice(e);t.value=CH.text;saveCh();status('Đã đánh dấu. Claude sẽ bỏ qua đoạn này.')};
+  CH.text=v.slice(0,s)+LOCK_A+'\n'+v.slice(s,e)+'\n'+LOCK_B+v.slice(e);t.value=CH.text;saveCh();status('Đã đánh dấu. Rà & sửa sẽ bỏ qua đoạn này.')};
 $('#goCopy').onclick=async()=>{try{await navigator.clipboard.writeText(clean(CH.text));status('Đã copy (không kèm dấu giữ nguyên).')}catch{status('Trình duyệt không cho copy.')}};
 $('#goTxt').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([clean(CH.text)],{type:'text/plain'}));a.download=`${P.title} - ${CH.title}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 
+/* ---------- tóm tắt cốt truyện ---------- */
+async function makePlot(src,merge){const{text}=await gemini({temp:.3,system:`Bạn giữ bản tóm tắt cốt truyện cho tác giả, để AI viết các chương sau không quên mạch truyện. ${merge?'Gộp chương mới vào bản tóm tắt hiện có (sự kiện đã có thì không thêm lại)':'Đọc các chương và viết bản tóm tắt'}: theo trình tự thời gian, sự kiện chính, ai làm gì, quan hệ thay đổi ra sao, manh mối còn bỏ ngỏ. Gạch đầu dòng ngắn, tối đa 600 từ, không bình luận. Chỉ trả về bản tóm tắt.`,contents:[{role:'user',parts:[{text:src}]}]});return text.trim()}
+async function autoPlot(ch){if(P.autoPlot===false)return;try{const t=await makePlot(`TÓM TẮT HIỆN CÓ:\n${P.plot||'(trống)'}\n\nCHƯƠNG MỚI "${ch.title}":\n${clean(ch.text)}`,true);if(t){P.plot=t;await saveP();if(document.activeElement!==$('#pPlot'))$('#pPlot').value=t}}catch{}}
+$('#plotAll').onclick=async()=>{$('#pMsg').textContent='Đang tóm tắt…';$('#plotAll').disabled=true;
+  try{const t=await makePlot(chapters.map(c=>`## ${c.title}\n${clean(c.text)}`).join('\n\n').slice(-400000),false);$('#pPlot').value=t;$('#pMsg').textContent='Xong. Bấm Lưu để giữ bản này.'}catch(e){$('#pMsg').textContent=e.message}finally{$('#plotAll').disabled=false}};
+$('#plotAuto').onchange=async e=>{P.autoPlot=e.target.checked;await saveP()};
 /* ---------- Claude rà & sửa ---------- */
 let edits=[],lines=[];
 async function review(){
-  if(abort)return;lines=CH.text.split('\n');let locked=false;const out=[],free=[];
+  if(busy())return;lines=CH.text.split('\n');let locked=false;const out=[],free=[];
   lines.forEach((l,i)=>{const t=l.trim();if(t===LOCK_A){locked=true;return}if(t===LOCK_B){locked=false;return}if(!t)return;
     if(locked)out.push(`[${i}] (đoạn khóa, bỏ qua)`);else{out.push(`[${i}] ${l}`);free.push(i)}});
   if(!free.length){status('Không có đoạn nào để rà.');return}
@@ -430,13 +450,13 @@ Trả về DUY NHẤT JSON hợp lệ (escape dấu " trong chuỗi):
   const ctx=[`Thể loại: ${G[P.genre].n}. ${G[P.genre].c}`,profs().length&&`Nhân vật:\n${allProfText()}`].filter(Boolean).join('\n');
   const user=`${ctx}\n\nCHƯƠNG (mỗi đoạn có số):\n${out.join('\n')}`;
   if(S().fixBy==='manual')return manualReview(sys+'\n\n'+user,free,cap);
-  abort=new AbortController();$('#goStop').disabled=false;$('#goClaude').disabled=true;await wake(true);
+  abort=new AbortController();$('#goStop').disabled=false;$('#goClaude').disabled=true;$('#goWrite').disabled=true;await wake(true);
   try{
     const t=await fixLLM({system:sys,user,signal:abort.signal,onText:t=>status(`Đang rà… ${t.length.toLocaleString('vi')} ký tự`)});
     const j=parseJSON(t);edits=(j.sua||[]).filter(e=>free.includes(+e.p)).slice(0,cap+2).map(e=>({...e,p:+e.p,ok:true}));
     renderRev(j.nhan_xet||'');status(`Đề xuất ${edits.length} chỗ sửa.`);notify('Rà xong '+CH.title,edits.length+' chỗ sửa');
   }catch(e){status(e.name==='AbortError'?'Đã dừng.':e.message)}
-  finally{abort=null;$('#goStop').disabled=true;$('#goClaude').disabled=false;wake(false)}
+  finally{abort=null;$('#goStop').disabled=true;$('#goClaude').disabled=false;$('#goWrite').disabled=false;wake(false)}
 }
 function renderRev(note){
   $('#rev').innerHTML=`<div class="card" style="margin-top:12px"><h3>Nhận xét</h3><p>${esc(note)}</p>
@@ -476,13 +496,18 @@ function renderProf(){const L=profs();$('#pfCount').textContent=L.length;$('#uMo
    <div class="grid">${FIELDS.map(([k,t])=>`<div><label>${t}</label><textarea data-k="${k}" rows="2">${esc(p.f[k]||'')}</textarea></div>`).join('')}</div>
    ${p.log.length?`<h3 style="margin-top:12px">Quá trình phát triển</h3>${p.log.map(l=>`<div class="log"><b>${esc(l.ch)}</b> · ${esc(l.t)}</div>`).join('')}`:''}
    <div class="row" style="margin-top:10px"><button class="pri" data-a="save">Lưu</button><button class="ghost" data-a="del">Xóa nhân vật</button></div></details>`).join('')||'<p class="mut">Chưa có nhân vật nào.</p>';
-  const pend=(P.pending||[]).length;$('[data-v=prof]').innerHTML='Hồ sơ'+(pend?`<span class="badge">${pend}</span>`:'');if(pend&&!$('#uProp').innerHTML)renderProp(P.pending)}
+  const pend=(P.pending||[]).length;$('#updSum').textContent=pend?pend+' đề xuất chờ duyệt':({off:'đang tắt',ask:'tự đề xuất',apply:'tự áp dụng'}[P.autoUpd||'off']);$('[data-v=prof]').innerHTML='Hồ sơ'+(pend?`<span class="badge">${pend}</span>`:'');if(pend&&!$('#uProp').innerHTML)renderProp(P.pending)}
 const saveProf=async()=>{await saveP();renderChars()};
 $('#pfList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('details'),p=profs()[box.dataset.i];
-  if(b.dataset.a==='save'){for(const el of box.querySelectorAll('[data-k]')){if(el.dataset.k==='name')p.name=el.value.trim()||p.name;else p.f[el.dataset.k]=el.value.trim()}p.log.push({ch:'Sửa tay',t:new Date().toLocaleDateString('vi')});await saveProf();renderProf()}
-  if(b.dataset.a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Bấm lần nữa để xóa';return}P.profiles.splice(box.dataset.i,1);await saveProf();renderProf()}};
+  if(b.dataset.a==='save'){const old=p.name,chg=[];for(const el of box.querySelectorAll('[data-k]')){const v=el.value.trim();if(el.dataset.k==='name'){if(v&&v!==p.name){p.name=v;chg.push('tên')}}else if(v!==(p.f[el.dataset.k]||'')){p.f[el.dataset.k]=v;chg.push(FIELDS.find(f=>f[0]===el.dataset.k)[1].toLowerCase())}}
+    const dup=profs().find(x=>x!==p&&x.name.trim().toLowerCase()===p.name.trim().toLowerCase());if(dup){p.name=old;b.textContent='Tên này đã có nhân vật khác dùng';setTimeout(()=>b.textContent='Lưu',2500);return}
+    if(!chg.length){b.textContent='Không có gì thay đổi';setTimeout(()=>b.textContent='Lưu',1500);return}
+    if(p.name!==old&&C&&C.id===p.id)C.name=p.name;
+    if(p.name!==old&&grp.mem.includes(old)){grp.mem=grp.mem.map(n=>n===old?p.name:n);await saveGrp()}
+    p.log.push({ch:'Sửa tay '+new Date().toLocaleDateString('vi'),t:'Đổi '+chg.join(', ')});await saveProf();renderProf()}
+  if(b.dataset.a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Bấm lần nữa để xóa';return}for(const k of['chat','phone'])await idb.del(ck(k,p));P.profiles.splice(box.dataset.i,1);if(C&&C.id===p.id){C=null;chat=null}await saveProf();renderProf()}};
 $('#pfNew').onclick=async()=>{profs().push({id:uid(),name:'Nhân vật mới',f:{},log:[]});await saveProf();renderProf();$('#pfList').lastElementChild.open=true};
-$('#uMode').onchange=async e=>{P.autoUpd=e.target.value;await saveP()};
+$('#uMode').onchange=async e=>{P.autoUpd=e.target.value;await saveP();$('#updSum').textContent={off:'đang tắt',ask:'tự đề xuất',apply:'tự áp dụng'}[P.autoUpd]};
 
 /* dựng từ mô tả */
 $('#bGo').onclick=async()=>{const t=$('#bIn').value.trim();if(!t)return;$('#bMsg').textContent='Gemini đang dựng hồ sơ…';$('#bGo').disabled=true;
@@ -505,7 +530,7 @@ Trả JSON {"cap_nhat":[{"ten":"","moi":false,"thay_doi":{"<mục>":"giá trị 
 $('#uGo').onclick=async()=>{const ch=chapters.find(c=>c.id===$('#uCh').value);if(!ch)return;$('#uMsg').textContent='Đang đọc chương…';$('#uGo').disabled=true;
   try{const prop=await proposeFromChapter(ch);$('#uMsg').textContent=prop.length?'':'Không thấy thay đổi nào đáng ghi.';renderProp(prop,ch.title)}catch(e){$('#uMsg').textContent=e.message}finally{$('#uGo').disabled=false}};
 let PROP=[],PROPSRC='';
-function renderProp(prop,src){PROP=prop.map(x=>({...x,ok:true}));PROPSRC=src||PROP.src||'';if(!PROP.length){$('#uProp').innerHTML='';return}
+function renderProp(prop,src){PROP=prop.map(x=>({...x,ok:true}));PROPSRC=src||PROP.src||'';if(!PROP.length){$('#uProp').innerHTML='';return}$('#updBox').open=true;
   $('#uProp').innerHTML=`<h3 style="margin-top:14px">Đề xuất cập nhật${PROPSRC?' · '+esc(PROPSRC):''}</h3>`+PROP.map((x,i)=>{const old=findProf(x.ten);
     return `<div class="edit"><label class="row" style="color:var(--ink);margin:0;flex-wrap:nowrap"><input type="checkbox" data-i="${i}" checked style="width:auto"><b>${esc(x.ten)}</b>${x.moi?' <span class="badge">mới</span>':''}</label>
     ${x.ghi_nhan?`<div class="why">${esc(x.ghi_nhan)}</div>`:''}
@@ -537,15 +562,16 @@ async function checkImg(c,q){try{const r=await fetch(c.thumb);if(!r.ok)return nu
     {text:`Ảnh dự định dùng cho: "${q}". Trả JSON {"ai":true nếu ảnh trông do AI tạo, render 3D hoặc tranh vẽ kỹ thuật số giả ảnh chụp,"mat_ro":true nếu thấy rõ khuôn mặt người có thể nhận ra,"chu":true nếu có chữ, logo, watermark lớn,"hop":điểm 0-10 mức hợp với mô tả}`}]}]});
   const j=parseJSON(text);return !j.ai&&!j.mat_ro&&!j.chu&&(+j.hop||0)>=5}catch{return null}}
 async function findImage(q,skip=[]){const key=q.toLowerCase();let list=imgCache[key];if(!list)list=imgCache[key]=(await searchImgs(q)).filter(c=>!AIWORDS.test(c.text));
-  const cand=list.filter(c=>!skip.includes(c.src)).sort(()=>Math.random()-.5).slice(0,5);let loose=null;
-  for(const c of cand){const ok=await checkImg(c,q);if(ok===true)return c;if(ok===null&&!loose)loose=c}
-  return S().imgStrict?null:loose}
+  const cand=list.filter(c=>!skip.includes(c.src)).sort(()=>Math.random()-.5).slice(0,5);let loose=null,nul=0;
+  for(const c of cand){const ok=await checkImg(c,q);if(ok===true){lastUnchecked=false;return c}if(ok===null){nul++;if(!loose)loose=c}}
+  lastUnchecked=cand.length>0&&nul===cand.length;return S().imgStrict?null:loose}
+let lastUnchecked=false;
 const splitImg=t=>{const m=String(t).match(/\[ẢNH:\s*([^\]]+)\]/i);return m?{t:t.replace(m[0],'').trim(),q:m[1].trim()}:{t,q:null}};
 function figHTML(o,attr){if(!o.q)return'';if(o.img)return `<figure class="ph"><img src="${esc(o.img.thumb)}" alt="${esc(o.q)}" loading="lazy"><figcaption>Ảnh: <a href="${esc(o.img.link)}" target="_blank" rel="noopener">${esc(o.img.credit)}</a> <button class="ghost" ${attr} style="min-height:30px">Đổi ảnh</button></figcaption></figure>`;
   return `<figure class="ph mut">${o.imgErr?esc(o.imgErr)+` <button class="ghost" ${attr} style="min-height:30px">Thử lại</button>`:'Đang tìm ảnh thật: '+esc(o.q)+'…'}</figure>`}
-let imgBusy=false;
-async function hydrate(items,save,rerender){if(imgBusy)return;const todo=items.filter(o=>o&&o.q&&!o.img&&!o.imgErr);if(!todo.length)return;imgBusy=true;
-  try{for(const o of todo){try{const c=await findImage(o.q,o.skip||[]);if(c)o.img=c;else o.imgErr='Không tìm được ảnh đạt yêu cầu.'}catch(e){o.imgErr=e.message}await save();rerender()}}finally{imgBusy=false}}
+const inFlight=new WeakSet();
+async function hydrate(items,save,rerender){const todo=items.filter(o=>o&&o.q&&!o.img&&!o.imgErr&&!inFlight.has(o));for(const o of todo)inFlight.add(o);
+  for(const o of todo){try{const c=await findImage(o.q,o.skip||[]);if(c)o.img=c;else o.imgErr=lastUnchecked?'Không kiểm được ảnh (nguồn ảnh chặn tải). Tắt "Chỉ hiện ảnh đã kiểm được" trong Cài đặt để xem.':'Không tìm được ảnh đạt yêu cầu.'}catch(e){o.imgErr=e.message}inFlight.delete(o);await save();rerender()}}
 function swapImg(o){if(o.img)(o.skip=o.skip||[]).push(o.img.src);o.img=null;o.imgErr=null}
 
 /* ---------- xúc xắc nhân vật ---------- */
@@ -608,26 +634,29 @@ Thể loại: ${G[P.genre].n}. Thiết lập: ${P.world||''}\nNhân vật đã c
   catch(e){$('#dMsg').textContent=e.message}};
 
 /* ---------- nhân vật ---------- */
-const charList=()=>profs().map(p=>({name:p.name,desc:profText(p).slice(p.name.length+2)}));
+const charList=()=>profs().map(p=>({id:p.id,name:p.name,desc:profText(p).slice(p.name.length+2)}));
+const ck=(kind,c)=>`${kind}:${P.id}:${c.id}`;
+async function loadKey(kind,c){let v=await idb.get(ck(kind,c));if(v==null){const old=`${kind}:${P.id}:${c.name}`;v=await idb.get(old);if(v!=null){await idb.set(ck(kind,c),v);await idb.del(old)}}return v}
 const RULES=`Không viết nội dung lãng mạn hay tình dục với nhân vật dưới 18 tuổi hoặc mô tả không ghi rõ từ 18 tuổi trở lên (khi đó giữ quan hệ ở mức bạn bè), giữa người trong gia đình (kể cả kế, nuôi), hay có cưỡng ép, lợi dụng. Cảnh người lớn phải luôn có đồng thuận.`;
 let C=null,ctab='chat',phone=null,phTab=null,grp={mem:[],msgs:[]},dayBusy=false;
 const blankChat=()=>({msgs:[],mem:[],rel:'Người quen',close:20,world:[],trend:[],ledger:[],room:[],day:null,pending:false,seen:0});
 const pad=n=>String(n).padStart(2,'0'),hm=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())},today=()=>new Date().toLocaleDateString('sv');
 const ST={ranh:'Đang rảnh',ban:'Đang bận',ngu:'Đang ngủ',vang:'Vắng mặt'};
-function nowSlot(){const L=chat?.day?.date===today()?chat.day.lich||[]:[];const t=hm();return L.find(x=>x.tu<=x.den?(t>=x.tu&&t<x.den):(t>=x.tu||t<x.den))||null}
+const nt=t=>{const[a,b]=String(t||'0:0').split(':');return pad(+a||0)+':'+pad(+b||0)};
+function nowSlot(){const L=chat?.day?.date===today()?chat.day.lich||[]:[];const t=hm();return L.find(x=>{const u=nt(x.tu),d=nt(x.den);return u<=d?(t>=u&&t<d):(t>=u||t<d)})||null}
 const asleep=()=>/ngu/.test(nowSlot()?.trang_thai||'');
-function renderChars(){const cs=charList();$('#cSel').innerHTML=cs.length?cs.map(c=>`<option>${esc(c.name)}</option>`).join(''):'<option>Tạo nhân vật ở mục Hồ sơ</option>';
+function renderChars(){const cs=charList(),keep=C&&chat&&cs.find(c=>c.id===C.id);$('#cSel').innerHTML=cs.length?cs.map(c=>`<option value="${esc(c.id)}"${keep&&c.id===keep.id?' selected':''}>${esc(c.name)}</option>`).join(''):'<option>Tạo nhân vật ở mục Hồ sơ</option>';
   $('[data-t=phone]').hidden=P.era!=='modern';$('[data-t=room]').hidden=P.genre!=='game';
-  if((ctab==='phone'&&P.era!=='modern')||(ctab==='room'&&P.genre!=='game'))ctab='chat';loadGroup();openC(cs[0]||null)}
-async function openC(c){C=c;chat=c?{...blankChat(),...((await idb.get(`chat:${P.id}:${c.name}`))||{})}:null;
-  phone=c?await idb.get(`phone:${P.id}:${c.name}`):null;phTab=null;renderAllC();showTab();if(!C)return;
-  await ensureDay();const away=chat.seen&&Date.now()-chat.seen>4*3600e3;chat.seen=Date.now();await saveChat();
-  if(away&&$('#auto').checked&&!asleep())say('',`\nNgười dùng vắng mặt khoảng ${Math.round((Date.now()-chat.seen)/3600e3)||4} giờ. Gửi 1-2 tin như thể bạn đã nhắn trong lúc họ vắng (ghi giờ trong ngoặc vuông), kể chuyện trong ngày.`)}
+  if((ctab==='phone'&&P.era!=='modern')||(ctab==='room'&&P.genre!=='game'))ctab='chat';loadGroup();if(keep&&chat._pid===P.id){C=keep;renderAllC();showTab()}else openC(cs[0]||null)}
+async function openC(c){C=c;chat=c?{...blankChat(),...((await loadKey('chat',c))||{}),_pid:P.id}:null;
+  phone=c?await loadKey('phone',c):null;phTab=null;renderAllC();showTab();if(!C)return;
+  await ensureDay();const gone=chat.seen?Math.round((Date.now()-chat.seen)/3600e3):0;chat.seen=Date.now();await saveChat();
+  if(gone>=4&&$('#auto').checked&&!asleep())say('',`\nNgười dùng vắng mặt khoảng ${gone} giờ. Gửi 1-2 tin như thể bạn đã nhắn trong lúc họ vắng (ghi giờ trong ngoặc vuông), kể chuyện trong ngày.`)}
 function renderAllC(){renderChat();renderPhone();renderWorld();renderMem();renderDay();renderMoney();renderRoom();renderInbox();renderLive()}
-const saveChat=()=>C&&idb.set(`chat:${P.id}:${C.name}`,chat);
-$('#cSel').onchange=e=>openC(charList().find(c=>c.name===e.target.value));
-$('#cTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;ctab=b.dataset.t;showTab()};
-function showTab(){$$('#cTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===ctab));for(const t of['chat','day','phone','world','group','money','room','inbox','mem'])$('#t-'+t).hidden=t!==ctab;if(ctab==='inbox')renderInbox()}
+const saveChat=()=>C&&idb.set(ck('chat',C),chat);
+$('#cSel').onchange=e=>openC(charList().find(c=>c.id===e.target.value));
+$('#cTabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;ctab=b.dataset.t;showTab();const m=b.closest('details');if(m)m.open=false};
+function showTab(){$$('#cTabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===ctab));const more=$('#cTabs .menu summary'),mb=$(`#cTabs .pop [data-t=${ctab}]`);more.textContent=mb?mb.textContent+' ▾':'Thêm ▾';more.style.background=mb?'var(--ink)':'';more.style.color=mb?'var(--bg)':'';for(const t of['chat','day','phone','world','group','money','room','inbox','mem'])$('#t-'+t).hidden=t!==ctab;if(ctab==='inbox')renderInbox()}
 function sysChar(extra=''){const sk=SKIN[P.era],g=G[P.genre],s=nowSlot(),d=chat.day;
   return `Bạn nhập vai ${C.name} trong truyện "${P.title}" (${g.n}). Mô tả: ${C.desc||'(chưa có)'}.
 Thiết lập: ${P.world||'(trống)'}\nCốt truyện: ${P.plot||'(trống)'}\nCác nhân vật khác:\n${allProfText(false)}
@@ -696,7 +725,7 @@ $('#phGen').onclick=async()=>{if(!C)return;$('#phMsg').textContent='Đang tạo�
   try{const{text}=await gemini({system:sysChar(),json:true,temp:1,contents:[{role:'user',parts:[{text:`Tạo nội dung điện thoại của ${C.name}, khớp với truyện và quan hệ các nhân vật. Trả JSON:
 {"thong_bao":[{"app":"","noi_dung":"","luc":""}],"tin_nhan":[{"voi":"tên","tin":[{"ai":"tên","noi":"..."}]}],"cuoc_goi":[{"voi":"","loai":"đến|đi|nhỡ","luc":""}],"vi":{"so_du":"","giao_dich":[{"mo_ta":"","so_tien":"+/-..."}]},"mua_sam":{"don_hang":[{"mon":"","gia":"","trang_thai":""}],"wishlist":[{"mon":"","gia":"","ly_do":""}]},"mang_xa_hoi":[{"tac_gia":"","noi_dung":"","anh":"từ khóa tiếng Anh hoặc chuỗi rỗng","binh_luan":[{"ai":"","noi":""}]}],"story":[{"noi_dung":"chú thích ngắn","anh":"từ khóa tiếng Anh tìm ảnh thật","luc":"","nguoi_xem":[""]}],"theo_doi":{"dang_theo_doi":[""],"nguoi_theo_doi":[""],"ban_chung":[""]},"thoi_gian_dung":{"tong":"","gio_ngu":"","app":[{"ten":"","phut":0}]},"thu_muc_khoa":[{"noi_dung":"","mo_khi":50}],"ghi_chu":[""],"lich":[{"luc":"","viec":""}],"nhac":[{"bai":"","ly_do":""}],"ban_do":[{"noi":"","ghi_chu":""}]}
 5-8 thông báo, 3-6 cuộc trò chuyện, 5-8 giao dịch, 3-5 bài đăng có bình luận qua lại giữa các nhân vật, 2-4 story, 3-5 món trong thư mục khóa với mo_khi từ 30 đến 90 (độ thân thiết cần để mở). Không chép lời bài hát có thật. Trường "anh" theo quy tắc ảnh: không lộ mặt người, chỉ silhouette, sau lưng, một phần tóc, tay, đồ vật, cảnh.`}]}]});
-    phone=parseJSON(text);for(const x of[...(phone.story||[]),...(phone.mang_xa_hoi||[])])x.q=x.anh||null;phone.at=Date.now();await idb.set(`phone:${P.id}:${C.name}`,phone);$('#phMsg').textContent='';phTab='thong_bao';renderPhone()}catch(e){$('#phMsg').textContent=e.message}};
+    phone=parseJSON(text);for(const x of[...(phone.story||[]),...(phone.mang_xa_hoi||[])])x.q=x.anh||null;phone.at=Date.now();await idb.set(ck('phone',C),phone);$('#phMsg').textContent='';phTab='thong_bao';renderPhone()}catch(e){$('#phMsg').textContent=e.message}};
 const list=(a,f)=>(a||[]).map(f).join('');
 function renderPhone(){if(!phone){$('#phTabs').innerHTML='';$('#phone').innerHTML='<p class="mut">Chưa có. Bấm tạo để xem điện thoại của nhân vật.</p>';return}
   phTab=phTab||'thong_bao';$('#phTabs').innerHTML=Object.entries(PH).map(([k,t])=>`<button data-k="${k}" class="${k===phTab?'on':''}">${t}</button>`).join('');
@@ -712,9 +741,9 @@ function renderPhone(){if(!phone){$('#phTabs').innerHTML='';$('#phone').innerHTM
   else if(phTab==='thu_muc_khoa')h=list(d,x=>chat.close>=(+x.mo_khi||50)?`<div class="pi">${esc(x.noi_dung)}</div>`:`<div class="pi mut">Đã khóa · mở khi thân thiết từ ${+x.mo_khi||50} (hiện ${chat.close})</div>`);
   else h=list(d,x=>`<div class="pi">${typeof x==='string'?esc(x):Object.values(x).map((v,i)=>i?`<div class="mut">${esc(v)}</div>`:`<b>${esc(v)}</b>`).join('')}</div>`);
   $('#phone').innerHTML=h||'<p class="mut">Trống. Tạo lại nội dung điện thoại để có mục này.</p>';
-  if(['story','mang_xa_hoi'].includes(phTab)){const who=C,tab=phTab;hydrate(phone[tab]||[],()=>idb.set(`phone:${P.id}:${who.name}`,phone),()=>{if(C===who&&phTab===tab)renderPhone()})}}
+  if(['story','mang_xa_hoi'].includes(phTab)){const who=C,tab=phTab;hydrate(phone[tab]||[],()=>idb.set(ck('phone',who),phone),()=>{if(C===who&&phTab===tab)renderPhone()})}}
 $('#phTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;phTab=b.dataset.k;renderPhone()};
-$('#phone').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.psw){const[t,i]=b.dataset.psw.split(':');swapImg(phone[t][i]);idb.set(`phone:${P.id}:${C.name}`,phone);renderPhone();return}ctab='chat';showTab();
+$('#phone').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.psw){const[t,i]=b.dataset.psw.split(':');swapImg(phone[t][i]);idb.set(ck('phone',C),phone);renderPhone();return}ctab='chat';showTab();
   if(b.dataset.w!=null){const w=phone.mua_sam.wishlist[b.dataset.w];gift(w.mon,'Thấy bạn để trong wishlist')}
   else if(b.dataset.s!=null){const s=phone.story[b.dataset.s];$('#cIn').value=`(Trả lời story "${s.noi_dung.slice(0,60)}") `;$('#cIn').focus()}};
 
@@ -779,11 +808,11 @@ $('#gLoad').onclick=async()=>{const k=$('#gKey').value.trim();if(!k){$('#sMsg').
     const ms=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''));
     $('#gList').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');$('#sMsg').textContent=ms.length+' model. Bấm vào ô Model để chọn.'}catch(e){$('#sMsg').textContent='Lỗi: '+e.message}};
 $('#nOn').onclick=async()=>{if(!('Notification'in window))return;await Notification.requestPermission();renderSet()};
-$('#exp').onclick=async()=>{const ks=await idb.keys(),o={};for(const k of ks)o[k]=await idb.get(k);o['xt-chips']=chips;
+$('#exp').onclick=async()=>{const ks=await idb.keys(),o={};for(const k of ks)o[k]=await idb.get(k);o['xt-chips']=chips;o['xt-mythemes']=LS.get('xt-mythemes',{});o['xt-theme']=LS.get('xt-theme',null);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='xuong-truyen-'+new Date().toLocaleDateString('sv')+'.json';a.click()};
-$('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());
-  for(const[k,v]of Object.entries(o)){if(k==='xt-chips'){chips=v;LS.set('xt-chips',v)}else if(k==='projects'){const old=(await idb.get('projects'))||[];const ids=new Set(v.map(p=>p.id));await idb.set('projects',[...old.filter(p=>!ids.has(p.id)),...v])}else await idb.set(k,v)}
-  $('#sMsg').textContent='Đã nhập.';renderChips();await loadAll()}catch(err){$('#sMsg').textContent='File không hợp lệ.'}};
+$('#imp').onchange=async e=>{const f=e.target.files[0];if(!f||busy())return;try{const o=JSON.parse(await f.text());
+  for(const[k,v]of Object.entries(o)){if(k==='xt-mythemes'||k==='xt-theme'){if(v)LS.set(k,v)}else if(k==='xt-chips'){chips=v;LS.set('xt-chips',v)}else if(k==='projects'){const old=(await idb.get('projects'))||[];const ids=new Set(v.map(p=>p.id));await idb.set('projects',[...old.filter(p=>!ids.has(p.id)),...v])}else await idb.set(k,v)}
+  $('#sMsg').textContent='Đã nhập.';myThemes=LS.get('xt-mythemes',{});TH=LS.get('xt-theme',TH);applyTheme();renderTheme();renderChips();await loadAll()}catch(err){$('#sMsg').textContent='File không hợp lệ.'}};
 
 
 /* ---------- giao diện ---------- */
@@ -816,6 +845,7 @@ $('#thFont').onchange=e=>{TH.font=e.target.value;LS.set('xt-theme',TH);applyThem
 $('#thSize').onchange=e=>{TH.size=+e.target.value||18;LS.set('xt-theme',TH);applyTheme()};
 $('#thSave').onclick=()=>{const n=$('#thName').value.trim();if(!n)return;myThemes[n]=curVars();LS.set('xt-mythemes',myThemes);TH={...TH,name:n};delete TH.custom;LS.set('xt-theme',TH);$('#thName').value='';applyTheme();renderTheme()};
 applyTheme();
+document.addEventListener('click',e=>{for(const m of $$('details.menu[open]'))if(!m.contains(e.target)||(e.target.closest('.pop button')&&e.target.id!=='chDel'))m.open=false});
 /* ---------- điều hướng ---------- */
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('nav button').forEach(x=>x.classList.toggle('on',x===b));
   for(const v of['write','lib','prof','char','set'])$('#v-'+v).hidden=v!==b.dataset.v;if(b.dataset.v==='set'){renderSet();renderTheme()}if(b.dataset.v==='prof')renderProf();scrollTo(0,0)};
