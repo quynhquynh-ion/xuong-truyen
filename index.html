@@ -61,10 +61,28 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
 .tright{display:flex;align-items:center;gap:8px;flex-shrink:0}.bell{position:relative;min-height:40px;width:40px;padding:0;display:grid;place-items:center;border-radius:50%}
 .bdg{position:absolute;top:-2px;right:-4px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .bell.ring svg{animation:ring .8s ease}@keyframes ring{20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.srow{display:flex;gap:12px;overflow-x:auto;padding:22px 2px 8px;margin:0 0 6px;scroll-snap-type:x proximity;scrollbar-width:none}.srow::-webkit-scrollbar{display:none}
+.sti{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;min-height:0;width:72px;flex-shrink:0;scroll-snap-align:start;color:inherit;font:inherit}
+.sav{width:62px;height:62px;border-radius:50%;padding:3px;background:var(--line);display:grid;place-items:center}.sti.ring .sav{background:conic-gradient(from 200deg,var(--acc),#e8a33d,var(--acc))}.sti.on .sav{background:var(--ink)}.sti.other{opacity:.55}
+.av{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px;border:2px solid var(--bg);overflow:hidden}
+.snm{font-size:12px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.snote{position:absolute;top:-18px;left:50%;transform:translateX(-50%);max-width:86px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 7px;font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px #0001}
+.pairbar .csw,.pairbar .parr{display:none}.pairbar{grid-template-columns:1fr}
+.sp .sphd{display:flex;gap:14px;align-items:center}.sp .spav{width:92px;height:92px;flex-shrink:0;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--acc),#e8a33d,var(--acc))}
+.sp .bub{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin:8px 0 0;font-size:14px}.sp .pl{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.sp .pl .n{width:22px;color:var(--mut);text-align:right}
+.sp .post{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}.sp h4{margin:16px 0 6px;font-size:14px;color:var(--mut);font-weight:600}
+html.dark #masc svg{filter:drop-shadow(0 0 1px #fff9) drop-shadow(0 0 6px #fff3)}
+.mp{position:fixed;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:55;display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 8px 24px #0003;max-width:640px;margin:0 auto}
+.mp img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--line);flex-shrink:0}.mpt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px}.mpt b,.mpt>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mpt>span{color:var(--mut)}
+.mpbar{height:3px;background:var(--line);border-radius:2px;margin:4px 0 2px;overflow:hidden}.mpbar i{display:block;height:100%;width:0;background:var(--acc)}.mpn{font-size:10.5px;color:var(--mut)}.mpn a{color:var(--acc)}
+.sp button.pl{width:100%;background:none;border:0;border-top:1px solid var(--line);border-radius:0;min-height:0;color:inherit;font:inherit;cursor:pointer}
+body:has(#mp:not([hidden])) #toasts{transform:translateY(-78px)}
 .npanel{position:fixed;inset:0;background:#0006;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:12px}
 .nsheet{background:var(--bg);border-radius:18px;width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:14px 14px 18px;box-shadow:0 20px 50px #0004}
 .nit{display:flex;gap:10px;padding:10px 6px;border-top:1px solid var(--line);cursor:pointer;text-align:start;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;border-radius:0;min-height:0;font:inherit;color:inherit}
 .nit .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:7px;flex-shrink:0}.nit.read .dot{background:transparent}.nit .nb{flex:1;min-width:0}.nit .nm{font-size:12px;color:var(--mut)}
+.btnf{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;font-size:13px;border:1px solid var(--line);border-radius:999px;cursor:pointer;margin:0}
+.thpics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.thpics button{padding:0;min-height:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:1}.thpics img{width:100%;height:100%;object-fit:cover;display:block}
+body.bgimg{background-image:linear-gradient(color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 92%,transparent)),var(--bgimg);background-size:cover;background-attachment:fixed;background-position:center}
 .nit .nt{font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .top b{font-size:20px}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}nav{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:6px;z-index:5;justify-content:space-around}nav .logo{display:none}nav button{flex:1;text-align:center;font-size:13px;padding:0 4px}main{padding:14px 12px 100px}}
@@ -82,6 +100,8 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   <div id="actbar" class="actbar" role="status" aria-live="polite" hidden></div>
   <div id="toasts" class="toasts"></div>
   <div class="top"><b id="pname">Chưa có truyện</b><span class="tright"><span class="mut" id="pgenre"></span><button class="bell ghost" id="bell" aria-label="Thông báo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.5A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm-2.4 15.5a2.5 2.5 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="bdg" id="bellN" hidden></span></button></span></div>
+  <div class="mp" id="mp" hidden><img id="mpCov" alt=""><div class="mpt"><b id="mpT"></b><span id="mpA"></span><div class="mpbar"><i id="mpBar"></i></div><span class="mpn">Bản nghe thử khoảng 30 giây · <a id="mpYt" target="_blank" rel="noopener">Nghe đủ bài</a> · <a id="mpYt2" target="_blank" rel="noopener">YouTube</a></span></div><button class="ghost sm" id="mpPlay" aria-label="Phát hoặc tạm dừng">▶</button><button class="ghost sm" id="mpNext" aria-label="Bài tiếp">⏭</button><button class="ghost sm" id="mpX" aria-label="Tắt nhạc">✕</button></div>
+  <div class="npanel" id="spPanel" hidden><div class="nsheet sp" id="spSheet" role="dialog" aria-label="Trang cá nhân"></div></div>
   <div class="npanel" id="nPanel" hidden><div class="nsheet" role="dialog" aria-label="Thông báo"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">Thông báo</h3><button class="ghost sm" id="nClose" aria-label="Đóng">✕</button></div>
     <div class="row" style="margin:8px 0"><select id="nFilter" style="flex:1"><option value="all">Tất cả</option><option value="chat">Tin từ nhân vật</option><option value="story">Viết, hồ sơ, hệ thống</option></select><button class="ghost sm" id="nRead">Đã đọc hết</button><button class="ghost sm" id="nClear">Xóa hết</button></div>
     <div id="nList"></div></div></div>
@@ -91,7 +111,13 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   .part{margin:0 0 14px;scroll-margin-top:70px}.part.locked .ptxt{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--card))}
   .phd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:14px}.phd .sp{flex:1}
   button.sm{min-height:32px;padding:4px 10px;font-size:13px}.pask{font-size:14px;color:var(--mut);background:var(--card);border-left:3px solid var(--acc);padding:8px 10px;margin:0 0 6px;white-space:pre-line}
-  .mocrow{margin:0 0 10px}.emptyp{padding:24px 8px;text-align:center}
+  .mocrow{margin:0 0 10px}
+  .prd{font:var(--rs,18px)/1.8 var(--rf,Literata),Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-wrap:anywhere}
+  .prd p{margin:0 0 .85em}.prd p:last-child{margin-bottom:0}.prd i{font-style:italic;color:color-mix(in srgb,var(--ink) 82%,var(--acc))}.prd b{font-weight:700}
+  .fsys{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82em;line-height:1.6;background:color-mix(in srgb,var(--acc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:10px;padding:10px 12px;margin:0 0 .9em;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 12%,transparent)}
+  .fq{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:.86em;line-height:1.6;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--line) 35%,var(--card));border-radius:0 10px 10px 0;padding:8px 12px;margin:0 0 .9em}
+  .flock{border-left:3px dashed var(--acc);padding-left:10px;margin:0 0 .85em}
+  .pplan{white-space:pre-line;font-size:13px}.emptyp{padding:24px 8px;text-align:center}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
   .chip{min-height:38px;border-radius:999px;font-size:14px;padding:0 12px}
   .chip.on{background:var(--acc2);border-color:var(--acc);color:var(--ink)}
@@ -184,11 +210,15 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
       <label for="pCurPrice">Mức giá tham khảo</label><input id="pCurPrice" placeholder="ví dụ: bữa ăn khoảng 20 tinh tệ, lương tháng lính khoảng 3.000">
       <p class="mut" style="margin:12px 0 0">Nhân vật của thế giới này nằm ở mục Hồ sơ.</p>
       <label for="pPlot">Tóm tắt cốt truyện đến hiện tại</label><textarea id="pPlot" rows="6"></textarea>
+      <label for="pXH" style="margin-top:12px">Bảng xưng hô (mỗi dòng một cặp, ví dụ: Lục Viễn → Thẩm Ninh: gọi là em, tự xưng anh). App tự cập nhật khi đọc chương, tin nhắn; bạn sửa tay được.</label>
+      <textarea id="pXH" rows="4" placeholder="Lục Viễn → Thẩm Ninh: gọi là em, tự xưng anh&#10;Thẩm Ninh → Lục Viễn: gọi là anh, tự xưng em"></textarea>
       <label for="pMem" style="margin-top:12px">Bộ nhớ của thế giới này: mỗi lần viết gửi kèm bao nhiêu chữ của các chương trước</label>
       <select id="pMem"><option value="save">Tiết kiệm: khoảng 40 nghìn ký tự gần nhất</option><option value="mid">Vừa: khoảng 150 nghìn ký tự gần nhất (mặc định)</option><option value="all">Nhớ hết: gửi cả truyện</option></select>
       <p class="mut" id="memEst" style="font-size:13px;margin:4px 0 8px"></p>
       <div class="row" style="margin-top:6px"><button id="plotAll">Tóm tắt lại từ đầu</button><label class="row" style="margin:0;color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="plotAuto" style="width:auto"> Tự cập nhật sau mỗi chương</label></div>
       <label for="pStyle">Đoạn văn mẫu bạn muốn bắt chước (tùy chọn)</label><textarea id="pStyle" rows="4"></textarea>
+      <div class="row" style="margin-top:6px"><button class="ghost sm" id="stAna">Phân tích văn phong</button><button class="ghost sm" id="stLib">Lưu làm văn phong chung cho thể loại này</button><span class="mut" id="stMsg" style="font-size:13px"></span></div>
+      <label for="pStyleCard">Thẻ văn phong (app gửi kèm mỗi lần viết để mọi model giữ cùng một giọng; sửa tay được)</label><textarea id="pStyleCard" rows="6" placeholder="Bấm Phân tích văn phong, hoặc để trống để dùng văn phong chung của thể loại."></textarea>
       <details class="fold" id="histBox"><summary>Lịch sử thay đổi <span class="mut" id="histSum"></span></summary><p class="mut" style="margin:0">Mỗi lần app tự cập nhật, bản cũ của thế giới và toàn bộ hồ sơ được lưu ở đây.</p><div id="histList"></div></details>
       <div class="row" style="margin-top:14px"><button class="pri" id="pSave">Lưu</button><button class="ghost" id="pDel">Xóa thế giới</button><span class="mut" id="pMsg"></span></div>
     </div>
@@ -289,9 +319,10 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
   </section>
 
   <section id="v-char" hidden>
-    <div class="pairbar"><div><label for="meSel">Bạn đang là</label><select id="meSel"></select></div><span class="parr" aria-hidden="true">↔</span><div><label for="cSel">Nói chuyện với</label><select id="cSel"></select></div></div>
+    <div class="srow" id="sRow" aria-label="Chọn nhân vật"></div>
+    <div class="pairbar"><div><label for="meSel">Bạn đang là</label><select id="meSel"></select></div><span class="parr" aria-hidden="true">↔</span><div class="csw"><label for="cSel">Nói chuyện với</label><select id="cSel"></select></div></div>
     <p class="mut" id="pairNote" style="margin:6px 0 0"></p>
-    <div class="card" id="cEmpty" hidden><b>Chưa có ai để trò chuyện.</b><p class="mut" style="margin:4px 0 0">Vào mục Hồ sơ tạo một đối phương (và persona của bạn nếu muốn), hoặc gõ mô tả vào ô yêu cầu bên Viết, app sẽ tự tạo.</p></div>
+    <div class="card" id="cEmpty" hidden><b id="cEmptyT">Chưa có ai để trò chuyện.</b><p class="mut" id="cEmptyP" style="margin:4px 0 8px"></p><button class="pri" id="cEmptyB">Mở Hồ sơ</button></div>
     <div id="cBody">
     <p class="live" id="live" hidden></p>
     <div class="tabs" id="cTabs" style="overflow:visible;flex-wrap:wrap"><button data-t="chat" class="on">Trò chuyện</button><button data-t="act">Hoạt động</button><button data-t="jr">Nhật ký</button><button data-t="phone">Điện thoại</button>
@@ -350,6 +381,12 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
       <label for="gKey">API key AI Studio</label><input id="gKey" type="password" autocomplete="off">
       <label for="gModel">Model viết chương</label><div class="row"><input id="gModel" list="gList" style="flex:1"><button id="gLoad">Tải danh sách model</button></div><datalist id="gList"></datalist>
       <p class="mut" id="useMsg" style="margin:6px 0 0"></p>
+      <label for="gWrite2">Model viết phụ: cùng viết khi model chính hết lượt (bản Flash thường, không dùng bản lite)</label><input id="gWrite2" list="gList" placeholder="gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash">
+      <label for="writeMode">Cách chia lượt viết</label><select id="writeMode"><option value="prio">Ưu tiên model chính, hết lượt mới chuyển (giọng văn đều nhất)</option><option value="alt">Xen kẽ: mỗi mốc một model (đỡ hao model chính)</option></select>
+      <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="planOn" style="width:auto"> Đọc kỹ yêu cầu và lập dàn ý trước khi viết (dùng model khác, không tốn lượt model chính)</label>
+      <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="auditOn" style="width:auto"> Tự soát sau khi viết: xưng hô lệch, lỗi chữ, lặp cụm, chữ nước ngoài (dùng model lập dàn ý)</label>
+      <label for="gPlan">Model lập dàn ý</label><input id="gPlan" list="gList" placeholder="gemini-3.7-flash">
+      <label for="orKey">Key OpenRouter (không bắt buộc). Có key thì thêm model ngoài Gemini vào ô Model viết phụ bằng cách ghi or:tên-model</label><input id="orKey" type="password" autocomplete="off">
       <label for="gFast">Model việc nhẹ: hồ sơ, nhắn tin, kiểm ảnh, tóm tắt (nên chọn bản lite cho nhanh)</label><input id="gFast" list="gList" placeholder="mặc định gemini-3.5-flash-lite">
       <label for="wThink">Độ suy nghĩ khi viết chương</label><select id="wThink"><option value="low">Thấp: nhanh, ít tốn</option><option value="medium">Vừa (mặc định, giống AI Studio)</option><option value="high">Cao: chậm, kỹ hơn</option></select>
       <label for="chapLen">Tự sang chương mới khi chương đã dài quá (số từ, 0 = không tự chia)</label><input id="chapLen" type="number" min="0" step="500">
@@ -376,6 +413,10 @@ main{padding:20px 18px 110px;max-width:1000px;width:100%;margin:0 auto}
       <div class="row"><button id="nOn">Bật thông báo</button><span class="mut" id="nMsg"></span></div>
       <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="wake" style="width:auto"> Giữ màn hình sáng khi đang viết (giúp điện thoại không ngắt giữa chừng)</label></details>
       <details class="fold"><summary>Giao diện</summary>
+      <div class="card" style="margin:0 0 10px"><b>Tạo theme từ ảnh</b><p class="mut" style="margin:2px 0 8px;font-size:13px">App đọc màu trong ảnh rồi tự phối nền, chữ, màu nhấn sao cho vẫn dễ đọc.</p>
+        <div class="row"><input id="thQ" placeholder="Tìm ảnh trên mạng, ví dụ: hoa anh đào đêm" style="flex:1"><button id="thFind">Tìm</button><label class="ghost btnf">Ảnh của bạn<input type="file" accept="image/*" id="thImg" hidden></label></div>
+        <div id="thPics" class="thpics"></div>
+        <label class="row" style="color:var(--ink);flex-wrap:nowrap;margin-top:6px"><input type="checkbox" id="thBgOn" style="width:auto"> Dùng luôn ảnh làm hình nền (mờ nhẹ)</label><span class="mut" id="thMsg" style="font-size:13px"></span></div>
       <div class="chips" id="thList"></div>
       <div class="grid" id="thEdit"></div>
       <div class="row" style="margin-top:8px"><label for="thFont" style="margin:0">Font chữ khi đọc, viết</label><select id="thFont" style="width:auto"><option>Literata</option><option>Noto Serif</option><option>Lora</option><option>Be Vietnam Pro</option><option>Noto Sans</option></select>
@@ -403,7 +444,7 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=index
 const tx=async(m,f)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('kv',m);const q=f(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
 return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k)),keys:()=>tx('readonly',s=>s.getAllKeys())}})();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const DEF={gKey:'',gModel:'gemini-3.8-flash',gTemp:1,cKey:'',cModel:'claude-sonnet-5-5',cPct:30,wake:true,fixBy:'duo',gFix:'',gFast:'gemini-3.5-flash-lite',gBack:'gemini-3.6-flash, gemini-3.1-flash-lite',r2Prov:'',r2Key:'',r2Model:'',imgSrc:'openverse',pexKey:'',imgStrict:true,chapLen:6000,autoAsk:true,wThink:'medium'};
+const DEF={gKey:'',gModel:'gemini-3.8-flash',gTemp:1,cKey:'',cModel:'claude-sonnet-5-5',cPct:30,wake:true,fixBy:'duo',gFix:'',gFast:'gemini-3.5-flash-lite',gBack:'gemini-3.6-flash, gemini-3.1-flash-lite',r2Prov:'',r2Key:'',r2Model:'',imgSrc:'openverse',pexKey:'',imgStrict:true,chapLen:6000,autoAsk:true,wThink:'medium',gWrite2:'gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash',gPlan:'gemini-3.7-flash',planOn:true,auditOn:true,writeMode:'prio',orKey:''};
 const S=()=>({...DEF,...LS.get('xt-set',{})});
 
 /* ---------- quy tắc & thẻ thể loại ---------- */
@@ -435,16 +476,19 @@ const G={
  trinh_tham:{n:'Trinh thám · phá án',era:'modern',c:`Manh mối công bằng với người đọc: mọi chi tiết giải án phải xuất hiện trước khi giải. Điều tra là công việc tẻ nhạt có kết quả: hỏi cung, đối chiếu, chờ giám định. Hung thủ có động cơ người thường hiểu được. Nhịp chậm ở thu thập, nhanh ở lật mở. CẤM: thiên tài nhìn một cái là đoán ra, thú nhận dài dòng ở cuối.`},
  hao_mon:{n:'Hào môn · thương chiến',era:'modern',c:`Tiền và quyền tả bằng cơ chế: cổ phần, hội đồng, hợp đồng, quan hệ gia tộc. Người giàu cũng mệt, cũng tính toán chuyện nhỏ. Thương chiến thắng bằng thông tin và thời điểm, không bằng quát tháo. Thoại lịch sự mà sắc. CẤM: tổng tài bá đạo, ném thẻ đen, hợp đồng hôn nhân kiểu khuôn mẫu.`},
  xuyen_nhanh:{n:'Xuyên nhanh · nhiều thế giới',era:'modern',c:`Mỗi thế giới nhỏ có luật riêng, giọng riêng, nhân vật tự tin vào đời họ; nhân vật chính phải học luật trước khi phá luật. Cái giá của việc rời đi (người ở lại, ký ức) phải được nhắc. Hệ thống có cá tính, không phải máy phát nhiệm vụ. CẤM: thế giới nào cũng là ngôn tình cùng một kiểu, công lược bằng vả mặt.`},
+ dan_quoc:{n:'Dân quốc',era:'danquoc',c:`Thời loạn đầu thế kỷ 20: tô giới, quân phiệt, ngân hàng tư, vũ trường, báo chí, tiếng súng ngoài tiền tuyến. Dựng không gian bằng đồ vật đúng thời (máy hát, điện tín, xe hơi đen, thảm Ba Tư, kính màu, áo dài kiểu mới, âu phục). Câu dài nhiều tầng, từ Hán Việt trang trọng có chừng mực, so sánh cổ điển. Gia tộc, hôn ước, liên minh là bàn cờ quyền lực. Thoại ngắn, sắc, nhiều ẩn ý. CẤM: tổng tài khoác áo dân quốc, đại soái bá đạo chỉ dịu với một người.`},
+ tay_huyen:{n:'Fantasy · dị giới',era:'codai',c:`Thế giới có lịch sử sâu: mở bằng toàn cảnh, tàn tích, chủng tộc và trật tự hiện tại, rồi hạ dần xuống cận cảnh nhân vật. Tên địa danh, chủng tộc theo lối Hán Việt nhất quán. Ma pháp, huyết mạch có giá và giới hạn. Dị chủng tả bằng hành vi (tai cụp khi sợ, mắt đổi màu) chứ không chỉ liệt kê. Hài đến từ chênh lệch nhận thức giữa các nhân vật. CẤM: ma vương bá đạo hồi sinh rồi vô địch ngay, thánh nữ thuần khiết một màu.`},
  vo_han:{n:'Vô hạn lưu · phó bản',era:'modern',c:`Phó bản có luật chơi rõ, người chơi và người đọc cùng suy luận; chết là thật, sai luật là trả giá. Đội hình có người giỏi người kém, tin tưởng phải xây từ hành động. Kinh dị đến từ quy tắc lạ và chi tiết đời thường lệch đi một chút. CẤM: nhân vật chính biết trước mọi thứ, quy tắc thay đổi tùy tiện để cứu nhân vật.`},
 };
 const ERAS={co_trang:['cotrang'],nt_hd:['modern'],nt_ct:['cotrang'],nt_cd:['codai'],tinh_te:['modern'],mat_the:['modern'],doi_thuong:['modern','cotrang','codai'],linh_di:['modern','cotrang'],game:['modern'],
- huyen_huyen:['cotrang'],vo_hiep:['cotrang'],dien_van:['cotrang','codai'],do_thi_di_nang:['modern'],giai_tri:['modern'],trinh_tham:['modern','cotrang'],hao_mon:['modern'],xuyen_nhanh:['modern','cotrang'],vo_han:['modern']};
-const ERAN={modern:'Hiện đại / tương lai',cotrang:'Cổ trang',codai:'Cổ đại (bộ lạc, tiền sử)'};const erasOf=g=>ERAS[g]||['modern','cotrang','codai'];
+ huyen_huyen:['cotrang'],vo_hiep:['cotrang'],dien_van:['cotrang','codai'],do_thi_di_nang:['modern'],giai_tri:['modern'],trinh_tham:['modern','cotrang'],hao_mon:['modern'],xuyen_nhanh:['modern','cotrang'],vo_han:['modern'],dan_quoc:['danquoc'],tay_huyen:['codai','cotrang']};
+const ERAN={danquoc:'Dân quốc (đầu thế kỷ 20)',modern:'Hiện đại / tương lai',cotrang:'Cổ trang',codai:'Cổ đại (bộ lạc, tiền sử)'};const erasOf=g=>ERAS[g]||['modern','cotrang','codai'];
 function fixEra(p){const ok=erasOf(p.genre);if(!ok.includes(p.era)){const was=p.era;p.era=ok.includes(G[p.genre]?.era)?G[p.genre].era:ok[0];return was}return null}
 function renderEraSel(g,cur){const ok=erasOf(g);$('#pEra').innerHTML=ok.map(e=>`<option value="${e}"${e===cur?' selected':''}>${ERAN[e]}</option>`).join('');if(!ok.includes(cur))$('#pEra').value=ok.includes(G[g].era)?G[g].era:ok[0];
   $('#eraNote').textContent=ok.length===1?`${G[g].n} chỉ hợp với bối cảnh ${ERAN[ok[0]].toLowerCase()}.`:''}
 const SKIN={
  modern:{msg:'tin nhắn',money:'chuyển khoản',call:'cuộc gọi nhỡ',photo:'ảnh',news:'mạng xã hội',music:'bài hát',unit:'đ',group:'nhóm chat',journal:'cuốn sổ tay'},
+ danquoc:{msg:'thư tay, điện tín hoặc điện thoại bàn',money:'đồng bạc, ngân phiếu',call:'cuộc gọi điện thoại bàn không ai nhấc máy',photo:'tấm ảnh chụp đen trắng',news:'báo sáng, lời đồn ở vũ trường và phòng trà',music:'đĩa hát cho máy quay đĩa',unit:' đồng bạc',group:'buổi tiệc salon',journal:'cuốn sổ bìa da'},
  cotrang:{msg:'thư tay hoặc ngọc giản truyền âm',money:'ngân phiếu, túi tiền',call:'người đưa tin đến mà không gặp',photo:'bức tranh hoặc bài thơ đề tặng',news:'lời đồn ở trà lâu, cáo thị',music:'khúc đàn',unit:' lượng bạc',group:'buổi tụ họp ở trà lâu',journal:'cuộn giấy'},
  codai:{msg:'vật nhắn gửi qua người hoặc tín hiệu khói',money:'đồ trao đổi (muối, da thú, răng thú)',call:'dấu vết để lại trước cửa hang',photo:'hình khắc trên vách hang',news:'chuyện kể bên đống lửa, tin từ bộ lạc khác',music:'điệu trống, tiếng hát',unit:' phần muối',group:'buổi ngồi quanh đống lửa',journal:'tấm da thuộc'}
 };
@@ -476,25 +520,29 @@ function jobEnd(id){JOBS.delete(id);renderJobs()}
 function renderJobs(){const el=$('#actbar');if(!el)return;const L=[...JOBS.values()];el.hidden=!L.length;
   el.innerHTML=L.map(j=>`<div class="job"><span class="spin" aria-hidden="true"></span><b>${esc(j.label)}</b><span class="mut">${esc(j.model||'')} · ${j.note?esc(j.note):j.n?`đang nhận chữ, ${j.n.toLocaleString('vi')} ký tự`:'đang suy nghĩ'} · ${Math.round((Date.now()-j.t0)/1000)} giây</span></div>`).join('')}
 setInterval(()=>{if(JOBS.size)renderJobs()},1000);
-function toast(msg,{undo,ms=7000,kind='',act}={}){const box=$('#toasts');if(!box)return;const t=document.createElement('div');t.className='toast '+kind;t.setAttribute('role','status');
+function toast(msg,{undo,ms=7000,kind='',act}={}){const box=$('#toasts');if(!box)return;while(box.children.length>=2)box.firstElementChild.remove();const t=document.createElement('div');t.className='toast '+kind;t.setAttribute('role','status');
   t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button class="ghost tu">Hoàn tác</button>':''}${act?`<button class="ghost ta">${esc(act[0])}</button>`:''}<button class="ghost tx" aria-label="Đóng">✕</button>`;box.appendChild(t);
   const close=()=>t.remove();t.querySelector('.tx').onclick=close;if(undo)t.querySelector('.tu').onclick=()=>{undo();close()};if(act)t.querySelector('.ta').onclick=()=>{act[1]();close()};setTimeout(close,undo?Math.max(ms,15000):ms)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* chọn model theo việc, tự chuyển khi quá tải */
 /* hạn mức ngày của Gemini đặt lại lúc 0h giờ Thái Bình Dương (khoảng 15h giờ Việt Nam) */
 const pday=()=>new Date(Date.now()-8*3600e3).toISOString().slice(0,10);const isOut=m=>LS.get('xt-out',{})[m]===pday();const markOut=m=>{const o=LS.get('xt-out',{});o[m]=pday();LS.set('xt-out',o)};
-function modelChain(kind,force){const s=S(),fast=s.gFast||DEF.gFast;const main=force||(kind==='write'?s.gModel:fast);
-  const back=String(s.gBack||DEF.gBack).split(',').map(x=>x.trim()).filter(Boolean);
-  /* việc nhẹ không lấn sang model viết để giữ lượt viết của gói miễn phí */
-  const L=[...new Set(kind==='write'?[main,...back]:[main,...back.filter(m=>m!==s.gModel)])].filter(Boolean),ok=L.filter(m=>!isOut(m));
-  if(kind==='write'&&L[0]!==ok[0]&&ok.length)toast(`${L[0]} đã hết lượt hôm nay (đặt lại khoảng 15h), đang viết bằng ${ok[0]}.`,{ms:5000});return ok.length?ok:L}
+const lst=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
+function writers(){const s=S();return[...new Set([s.gModel,...lst(s.gWrite2??DEF.gWrite2)])].filter(Boolean)}
+function modelChain(kind,force){const s=S(),fast=s.gFast||DEF.gFast,back=lst(s.gBack||DEF.gBack);let L;
+  if(kind==='write'){const w=writers();L=force?[force,...w.filter(m=>m!==force)]:w}
+  else if(kind==='plan')L=[force||s.gPlan||DEF.gPlan,...writers().slice(1),fast];
+  else L=[force||fast,...back.filter(m=>m!==s.gModel)];
+  L=[...new Set(L)].filter(Boolean);const ok=L.filter(m=>!isOut(m));
+  if(kind==='write'&&!force&&L[0]!==ok[0]&&ok.length)toast(`${L[0]} đã hết lượt hôm nay (đặt lại khoảng 15h), đang viết bằng ${ok[0]}.`,{ms:5000});return ok.length?ok:L}
 const THINK=[{thinkingLevel:'low'},{thinkingBudget:512},null];
 function countUse(model){const u=LS.get('xt-usage',{});if(u.date!==today())Object.assign(u,{date:today(),c:{}});u.c=u.c||{};u.c[model]=(u.c[model]||0)+1;LS.set('xt-usage',u)}
-async function gemini1({system,contents,onText,signal,json,temp,model,light},job){
+const LANG=`NGÔN NGỮ (bắt buộc): chỉ dùng tiếng Việt cho mọi chữ bạn viết ra. Không chèn chữ Hán, kana, chữ Hàn, pinyin hay câu tiếng Anh vào lời văn và lời thoại; thuật ngữ nước ngoài thì dịch sang tiếng Việt hoặc dùng từ Hán Việt. Ngoại lệ: tên riêng đã có trong truyện, từ mượn đã quen dùng (ok, wifi, app…), và dòng [ẢNH: …] khi được yêu cầu.`;
+async function gemini1({system,contents,onText,signal,json,temp,model,light,think},job){
   const s=S();if(!s.gKey)throw new Error('Chưa có API key Gemini (vào Cài đặt).');
   const tk='xt-think:'+model;let ti=light?LS.get(tk,0):2,waited=false,noWT=false;
-  for(;;){const body={systemInstruction:{parts:[{text:system}]},contents,generationConfig:{temperature:temp??+s.gTemp,maxOutputTokens:65536}};
-    if(json)body.generationConfig.responseMimeType='application/json';if(THINK[ti])body.generationConfig.thinkingConfig=THINK[ti];else if(!light&&!noWT&&s.wThink&&s.wThink!=='medium')body.generationConfig.thinkingConfig={thinkingLevel:s.wThink};
+  for(;;){const body={systemInstruction:{parts:[{text:system+'\n\n'+LANG}]},contents,generationConfig:{temperature:temp??+s.gTemp,maxOutputTokens:65536}};
+    if(json)body.generationConfig.responseMimeType='application/json';if(THINK[ti])body.generationConfig.thinkingConfig=THINK[ti];else if(!light&&!noWT){const lv=think||s.wThink;if(lv&&lv!=='medium')body.generationConfig.thinkingConfig={thinkingLevel:lv}}
     let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(s.gKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})}
     catch(e){if(e.name==='AbortError')throw e;const er=new Error('Mất kết nối tới Gemini');er.retry=true;throw er}
     countUse(model);
@@ -512,8 +560,20 @@ async function gemini1({system,contents,onText,signal,json,temp,model,light},job
         if(t){text+=t;jobSet(job,{n:text.length});onText&&onText(text)}if(c?.finishReason)finish=c.finishReason}}
     if(!text&&finish&&!['STOP','MAX_TOKENS'].includes(finish)){const er=new Error('Gemini dừng giữa chừng: '+finish);er.retry=finish==='OTHER';throw er}
     return{text,finish,model}}}
+async function oaiGen({system,contents,onText,signal,json,temp,model},job){const s=S(),[pv,...rest]=model.split(':'),m=rest.join(':');
+  const base=pv==='groq'?R2B.groq:R2B.openrouter,key=pv==='groq'?(s.groqKey||(s.r2Prov==='groq'?s.r2Key:'')):(s.orKey||(s.r2Prov==='openrouter'?s.r2Key:''));
+  if(!key){const er=new Error(`Chưa có key cho ${pv==='groq'?'Groq':'OpenRouter'}`);er.retry=true;throw er}
+  const msgs=[{role:'system',content:system+'\n\n'+LANG+(json?'\nChỉ trả về JSON hợp lệ, không thêm chữ nào khác.':'')},...contents.map(c=>({role:c.role==='model'?'assistant':'user',content:c.parts.map(x=>x.text||'').join('\n')}))];
+  let r;try{r=await fetch(base+'/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+key,...(pv!=='groq'?{'X-Title':'Xuong Truyen'}:{})},body:JSON.stringify({model:m,stream:true,temperature:temp??+s.gTemp,max_tokens:32000,messages:msgs})})}
+  catch(e){if(e.name==='AbortError')throw e;const er=new Error('Mất kết nối tới '+pv);er.retry=true;throw er}
+  countUse(model);if(!r.ok){const t=await r.text();const er=new Error(`${model} ${r.status}: `+t.slice(0,200));er.retry=[402,404,408,429,500,502,503,504].includes(r.status);er.daily=/per-day|per day|daily/i.test(t);throw er}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';
+  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+    while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;
+      try{const t=JSON.parse(d).choices?.[0]?.delta?.content;if(t){text+=t;jobSet(job,{n:text.length});onText&&onText(text)}}catch{}}}
+  if(!text){const er=new Error(model+' không trả chữ nào');er.retry=true;throw er}return{text,finish:'STOP',model}}
 async function gemini(o){const kind=o.kind||'light',chain=modelChain(kind,o.model),job=jobStart(o.label||'Gemini',chain[0]);
-  try{for(let i=0;;i++){try{jobSet(job,{model:chain[i],note:''});return await gemini1({...o,model:chain[i],light:kind!=='write'},job)}
+  try{for(let i=0;;i++){try{jobSet(job,{model:chain[i],note:''});return await(/^(or|groq):/.test(chain[i])?oaiGen({...o,model:chain[i]},job):gemini1({...o,model:chain[i],light:kind==='light',think:o.think||(kind==='plan'?'high':undefined)},job))}
     catch(e){if(e.daily)markOut(chain[i]);if(e.name==='AbortError'||!e.retry||i>=chain.length-1)throw e;const why=e.daily?'hết lượt hôm nay':'đang quá tải';jobSet(job,{note:`${chain[i]} ${why}, chuyển sang ${chain[i+1]}`,n:0});toast(`${chain[i]} ${why}, chuyển sang ${chain[i+1]}.`,{ms:5000});await sleep(700)}}}
   finally{jobEnd(job)}}
 async function claude({system,user,onText,signal,max=20000}){
@@ -535,7 +595,7 @@ async function fixLLM({system,user,onText,signal}){const s=S();
 const R2B={openrouter:'https://openrouter.ai/api/v1',groq:'https://api.groq.com/openai/v1'},R2M={openrouter:'openrouter/free',groq:'llama-3.3-70b-versatile'};
 async function oai({system,user,signal,onText}){const s=S(),base=R2B[s.r2Prov];if(!base||!s.r2Key)throw new Error('Chưa cài người rà thứ hai.');
   const r=await fetch(base+'/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.r2Key,...(s.r2Prov==='openrouter'?{'X-Title':'Xuong Truyen'}:{})},
-    body:JSON.stringify({model:s.r2Model||R2M[s.r2Prov],stream:true,temperature:.4,messages:[{role:'system',content:system},{role:'user',content:user}]})});
+    body:JSON.stringify({model:s.r2Model||R2M[s.r2Prov],stream:true,temperature:.4,messages:[{role:'system',content:system+'\n\n'+LANG},{role:'user',content:user}]})});
   if(!r.ok)throw new Error(s.r2Prov+' '+r.status+': '+(await r.text()).slice(0,200));
   const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';
   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
@@ -555,7 +615,7 @@ let NOTIFS=null;const loadN=async()=>NOTIFS??=((await idb.get('notifs'))||[]);co
 async function addNotif(title,body,tgt={}){await loadN();const n={id:uid(),at:Date.now(),title,body:String(body||''),pid:tgt.pid||P?.id||'',world:tgt.world||(P?worldTitle():''),kind:tgt.cid?'chat':'story',cid:tgt.cid||'',me:tgt.me||'',who:tgt.who||'',read:false};
   if(tgt.cid&&C&&C.id===tgt.cid&&P&&n.pid===P.id&&ctab==='chat'&&!document.hidden&&$('#v-char')&&!$('#v-char').hidden)n.read=true;
   NOTIFS.unshift(n);await saveN();renderBell(!n.read);if(!n.read&&tgt.cid)toast(`${tgt.who||title}: ${n.body.slice(0,80)}`,{act:['Xem',()=>openNotif(n)],ms:8000});return n}
-function renderBell(ring){const k=(NOTIFS||[]).filter(n=>!n.read).length;$('#bellN').hidden=!k;$('#bellN').textContent=k>99?'99+':k;if(ring){const b=$('#bell');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}if(!$('#nPanel').hidden)renderNotifs()}
+function renderBell(ring){if(P&&$('#sRow'))try{renderRow()}catch{}const k=(NOTIFS||[]).filter(n=>!n.read).length;$('#bellN').hidden=!k;$('#bellN').textContent=k>99?'99+':k;if(ring){const b=$('#bell');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}if(!$('#nPanel').hidden)renderNotifs()}
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'vừa xong':m<60?m+' phút trước':m<1440?Math.round(m/60)+' giờ trước':new Date(t).toLocaleDateString('vi')};
 function renderNotifs(){const f=$('#nFilter').value,L=(NOTIFS||[]).filter(n=>f==='all'||n.kind===f);
   $('#nList').innerHTML=L.map(n=>`<button class="nit${n.read?' read':''}" data-n="${esc(n.id)}"><span class="dot"></span><span class="nb"><b>${esc(n.title)}</b><span class="nt">${esc(n.body)}</span><span class="nm">${esc(n.world)}${n.me?' · bạn là '+esc(profAny(n.pid,n.me)?.name||'persona cũ'):''} · ${ago(n.at)}</span></span></button>`).join('')||'<p class="mut" style="padding:18px 4px">Chưa có thông báo nào.</p>'}
@@ -582,11 +642,11 @@ async function loadAll(){projects=(await idb.get('projects'))||[];if(!projects.l
 async function openP(p){P=p;LS.set('xt-cur',p.id);{const was=fixEra(p);if(was){saveP();setTimeout(()=>toast(`Bối cảnh ${ERAN[was].toLowerCase()} không hợp với ${G[p.genre].n}, mình đổi sang ${ERAN[p.era].toLowerCase()}.`),600)}}chapters=(await idb.get('ch:'+p.id))||[];chapters.forEach(normCh);if(!chapters.length){newChapter();await saveCh()}
   CH=chapters[chapters.length-1];renderTop();renderLib();renderCh();renderProf();renderChars();renderTropes();wroll={};renderWDice();roll={};renderDice()}
 const saveP=()=>idb.set('projects',projects);
-const saveCh=()=>idb.set('ch:'+P.id,chapters);
+const saveCh=()=>idb.set('ch:'+P.id,JSON.parse(JSON.stringify(chapters,(k,v)=>k==='_edit'||k==='_rt'?undefined:v)));
 function renderTop(){$('#pname').textContent=P.worldName?P.worldName+(P.title&&P.title!==P.worldName?' · '+P.title:''):P.title;$('#pgenre').textContent=G[P.genre]?.n||''}
 function renderLib(){$('#pSel').innerHTML=projects.map(p=>`<option value="${esc(p.id)}"${p.id===P.id?' selected':''}>${esc(p.worldName?p.worldName+' · '+p.title:p.title)}</option>`).join('');
   $('#pGenre').innerHTML=Object.entries(G).map(([k,g])=>`<option value="${k}"${k===P.genre?' selected':''}>${esc(g.n)}</option>`).join('');
-  renderEraSel(P.genre,P.era);for(const k of['title','world','plot','style'])$('#p'+k[0].toUpperCase()+k.slice(1)).value=P[k]||'';$('#plotAuto').checked=P.autoPlot!==false;$('#pWorldName').value=P.worldName||'';$('#pCurName').value=P.currency?.ten||'';$('#pCurUnit').value=P.currency?.don_vi||'';$('#pCurPrice').value=P.currency?.muc_gia||'';$('#pMem').value=P.mem||'mid';memEst();renderHist()}
+  renderEraSel(P.genre,P.era);for(const k of['title','world','plot','style'])$('#p'+k[0].toUpperCase()+k.slice(1)).value=P[k]||'';$('#plotAuto').checked=P.autoPlot!==false;$('#pWorldName').value=P.worldName||'';$('#pCurName').value=P.currency?.ten||'';$('#pCurUnit').value=P.currency?.don_vi||'';$('#pCurPrice').value=P.currency?.muc_gia||'';$('#pMem').value=P.mem||'mid';$('#pStyleCard').value=P.styleCard||'';$('#pStyleCard').placeholder=styleLib()[P.genre]?'Đang dùng văn phong chung của '+G[P.genre].n+': '+styleLib()[P.genre].slice(0,90)+'…':'Bấm Phân tích văn phong, hoặc để trống.';$('#pXH').value=P.xungho||'';memEst();renderHist()}
 $('#pSel').onchange=e=>{if(busy()){e.target.value=P.id;return}openP(projects.find(p=>p.id===e.target.value))};
 $('#pGenre').onchange=e=>{renderEraSel(e.target.value,$('#pEra').value)};
 $('#pNew').onclick=async()=>{if(busy())return;const p=blankP();projects.push(p);await saveP();await openP(p)};
@@ -607,9 +667,19 @@ function renderCh(){$('#chSel').innerHTML=chapters.map(c=>`<option value="${esc(
   $('#ask').value=CH.ask||'';renderParts();wc();$('#goWrite').textContent=CH.parts.length?'Viết tiếp':'Viết';$('#rev').innerHTML=''}
 function wc(){$('#wc').textContent=CH.title+' · '+CH.parts.length+' mốc · '+words(clean(chText(CH))).toLocaleString('vi')+' từ'}
 const fmtT=t=>new Date(t).toLocaleString('vi',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
-function partHTML(p,i){return `<div class="part${p.lock?' locked':''}" id="pt-${esc(p.id)}" data-pid="${esc(p.id)}"><div class="phd"><b>Mốc ${i+1}</b><span class="mut">${fmtT(p.at)} · <span class="pwc">${words(p.text).toLocaleString('vi')}</span> từ${p.lock?' · đang giữ nguyên':''}${p.own?' · bạn tự viết':''}</span><span class="sp"></span>
-  ${p.ask?'<button class="ghost sm" data-pa="ask">Yêu cầu</button>':''}<button class="ghost sm" data-pa="lock">${p.lock?'Bỏ giữ':'Giữ nguyên'}</button>${p.own?'':'<button class="ghost sm" data-pa="redo">Viết lại</button>'}<button class="ghost sm" data-pa="del">Xóa</button></div>
-  ${p.ask?`<div class="pask" hidden>${esc(p.ask)}</div>`:''}<textarea class="ptxt" aria-label="Nội dung mốc ${i+1}" spellcheck="false">${esc(p.text)}</textarea></div>`}
+const inl=t=>esc(t).replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1<i>$2</i>');
+const SYSL=/^【|^\[(hệ thống|thông báo|nhiệm vụ|giao diện|bảng|cảnh báo|phần thưởng|system)/i;
+function fmt(t){const L=String(t||'').split('\n');let h='',grp=null,buf=[],lock=false;
+  const flush=()=>{if(grp)h+=`<div class="${grp}">${buf.join('')}</div>`;grp=null;buf=[]};
+  L.forEach((l,i)=>{const x=l.trim();if(x===LOCK_A){flush();lock=true;h+='<div class="flock">';return}if(x===LOCK_B){flush();if(lock){h+='</div>';lock=false}return}
+    if(!x){flush();return}const k=SYSL.test(x)?'fsys':/^>/.test(x)?'fq':null;
+    if(k){if(grp!==k)flush();grp=k;buf.push(`<div data-l="${i}">${inl(k==='fq'?x.replace(/^>\s?/,''):x)}</div>`);return}
+    flush();h+=`<p data-l="${i}">${inl(x)}</p>`});
+  flush();if(lock)h+='</div>';return h||'<p class="mut">(trống, bấm Sửa để tự viết)</p>'}
+const short=m=>String(m||'').replace(/^gemini-/,'').replace(/^or:/,'');
+function partHTML(p,i){const ed=!!p._edit;return `<div class="part${p.lock?' locked':''}${ed?' editing':''}" id="pt-${esc(p.id)}" data-pid="${esc(p.id)}"><div class="phd"><b>Mốc ${i+1}</b><span class="mut">${fmtT(p.at)} · <span class="pwc">${words(p.text).toLocaleString('vi')}</span> từ${p.model?' · '+esc(short(p.model)):''}${p.lock?' · đang giữ nguyên':''}${p.own?' · bạn tự viết':''}</span><span class="sp"></span>
+  ${p.ask?'<button class="ghost sm" data-pa="ask">Yêu cầu</button>':''}${p.plan?'<button class="ghost sm" data-pa="plan">Dàn ý</button>':''}<button class="ghost sm" data-pa="edit">${ed?'Xong':'Sửa'}</button><button class="ghost sm" data-pa="audit">Soát lại</button><button class="ghost sm" data-pa="lock">${p.lock?'Bỏ giữ':'Giữ nguyên'}</button>${p.own?'':'<button class="ghost sm" data-pa="redo">Viết lại</button>'}<button class="ghost sm" data-pa="del">Xóa</button></div>
+  ${p.ask?`<div class="pask" hidden>${esc(p.ask)}</div>`:''}${p.plan?`<div class="pask pplan" hidden>${esc(p.plan)}</div>`:''}<div class="prd"${ed?' hidden':''}>${fmt(p.text)}</div><textarea class="ptxt" aria-label="Nội dung mốc ${i+1}" spellcheck="false"${ed?'':' hidden'}>${esc(p.text)}</textarea></div>`}
 const autoField=CSS.supports?.('field-sizing','content');
 const grow=t=>{if(autoField||!t.isConnected||t.offsetParent===null)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 const growAll=()=>{for(const t of $$('#parts .ptxt'))grow(t)};addEventListener('resize',()=>requestAnimationFrame(growAll));document.fonts?.ready.then(growAll);
@@ -621,13 +691,16 @@ let tSave;const saveSoon=()=>{clearTimeout(tSave);tSave=setTimeout(saveCh,600)};
 $('#parts').addEventListener('input',e=>{const t=e.target.closest('.ptxt');if(!t)return;const p=partOf(t);if(!p)return;p.text=t.value;grow(t);syncCh(CH);t.closest('.part').querySelector('.pwc').textContent=words(p.text).toLocaleString('vi');wc();saveSoon()});
 $('#parts').addEventListener('focusin',e=>{const t=e.target.closest('.ptxt');if(t)lastPart=t});
 $('#parts').onclick=async e=>{const b=e.target.closest('[data-pa]');if(!b)return;const p=partOf(b),box=b.closest('.part');if(!p)return;const a=b.dataset.pa;
-  if(a==='ask'){const q=box.querySelector('.pask');q.hidden=!q.hidden;return}
+  if(a==='ask'){const q=box.querySelector('.pask:not(.pplan)');q.hidden=!q.hidden;return}
+  if(a==='audit'){if(busy())return;if(!p.text.trim())return;b.disabled=true;b.textContent='Đang soát…';try{const n=await audit(CH,p);if(!n)toast('Soát xong mốc này: không thấy lỗi xưng hô, chữ hay lặp cụm.')}catch(err){toast('Chưa soát được: '+err.message.slice(0,80),{kind:'err'})}finally{if(b.isConnected){b.disabled=false;b.textContent='Soát lại'}}return}
+  if(a==='plan'){const q=box.querySelector('.pplan');q.hidden=!q.hidden;return}
+  if(a==='edit'){p._edit=!p._edit;if(!p._edit)await saveCh();renderParts();const t=document.querySelector(`#pt-${p.id} .ptxt`);if(p._edit&&t){grow(t);t.focus()}document.getElementById('pt-'+p.id)?.scrollIntoView({block:'nearest'});return}
   if(a==='lock'){p.lock=!p.lock;await saveCh();renderParts();toast(p.lock?'Mốc này sẽ được giữ nguyên khi rà sửa.':'Đã bỏ giữ nguyên.');return}
   if(a==='redo'){if(busy())return;write({redo:p});return}
   if(a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Bấm lần nữa';setTimeout(()=>{b.dataset.sure='';b.textContent='Xóa'},3000);return}
     const i=CH.parts.indexOf(p),ch=CH;CH.parts.splice(i,1);syncCh(CH);await saveCh();renderParts();wc();toast('Đã xóa mốc '+(i+1)+'.',{undo:async()=>{ch.parts.splice(i,0,p);syncCh(ch);await saveCh();if(CH===ch){renderParts();wc()}}})}};
 $('#mocSel').onchange=e=>{const el=document.getElementById('pt-'+e.target.value);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});e.target.value=''};
-$('#addPart').onclick=async()=>{const p={id:uid(),ask:'',text:'',at:Date.now(),own:true};CH.parts.push(p);await saveCh();renderParts();const t=document.querySelector(`#pt-${p.id} .ptxt`);t.scrollIntoView({behavior:'smooth',block:'center'});t.focus()};
+$('#addPart').onclick=async()=>{const p={id:uid(),ask:'',text:'',at:Date.now(),own:true,_edit:true};CH.parts.push(p);await saveCh();renderParts();const t=document.querySelector(`#pt-${p.id} .ptxt`);t.scrollIntoView({behavior:'smooth',block:'center'});t.focus()};
 $('#ask').oninput=()=>{CH.ask=$('#ask').value;saveSoon()};
 $('#chSel').onchange=e=>{if(busy()){e.target.value=CH.id;return}CH=chapters.find(c=>c.id===e.target.value);renderCh()};
 $('#chNew').onclick=async()=>{if(busy())return;CH=newChapter();await saveCh();renderCh()};
@@ -653,15 +726,69 @@ $('#chipAdd').onclick=()=>{const t=$('#chipName').value.trim(),p=$('#chipText').
 
 /* ---------- viết bằng Gemini ---------- */
 const LOCK_A='[[giữ]]',LOCK_B='[[/giữ]]';
+const FOREIGN=/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+async function fixForeign(t){if(!FOREIGN.test(t))return t;const L=t.split('\n'),bad=L.map((l,i)=>[i,l]).filter(([,l])=>FOREIGN.test(l));
+  try{const{text}=await gemini({label:'Sửa chữ nước ngoài lẫn vào',json:true,temp:.3,system:'Bạn là biên tập viên tiếng Việt. Các dòng sau bị lẫn chữ Hán, Nhật hoặc Hàn. Viết lại TỪNG dòng hoàn toàn bằng tiếng Việt, giữ nguyên nghĩa, giọng văn, xưng hô và các dấu định dạng *, **, 【】, >. Trả JSON {"dong":[{"i":số dòng,"moi":"dòng đã sửa"}]}.',contents:[{role:'user',parts:[{text:bad.map(([i,l])=>`[${i}] ${l}`).join('\n')}]}]});
+    for(const d of parseJSON(text).dong||[])if(L[d.i]!=null&&d.moi&&!FOREIGN.test(d.moi))L[d.i]=d.moi;return L.join('\n')}catch{return t}}
+const stripFmt=t=>clean(t).replace(/\*\*([^*\n]+?)\*\*/g,'$1').replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g,'$1$2').replace(/^>\s?/gm,'');
 const clean=t=>t.split('\n').filter(l=>l.trim()!==LOCK_A&&l.trim()!==LOCK_B).join('\n');
 function sysWrite(){const g=G[P.genre];const on=chips.filter(c=>chipOn.has(c.t));
   return [BASE,`THỂ LOẠI: ${g.n}\n${g.c}`,P.world&&`THIẾT LẬP THẾ GIỚI:\n${P.world}`,profs().length&&`HỒ SƠ NHÂN VẬT (giữ đúng tuổi, tính cách, xưng hô, hiện trạng):\n${allProfText()}`,P.plot&&`CỐT TRUYỆN ĐẾN HIỆN TẠI:\n${P.plot}`,
+    `TẢ CẢNH: mỗi lần đổi cảnh hoặc đổi thời điểm, dựng không gian 3-6 câu bằng ít nhất ba giác quan (ánh sáng, âm thanh nền, mùi, nhiệt độ, chất liệu đồ vật), lồng vào hành động chứ không liệt kê. Giữa cảnh, thỉnh thoảng chen một chi tiết môi trường thay đổi theo diễn biến.
+LOGIC: nguyên nhân đi trước kết quả; nhân vật chỉ biết điều họ đã thấy hoặc được kể; thời gian, vết thương, đồ vật, tiền bạc khớp với phần trước.
+ĐỊNH DẠNG (dùng có chừng mực, đúng chỗ): *nghiêng* cho suy nghĩ nội tâm nguyên văn hoặc từ cần nhấn nhẹ; **đậm** rất hiếm, cho chữ in trên vật hoặc tiếng hét; giao diện hệ thống, bảng game, thông báo nhiệm vụ đặt trên dòng riêng trong ngoặc 【…】; tin nhắn, thư, ghi chú được trích nguyên văn thì mỗi dòng bắt đầu bằng "> ".`,
+    P.xungho&&`BẢNG XƯNG HÔ (bắt buộc giữ đúng; chỉ đổi khi truyện có lý do rõ như cãi nhau, giận, thân hơn, và đổi xong phải nhất quán, không nhảy qua lại giữa tôi/cậu, tao/mày, anh/em):\n${P.xungho}`,
+    styleCard()&&`THẺ VĂN PHONG (giữ đúng giọng này dù bạn là model nào):\n${styleCard()}`,
     tropeRule(),P.style&&`ĐOẠN VĂN MẪU (bắt chước giọng văn, nhịp câu; không chép nội dung):\n${P.style}`,on.length&&'YÊU CẦU THÊM:\n- '+on.map(c=>c.p).join('\n- ')].filter(Boolean).join('\n\n')}
+const STYLE0={
+ dan_quoc:`Ngôi ba bám sát một nhân vật, nội tâm lạnh mà sắc. Câu dài nhiều tầng, nhịp chậm, từ Hán Việt trang trọng xen so sánh cổ điển (như lụa, như mảnh sứ vỡ), nhưng một câu không chồng quá ba tính từ Hán Việt. Không gian dựng bằng đồ vật đúng thời: máy hát, thảm, kính màu, xe hơi, đèn pha, mùi trầm, mùi thuốc súng. Ngoại hình có vài dấu hiệu nhận diện cố định (nốt ruồi, kiểu mắt, nhẫn) và nhắc lại đúng lúc cao trào, không lặp mỗi đoạn. Tương phản giữa vẻ ngoài và bên trong. Xen hồi ức ngắn để giải thích vết thương cũ. Thoại trong ngoặc kép, ngắn, nhiều ẩn ý, xưng hô theo vị thế gia tộc. Kết cảnh bằng một hình ảnh mang tính biểu tượng.`,
+ doi_thuong:`Câu ngắn, động từ mạnh, nhịp nhanh. Chi tiết nghèo khó cụ thể: giá tiền, đồ cũ sứt mẻ, mùi bếp, mùi cầu thang, tiếng động tượng thanh. Thoại bằng gạch đầu dòng (—), khẩu ngữ, cộc, có thể chửi thề nhẹ khi hợp nhân vật. Tình cảm thể hiện bằng hành động thể chất và việc vặt (nấu ăn, trả tiền, gõ trán) thay cho lời nói. Tin nhắn, lịch làm việc trích nguyên văn. Ngắt cảnh bằng ***. Xưng hô giữa hai người cố định trong suốt cảnh (đã tao–mày thì giữ tao–mày), chỉ đổi khi có lý do rõ.`,
+ tay_huyen:`Mở chương bằng toàn cảnh thế giới và lịch sử ngắn, rồi hạ dần xuống cận cảnh. Địa danh, chủng tộc đặt theo lối Hán Việt, nhất quán. Luân phiên điểm nhìn giữa hai nhân vật trong cùng chương để tạo chênh lệch nhận thức và hài. Độc thoại nội tâm và tiếng động tượng thanh in nghiêng, tượng thanh đặt dòng riêng. Dị chủng tả bằng phản ứng cơ thể (tai cụp, mắt đổi màu khi sợ). Nhân vật hoang dã nói câu cụt; nhân vật cổ xưa nói trang trọng, ra lệnh. Thoại trong ngoặc kép.`};
+const styleLib=()=>({...STYLE0,...LS.get('xt-stylelib',{})});
+const styleCard=()=>P.styleCard?.trim()||styleLib()[P.genre]||'';
+$('#stAna').onclick=async()=>{const t=$('#pStyle').value.trim();if(t.length<300){$('#stMsg').textContent='Dán đoạn văn mẫu dài hơn chút (ít nhất vài đoạn).';return}$('#stAna').disabled=true;$('#stMsg').textContent='Đang phân tích…';
+  try{const{text}=await gemini({kind:'plan',label:'Phân tích văn phong',temp:.4,system:'Bạn là biên tập viên văn học tiếng Việt. Phân tích văn phong của đoạn văn mẫu thành một THẺ VĂN PHONG ngắn (120-220 chữ) để một nhà văn khác viết tiếp đúng giọng: ngôi kể và điểm nhìn, độ dài và nhịp câu, mật độ tả và cách tả (giác quan, đồ vật), cách tả nhân vật, cách viết thoại (ngoặc kép hay gạch đầu dòng, khẩu ngữ), cách dùng in nghiêng, cách ngắt cảnh, xưng hô, và 2-3 tật cần tránh (từ lặp, chồng tính từ…). Viết thành chỉ dẫn, không trích nguyên câu của đoạn mẫu. Chỉ trả về thẻ.',contents:[{role:'user',parts:[{text:t.slice(0,20000)}]}]});
+    $('#pStyleCard').value=text.trim();P.styleCard=text.trim();await saveP();$('#stMsg').textContent='Xong. Thẻ đã lưu cho thế giới này.'}catch(e){$('#stMsg').textContent=e.message}finally{$('#stAna').disabled=false}};
+$('#stLib').onclick=()=>{const c=$('#pStyleCard').value.trim();if(!c){$('#stMsg').textContent='Chưa có thẻ văn phong để lưu.';return}const L=LS.get('xt-stylelib',{});L[P.genre]=c;LS.set('xt-stylelib',L);$('#stMsg').textContent='Đã lưu làm văn phong chung cho '+G[P.genre].n+'.'};
+$('#pStyleCard').onchange=async e=>{P.styleCard=e.target.value.trim();await saveP()};
 const MEM={save:40000,mid:150000,all:2500000};const memN=()=>MEM[P.mem]||MEM.mid;
 function memEst(){const all=chapters.reduce((n,c)=>n+clean(c.text||'').length,0),sent=Math.min(all,memN()),tk=Math.round((sent+(P.world||'').length+(P.plot||'').length+allProfText().length+8000)/3.5/1000);
   $('#memEst').textContent=`Truyện hiện dài khoảng ${all<1000?"chưa tới 1":Math.round(all/1000).toLocaleString("vi")} nghìn ký tự. Mỗi lần viết sẽ gửi khoảng ${tk} nghìn token (ước lượng), kèm tóm tắt cốt truyện và hồ sơ nhân vật.`+(P.mem==='all'&&tk>200?' Mức này lớn với gói miễn phí: dễ chạm giới hạn token mỗi phút, app sẽ tự chờ rồi thử lại.':'')}
+$('#pXH').onchange=async e=>{P.xungho=e.target.value.trim();await saveP();toast('Đã lưu bảng xưng hô.')};
 $('#pMem').onchange=async e=>{P.mem=e.target.value;await saveP();memEst();toast('Đã đổi bộ nhớ của thế giới này.')};
 function prevText(ch){const i=chapters.indexOf(ch);return chapters.slice(0,i).map(c=>`## ${c.title}\n${clean(c.text||'')}`).join('\n\n').slice(-memN())}
+const PLANSYS=`Bạn là biên tập viên kiêm người lập dàn ý cho tiểu thuyết tiếng Việt. Đọc THẬT KỸ yêu cầu của tác giả, đối chiếu thiết lập, hồ sơ, bảng xưng hô, tóm tắt và đoạn cuối truyện, rồi lập dàn ý chi tiết cho đoạn sắp viết. Không viết văn, chỉ lập kế hoạch.
+Trả JSON: {"phai_co":["mọi điều tác giả yêu cầu, tách từng ý cụ thể, giữ nguyên tên, số, thứ tự, giọng điệu tác giả muốn"],"nhip":[{"canh":"tên cảnh ngắn","khong_gian":"địa điểm, giờ, ánh sáng, âm thanh, mùi, nhiệt độ cụ thể","dien_bien":"ai làm gì, theo thứ tự, vì sao","noi_tam":"điều nhân vật nghĩ mà không nói ra","thoai":"điểm phải có trong thoại"}],"lien_mach":["sự thật từ phần trước phải giữ đúng"],"xung_ho":["A gọi B là …, tự xưng …"],"tranh":["điều dễ sai hoặc sáo cần tránh ở đoạn này"]}
+Khoảng một nhịp cho mỗi 800-1200 từ cần viết. Logic chặt: nguyên nhân trước kết quả, nhân vật chỉ biết điều họ đã biết. Chỗ nào tác giả không nói, đề xuất hướng hợp lý và ít sáo nhất.`;
+async function makePlan(ch,ask,minW,cur){const g=G[P.genre];
+  const u=[`THỂ LOẠI: ${g.n}`,P.world&&`THIẾT LẬP:\n${P.world.slice(0,8000)}`,profs().length&&`HỒ SƠ:\n${allProfText().slice(0,12000)}`,P.xungho&&`BẢNG XƯNG HÔ:\n${P.xungho}`,P.plot&&`TÓM TẮT CỐT TRUYỆN:\n${P.plot.slice(-8000)}`,
+    cur&&`ĐOẠN CUỐI TRUYỆN:\n${cur.slice(-5000)}`,`YÊU CẦU CỦA TÁC GIẢ CHO ĐOẠN NÀY CỦA "${ch.title}":\n${ask||'(không có yêu cầu riêng, tự phát triển tiếp hợp lý)'}`,minW&&`ĐỘ DÀI CẦN VIẾT: khoảng ${minW} từ`].filter(Boolean).join('\n\n');
+  const{text}=await gemini({kind:'plan',label:'Đọc yêu cầu, lập dàn ý',json:true,temp:.7,system:PLANSYS,contents:[{role:'user',parts:[{text:u}]}]});const j=parseJSON(text);
+  const L=[];if(j.phai_co?.length)L.push('PHẢI CÓ:\n- '+j.phai_co.join('\n- '));
+  if(j.nhip?.length)L.push('NHỊP:\n'+j.nhip.map((x,i)=>`${i+1}. ${x.canh||''}\n   Không gian: ${x.khong_gian||''}\n   Diễn biến: ${x.dien_bien||''}${x.noi_tam?'\n   Nội tâm: '+x.noi_tam:''}${x.thoai?'\n   Thoại: '+x.thoai:''}`).join('\n'));
+  if(j.lien_mach?.length)L.push('LIỀN MẠCH:\n- '+j.lien_mach.join('\n- '));if(j.xung_ho?.length)L.push('XƯNG HÔ:\n- '+j.xung_ho.join('\n- '));if(j.tranh?.length)L.push('TRÁNH:\n- '+j.tranh.join('\n- '));
+  return L.join('\n\n')}
+const STOPW=new Set('và của là có không những các một đã đang sẽ cho ở thì mà này đó với như trong ra vào lên xuống lại cũng rồi nữa thôi chỉ được bị khi nào gì ai ta nó em anh chị tôi tao mày cậu hắn người cái con hơn rất quá vẫn còn từ đến theo trên dưới sau trước nhưng nên vì để mình chúng họ đi bên nơi lúc'.split(' '));
+const DUPW=new Set('trong của là và những các một đã đang sẽ cho ở thì mà với như được bị này'.split(' '));
+function lint(t){const w=(t.toLowerCase().normalize('NFC').match(/\p{L}+/gu))||[],big={},names=new Set(profs().flatMap(p=>nName(p.name).split(' ')));
+  for(let i=0;i<w.length-1;i++){if(STOPW.has(w[i])||STOPW.has(w[i+1]))continue;const k=w[i]+' '+w[i+1];big[k]=(big[k]||0)+1}
+  const lim=Math.max(4,Math.round(w.length/1500));const rep=Object.entries(big).filter(([k,n])=>n>=lim&&!k.split(' ').some(x=>names.has(x))).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const dup=[];for(let i=0;i<w.length-1;i++)if(w[i]===w[i+1]&&DUPW.has(w[i]))dup.push(w[i]+' '+w[i]);return{rep,dup:[...new Set(dup)]}}
+async function audit(ch,part){const L=part.text.split('\n'),lt=lint(part.text);let lock=false;const rows=[],okI=new Set();
+  L.forEach((l,i)=>{const x=l.trim();if(x===LOCK_A){lock=true;return}if(x===LOCK_B){lock=false;return}if(x&&!lock){rows.push(`[${i}] ${l}`);okI.add(i)}});if(!rows.length)return 0;
+  const sys=`Bạn là người soát bản thảo tiếng Việt. Chỉ sửa LỖI, không viết lại cho hay hơn, không đổi cốt truyện. Các loại lỗi được sửa:
+1) Xưng hô lệch: so với bảng xưng hô, hoặc trong cùng đoạn một người đang xưng hô kiểu này với ai đó bỗng đổi kiểu khác mà không có lý do (ví dụ đang tao–mày bỗng tôi–cậu). Sửa về cách đã dùng nhiều nhất.
+2) Lỗi chữ: lặp từ liền nhau, gõ sai, từ vô nghĩa, câu thiếu chữ.
+3) Lặp cụm quá dày: với các cụm được báo, giữ vài lần đắt nhất, thay các lần còn lại bằng chi tiết khác cụ thể.
+4) Chữ nước ngoài lẫn vào.
+5) Mâu thuẫn rõ với hồ sơ hoặc chính đoạn này (tên, tuổi, vết thương, đồ vật, thời gian).
+Giữ nguyên giọng văn, nhịp câu, định dạng *, **, 【】, >. Mỗi chỗ sửa trả lại TOÀN BỘ dòng sau khi sửa.
+Trả JSON {"sua":[{"i":số dòng,"moi":"dòng đã sửa","loai":"xưng hô|chữ|lặp|ngoại ngữ|mâu thuẫn"}]}. Không có lỗi thì "sua" rỗng.`;
+  const u=[P.xungho&&`BẢNG XƯNG HÔ:\n${P.xungho}`,profs().length&&`NHÂN VẬT: ${profs().map(p=>p.name+(p.f.tuoi?' ('+p.f.tuoi+')':'')).join(', ')}`,lt.rep.length&&`CỤM LẶP NHIỀU: ${lt.rep.map(([k,n])=>`"${k}" ${n} lần`).join(', ')}`,lt.dup.length&&`LẶP TỪ LIỀN NHAU: ${lt.dup.join(', ')}`,'ĐOẠN CẦN SOÁT:\n'+rows.join('\n')].filter(Boolean).join('\n\n');
+  const{text}=await gemini({kind:'plan',label:'Soát xưng hô, lỗi chữ, lặp',json:true,temp:.2,think:'low',system:sys,contents:[{role:'user',parts:[{text:u}]}]});
+  const old=part.text,cnt={};let n=0;for(const e of parseJSON(text).sua||[]){if(!okI.has(+e.i)||!e.moi||!String(e.moi).trim()||e.moi===L[e.i]||[LOCK_A,LOCK_B].includes(L[e.i].trim()))continue;L[e.i]=String(e.moi);n++;cnt[e.loai||'khác']=(cnt[e.loai||'khác']||0)+1}
+  if(!n)return 0;part.text=L.join('\n');syncCh(ch);await saveCh();if(CH===ch)renderParts();
+  toast(`Đã soát mốc: sửa ${n} chỗ (${Object.entries(cnt).map(([k,v])=>k+' '+v).join(', ')}).`,{ms:9000,undo:async()=>{part.text=old;syncCh(ch);await saveCh();if(CH===ch)renderParts()}});return n}
 const writeBtns=on=>{$('#goStop').disabled=!on;$('#goWrite').disabled=on;$('#goClaude').disabled=on};
 async function write(o={}){
   if(busy())return;const minW=Math.max(0,...chips.filter(c=>chipOn.has(c.t)).map(c=>c.min||0));
@@ -675,20 +802,26 @@ async function write(o={}){
   renderParts();wc();const box=()=>document.querySelector(`#pt-${part.id} .ptxt`);box()?.scrollIntoView({behavior:'smooth',block:'start'});
   abort=new AbortController();writeBtns(true);await wake(true);setMasc('writing','Bắt đầu viết đây…');
   try{
+    const before0=clean(ch.parts.slice(0,ch.parts.indexOf(part)).map(p=>p.text).join('\n\n'));
+    if(S().planOn!==false&&(!part.plan||!o.redo)){setMasc('reviewing','Soi đọc kỹ yêu cầu, lập dàn ý trước…');try{part.plan=await makePlan(ch,ask,minW,before0||prevText(ch));await saveCh();if(CH===ch)renderParts()}catch(e){if(e.name==='AbortError')throw e;toast('Chưa lập được dàn ý ('+e.message.slice(0,80)+'), viết thẳng luôn.')}setMasc('writing','Có dàn ý rồi, bắt đầu viết…')}
+    let wm;if(S().writeMode==='alt'){const w=writers().filter(m=>!isOut(m));if(w.length){const k=LS.get('xt-rot',0);wm=w[k%w.length];LS.set('xt-rot',k+1)}}
     for(let round=0;round<4;round++){
       const before=ch.parts.slice(0,ch.parts.indexOf(part)).map(p=>p.text).join('\n\n'),mine=part.text.trim();
       const cur=clean([before,mine].filter(Boolean).join('\n\n')).trim();
       const pv=prevText(ch);const u=[pv&&`CÁC CHƯƠNG TRƯỚC (để nối mạch, không viết lại):\n${pv}`,
         `YÊU CẦU CHO ĐOẠN NÀY CỦA "${ch.title}":\n${ask||'Tự phát triển tiếp theo mạch truyện.'}`,
-        cur&&`PHẦN ĐÃ VIẾT:\n${cur.slice(-Math.max(30000,memN()/2))}\n\nViết tiếp ngay từ chữ cuối cùng ở trên. Không lặp lại, không tóm tắt.${minW?` Đoạn này hiện có ${words(mine)} từ, cần đạt ít nhất ${minW} từ.`:''}`].filter(Boolean).join('\n\n');
+        part.plan&&`DÀN Ý CHO ĐOẠN NÀY (đã đọc kỹ yêu cầu; phải đáp ứng đủ mục PHẢI CÓ, đi theo các nhịp, được tự do thêm chi tiết, tả cảnh, nội tâm):\n${part.plan}`,
+        cur&&`PHẦN ĐÃ VIẾT:\n${cur.slice(-Math.max(30000,memN()/2))}\n\nViết tiếp ngay từ chữ cuối cùng ở trên, giữ đúng giọng văn, nhịp câu và xưng hô của phần đã viết (kể cả khi phần trước do người khác viết). Không lặp lại, không tóm tắt.${minW?` Đoạn này hiện có ${words(mine)} từ, cần đạt ít nhất ${minW} từ.`:''}`].filter(Boolean).join('\n\n');
       const base=part.text.replace(/\s+$/,''),sep=base?'\n\n':'';
-      const{text,finish}=await gemini({kind:'write',label:'Viết chương',system:sysWrite(),contents:[{role:'user',parts:[{text:u}]}],signal:abort.signal,
-        onText:t=>{part.text=base+sep+t;syncCh(ch);const b=box();if(CH===ch&&b){b.value=part.text;grow(b);b.closest('.part').querySelector('.pwc').textContent=words(part.text).toLocaleString('vi');wc()}status(`Gemini đang viết… ${words(part.text).toLocaleString('vi')} từ`)}});
-      part.text=base+sep+text.trim();syncCh(ch);await saveCh();
+      const{text,finish,model:um}=await gemini({kind:'write',model:wm,label:'Viết chương',system:sysWrite(),contents:[{role:'user',parts:[{text:u}]}],signal:abort.signal,
+        onText:t=>{part.text=base+sep+t;syncCh(ch);const b=box();if(CH===ch&&b){const pe=b.closest('.part'),now=Date.now();if(part._edit){b.value=part.text;grow(b)}else if(!part._rt||now-part._rt>350){part._rt=now;pe.querySelector('.prd').innerHTML=fmt(part.text)}pe.querySelector('.pwc').textContent=words(part.text).toLocaleString('vi');wc()}status(`Gemini đang viết… ${words(part.text).toLocaleString('vi')} từ`)}});
+      part.text=base+sep+text.trim();part.model=um;syncCh(ch);await saveCh();
       if(finish&&finish!=='STOP'&&finish!=='MAX_TOKENS')throw new Error('Gemini dừng: '+finish);
       if(!minW||words(part.text)>=minW)break;
       status(`Mới ${words(part.text)} từ, viết thêm cho đủ ${minW}…`);
     }
+    if(FOREIGN.test(part.text)){status('Có chữ nước ngoài lẫn vào, đang sửa…');part.text=await fixForeign(part.text);syncCh(ch);await saveCh();if(CH===ch)renderParts()}
+    if(S().auditOn!==false){setMasc('reviewing','Soi soát xưng hô, lỗi chữ, lặp từ…');try{await audit(ch,part)}catch(e){if(e.name==='AbortError')throw e;toast('Chưa soát được mốc này: '+e.message.slice(0,60))}}
     delete part.old;setMasc('done',`Xong! Mốc này ${words(part.text).toLocaleString('vi')} từ. Muốn soi lỗi thì bấm Rà & sửa.`);
     notify('Viết xong '+ch.title,words(part.text).toLocaleString('vi')+' từ');afterChapter(ch,part);autoPlot(ch,part);nameChapter(ch);
   }catch(e){if(part.old&&!part.text.trim()){part.text=part.old}delete part.old;if(!part.text.trim())ch.parts.splice(ch.parts.indexOf(part),1);syncCh(ch);
@@ -697,11 +830,13 @@ async function write(o={}){
 }
 $('#goWrite').onclick=()=>write();
 $('#goStop').onclick=()=>abort&&abort.abort();
-$('#goLock').onclick=()=>{const t=lastPart&&lastPart.isConnected?lastPart:null;if(!t||t.selectionStart===t.selectionEnd){status('Bôi đen đoạn cần giữ trong một mốc trước đã (hoặc bấm "Giữ nguyên" trên cả mốc).');toast('Bôi đen đoạn cần giữ trong một mốc trước đã.');return}
+$('#goLock').onclick=()=>{const sel=getSelection();if(sel&&!sel.isCollapsed){const nd=n=>(n?.nodeType===3?n.parentElement:n)?.closest?.('[data-l]');const a=nd(sel.anchorNode),b=nd(sel.focusNode),pd=a?.closest('.part');
+    if(a&&b&&pd&&b.closest('.part')===pd){const p=CH.parts.find(x=>x.id===pd.dataset.pid);let x=+a.dataset.l,y=+b.dataset.l;if(x>y)[x,y]=[y,x];const L=p.text.split('\n');L.splice(y+1,0,LOCK_B);L.splice(x,0,LOCK_A);p.text=L.join('\n');syncCh(CH);saveCh();renderParts();sel.removeAllRanges();toast('Đã đánh dấu. Rà & sửa sẽ bỏ qua đoạn này.');return}}
+  const t=lastPart&&lastPart.isConnected&&!lastPart.hidden?lastPart:null;if(!t||t.selectionStart===t.selectionEnd){status('Bôi đen đoạn cần giữ trong một mốc trước đã (hoặc bấm "Giữ nguyên" trên cả mốc).');toast('Bôi đen đoạn cần giữ trong một mốc trước đã.');return}
   const p=partOf(t),v=t.value,a=t.selectionStart,b=t.selectionEnd;const s=v.lastIndexOf('\n',a-1)+1;let e=v.indexOf('\n',b);if(e<0)e=v.length;
   p.text=v.slice(0,s)+LOCK_A+'\n'+v.slice(s,e)+'\n'+LOCK_B+v.slice(e);syncCh(CH);saveCh();renderParts();toast('Đã đánh dấu. Rà & sửa sẽ bỏ qua đoạn này.')};
-$('#goCopy').onclick=async()=>{try{await navigator.clipboard.writeText(clean(chText(CH)));toast('Đã copy cả chương.')}catch{toast('Trình duyệt không cho copy.',{kind:'err'})}};
-$('#goTxt').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([clean(chText(CH))],{type:'text/plain'}));a.download=`${P.worldName||P.title} - ${CH.title}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('#goCopy').onclick=async()=>{try{await navigator.clipboard.writeText(stripFmt(chText(CH)));toast('Đã copy cả chương.')}catch{toast('Trình duyệt không cho copy.',{kind:'err'})}};
+$('#goTxt').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stripFmt(chText(CH))],{type:'text/plain'}));a.download=`${P.worldName||P.title} - ${CH.title}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 /* ---------- tóm tắt cốt truyện ---------- */
 async function makePlot(src,merge){const{text}=await gemini({label:'Tóm tắt cốt truyện',temp:.3,system:`Bạn giữ bản tóm tắt cốt truyện cho tác giả, để AI viết các chương sau không quên mạch truyện. ${merge?'Gộp chương mới vào bản tóm tắt hiện có (sự kiện đã có thì không thêm lại)':'Đọc các chương và viết bản tóm tắt'}: theo trình tự thời gian, sự kiện chính, ai làm gì, quan hệ thay đổi ra sao, manh mối còn bỏ ngỏ. Gạch đầu dòng ngắn, tối đa 600 từ, không bình luận. Chỉ trả về bản tóm tắt.`,contents:[{role:'user',parts:[{text:src}]}]});return text.trim()}
 async function autoPlot(ch,part){if(P.autoPlot===false)return;try{const t=await makePlot(`TÓM TẮT HIỆN CÓ:\n${P.plot||'(trống)'}\n\nĐOẠN MỚI VIẾT CỦA "${ch.title}":\n${clean(part?part.text:ch.text)}`,true);if(t){P.plot=t;await saveP();if(document.activeElement!==$('#pPlot'))$('#pPlot').value=t}}catch{}}
@@ -810,8 +945,8 @@ const SCHEMA=JSON.stringify(Object.fromEntries([['ten',''],...FIELDS.map(f=>[f[0
 const worldTitle=()=>P.worldName||P.title||'Thế giới chưa đặt tên';
 const curUnit=()=>(P.currency?.don_vi||'').trim()||SKIN[P.era].unit.trim();
 /* lịch sử & hoàn tác: chụp lại trước mỗi lần thay đổi tự động */
-function snapshot(label){const s={id:uid(),at:Date.now(),label,world:P.world||'',worldName:P.worldName||'',plot:P.plot||'',currency:{...(P.currency||{})},profiles:JSON.parse(JSON.stringify(profs()))};P.hist=[s,...(P.hist||[])].slice(0,25);return s}
-async function restoreSnap(s){snapshot('Trước khi hoàn tác: '+s.label);Object.assign(P,{world:s.world,worldName:s.worldName,plot:s.plot,currency:{...s.currency},profiles:JSON.parse(JSON.stringify(s.profiles))});await saveP();refreshAll();toast('Đã khôi phục về trước "'+s.label+'".')}
+function snapshot(label){const s={id:uid(),at:Date.now(),label,world:P.world||'',worldName:P.worldName||'',plot:P.plot||'',xungho:P.xungho||'',currency:{...(P.currency||{})},profiles:JSON.parse(JSON.stringify(profs()))};P.hist=[s,...(P.hist||[])].slice(0,25);return s}
+async function restoreSnap(s){snapshot('Trước khi hoàn tác: '+s.label);Object.assign(P,{world:s.world,worldName:s.worldName,plot:s.plot,xungho:s.xungho||'',currency:{...s.currency},profiles:JSON.parse(JSON.stringify(s.profiles))});await saveP();refreshAll();toast('Đã khôi phục về trước "'+s.label+'".')}
 function refreshAll(){renderTop();renderLib();renderProf();renderChars();renderTropes();renderHist()}
 function renderHist(){const L=P.hist||[];$('#histSum').textContent=L.length?L.length+' bản lưu':'';
   $('#histList').innerHTML=L.map((s,i)=>`<div class="pi row" style="justify-content:space-between;flex-wrap:nowrap"><span><b style="display:inline">${esc(s.label)}</b> <span class="mut">${new Date(s.at).toLocaleString('vi')}</span></span><button class="ghost" data-h="${i}" style="min-height:34px">Khôi phục</button></div>`).join('')||'<p class="mut">Chưa có thay đổi tự động nào.</p>'}
@@ -880,18 +1015,22 @@ Các mục hồ sơ hợp lệ: ${FK.join(', ')}.
 DANH SÁCH NHÂN VẬT ĐÃ CÓ (id · tên · vai · tên gọi khác):
 ${profs().map(p=>`${p.id} · ${p.name} · ${p.role} · ${p.f.ten_khac||''}`).join('\n')||'(chưa có)'}
 QUY TẮC TRÙNG: mỗi người chỉ xuất hiện MỘT lần trong nhan_vat. Người đã có trong danh sách thì PHẢI ghi đúng "id" và giữ nguyên tên đã có, kể cả khi nội dung gọi họ bằng biệt danh, chức danh, họ hay tên riêng; tên gọi mới thì ghi vào mục ten_khac. Chỉ tạo người mới (id rỗng) khi chắc chắn là người khác hẳn, và tên mới không được trùng tên hay tên gọi khác của người đã có.
-Trả DUY NHẤT JSON: {"the_gioi":{"ten":"","the_loai":"","bo_sung":""},"tien_te":{"ten":"","don_vi":"","muc_gia":""},"nhan_vat":[{"id":"id nếu là người đã có, rỗng nếu mới","ten":"","vai":"np|me|phu","cap_voi":"","thay_doi":{"<mục>":"giá trị"},"ghi_nhan":"1 câu"}]}`;
+Trả DUY NHẤT JSON: {"the_gioi":{"ten":"","the_loai":"","bo_sung":""},"tien_te":{"ten":"","don_vi":"","muc_gia":""},"nhan_vat":[{"id":"id nếu là người đã có, rỗng nếu mới","ten":"","vai":"np|me|phu","cap_voi":"","thay_doi":{"<mục>":"giá trị"},"ghi_nhan":"1 câu"}],"xung_ho":""}
+xung_ho: nếu nội dung cho biết hoặc làm thay đổi cách các nhân vật gọi nhau, trả lại TOÀN BỘ bảng xưng hô sau cập nhật (giữ các dòng cũ còn đúng), mỗi dòng dạng "A → B: gọi là …, tự xưng …"; nếu không có gì mới thì để rỗng.
+BẢNG XƯNG HÔ HIỆN TẠI:
+${P.xungho||'(chưa có)'}`;
 async function extract(text,src,focus){const{text:t}=await gemini({label:'Cập nhật thế giới & hồ sơ',json:true,temp:.3,system:EXSYS(src,focus),contents:[{role:'user',parts:[{text:String(text).slice(-60000)}]}]});
   const j=parseJSON(t);const raw=(j.nhan_vat||[]).filter(x=>x&&(x.ten||x.id)).map(x=>({...x,thay_doi:Object.fromEntries(Object.entries(x.thay_doi||{}).filter(([k,v])=>FK.includes(k)&&String(v).trim()))}));
   const out=[],byKey=new Map();for(const x of raw){const old=findProf(x.ten,x.id);if(old){x.id=old.id;x.ten=old.name}else{x.id='';x.ten=String(x.ten).trim()}
     const key=x.id||'new:'+nName(x.ten);const m=byKey.get(key);if(m){for(const[k,v]of Object.entries(x.thay_doi))m.thay_doi[k]=m.thay_doi[k]&&m.thay_doi[k]!==v?m.thay_doi[k]+'\n'+v:v;if(!m.cap_voi&&x.cap_voi)m.cap_voi=x.cap_voi;if(x.ghi_nhan&&x.ghi_nhan!==m.ghi_nhan)m.ghi_nhan=[m.ghi_nhan,x.ghi_nhan].filter(Boolean).join(' ');continue}
     byKey.set(key,x);out.push(x)}
   j.nhan_vat=out;
-  const empty=!j.the_gioi?.bo_sung?.trim()&&!(j.the_gioi?.ten&&!P.worldName)&&!j.tien_te?.ten&&!j.nhan_vat.some(x=>Object.keys(x.thay_doi).length||!findProf(x.ten,x.id));return empty?null:j}
+  const empty=!String(j.xung_ho||'').trim()&&!j.the_gioi?.bo_sung?.trim()&&!(j.the_gioi?.ten&&!P.worldName)&&!j.tien_te?.ten&&!j.nhan_vat.some(x=>Object.keys(x.thay_doi).length||!findProf(x.ten,x.id));return empty?null:j}
 function applyExtract(j,src){const snap=snapshot(src),done=[];
   if(j.the_gioi?.the_loai&&G[j.the_gioi.the_loai]&&!P.world?.trim()&&j.the_gioi.the_loai!==P.genre){P.genre=j.the_gioi.the_loai;fixEra(P);done.push('thể loại '+G[P.genre].n)}
   if(j.the_gioi?.ten&&!P.worldName){P.worldName=j.the_gioi.ten.trim();done.push(`đặt tên thế giới "${P.worldName}"`)}
   if(j.the_gioi?.bo_sung?.trim()){P.world=(P.world?P.world.trim()+'\n':'')+j.the_gioi.bo_sung.trim();done.push('bổ sung thế giới')}
+  if(String(j.xung_ho||'').trim()&&j.xung_ho.trim()!==(P.xungho||'').trim()){P.xungho=j.xung_ho.trim();done.push('bảng xưng hô')}
   if(j.tien_te?.ten){P.currency={...(P.currency||{}),...Object.fromEntries(Object.entries(j.tien_te).filter(([,v])=>v))};done.push('tiền tệ')}
   for(const x of j.nhan_vat){let p=findProf(x.ten,x.id);const isNew=!p;if(!p){p={id:uid(),name:uniqName(x.ten.trim()),role:['np','me','phu'].includes(x.vai)?x.vai:'phu',f:{},log:[]};profs().push(p)}
     Object.assign(p.f,x.thay_doi);if(x.cap_voi){const q=findProf(x.cap_voi);if(q){if(p.role==='np'&&q.role==='me')p.pair=q.id;if(p.role==='me'&&q.role==='np')q.pair=p.id}}
@@ -951,7 +1090,7 @@ const POOL={
  ho:['Cố','Lục','Thẩm','Tô','Lâm','Hạ','Tiết','Đoạn','Ôn','Kỷ','Mạnh','Tần','Diệp','Úc','Lạc','Phó','Đàm','Mục','Khương','Hàn','Tạ','Giang','Phương','Nhiếp','Hoắc','Tưởng','Lam','Kiều'],
  dem:['An','Chiêu','Dã','Diễn','Đình','Hành','Hựu','Kha','Khê','Lẫm','Ngôn','Nhiên','Quyết','Sơ','Tầm','Thận','Tịch','Tranh','Uyên','Vãn','Vọng','Xuyên','Yến','Niệm','Cẩn','Dư','Miên','Trì','Hoài','Ổn','Tuy','Lan','Đường','Chước'],
  tenCD:['Cỏ Khô','Đá Đen','Lửa Nhỏ','Sừng Gãy','Mưa Đầu','Rễ Cây','Muối','Gió Bấc','Vỏ Ốc','Lông Trắng','Bùn','Răng Cọp','Sương','Cành Khô','Mắt Cá','Khói'],
- nghe:{modern:['thợ sửa đồng hồ','kế toán chợ đầu mối','nhân viên trạm thu phí ca đêm','giáo viên dạy bơi','người dắt chó thuê','thợ làm biển hiệu','dịch giả hợp đồng bảo hiểm','tài xế xe tang','đầu bếp ca đêm bệnh viện','thợ lặn vớt đồ','nhân viên kho lưu trữ hồ sơ','người lồng tiếng quảng cáo','thợ lên dây đàn','kiểm định viên thang máy','người trông bãi xe','thợ chụp ảnh thẻ'],
+ nghe:{danquoc:['ký giả báo chiều','thư ký ngân hàng tư','ca nữ phòng trà','thợ rửa ảnh','người chạy điện tín','giáo viên trường nữ học','phiên dịch ở tô giới','thầy thuốc Tây y mở phòng khám nhỏ'],modern:['thợ sửa đồng hồ','kế toán chợ đầu mối','nhân viên trạm thu phí ca đêm','giáo viên dạy bơi','người dắt chó thuê','thợ làm biển hiệu','dịch giả hợp đồng bảo hiểm','tài xế xe tang','đầu bếp ca đêm bệnh viện','thợ lặn vớt đồ','nhân viên kho lưu trữ hồ sơ','người lồng tiếng quảng cáo','thợ lên dây đàn','kiểm định viên thang máy','người trông bãi xe','thợ chụp ảnh thẻ'],
   cotrang:['người chép sách thuê','thợ làm hương','phu khiêng kiệu','người đánh mõ cầm canh','thợ giữ sổ tiệm cầm đồ','nữ ngỗ tác','người nuôi tằm','thợ khắc dấu','đầu bếp quân doanh','người giữ ngựa trạm dịch','người bán thuốc rong','thợ nhuộm vải','người coi kho lương','ca nữ đã giải nghệ','lính gác cổng thành','thầy tướng số dỏm'],
   codai:['người giữ lửa','thợ đẽo đá lửa','người đọc dấu chân','thợ thuộc da','người hái nấm','người canh bãi muối','người nhớ chuyện của tộc','thợ đan lưới','người đổi hàng với bộ lạc khác','người trông đàn thú non'],
   tinh_te:['kỹ thuật viên bảo trì cơ giáp','quân y tàu hậu cần','người dọn xác tinh hạm','điều phối viên cảng vũ trụ','lính radar ca đêm','thợ hàn vỏ khoang','phát thanh viên tinh võng hạng bét'],
@@ -960,7 +1099,7 @@ const POOL={
  thoi_quen:['đếm bậc thang mỗi lần đi','luôn ngồi quay lưng vào tường','ăn hết rau trước mới đụng thịt','gõ ngón tay khi nói dối','gấp mọi tờ giấy làm tư','nói chuyện với cây trong nhà','ngửi đồ ăn trước khi ăn','giữ biên nhận cũ','thức dậy đúng một giờ dù không hẹn','không bao giờ ngồi ghế giữa','huýt sáo khi lo lắng','nhớ tên mọi con vật từng gặp','tự cắt tóc','mang theo hai thứ giống nhau phòng mất một','đặt đồ vật thẳng hàng','ngủ ngồi'],
  tat_xau:['nói dối những chuyện vô hại','hứa rồi quên','keo kiệt với mình, hào phóng với người lạ','ghen với thành công của bạn thân','nóng nảy khi đói','không chịu nhận là mình không biết','hay ngắt lời','sợ mang ơn nên trả gấp đôi','tò mò chuyện riêng người khác','cờ bạc vặt','ngủ nướng','dễ bị tâng bốc','hay đổ lỗi cho thời tiết'],
  noi_so:['nước sâu','tiếng chuông','bị quên tên','phòng tối một mình','mèo','độ cao','đám đông im lặng','bị nhìn khi đang ăn','cửa khép hờ','ngày sinh nhật của chính mình','mùi thuốc sát trùng','tiếng gõ đều đều','bị cho là vô dụng'],
- do_vat:{modern:['chùm chìa khóa của căn nhà đã bán','bật lửa hết đá','sổ tay ghi giá rau','ảnh thẻ của một người lạ','đồng hồ chạy chậm 7 phút','vé xe buýt cũ','kẹo bạc hà hết hạn','một chiếc khuyên tai lẻ'],
+ do_vat:{danquoc:['đồng hồ quả quýt chết kim','vé tàu hỏa đã bấm lỗ','chiếc bút máy nắp bạc','tấm ảnh đen trắng bị cắt mất một nửa'],modern:['chùm chìa khóa của căn nhà đã bán','bật lửa hết đá','sổ tay ghi giá rau','ảnh thẻ của một người lạ','đồng hồ chạy chậm 7 phút','vé xe buýt cũ','kẹo bạc hà hết hạn','một chiếc khuyên tai lẻ'],
   cotrang:['túi hương đã hết mùi','nửa miếng ngọc bội','con dấu khắc sai chữ','cuốn sổ nợ','lược gỗ gãy răng','đồng tiền đục lỗ','gói hạt giống','một mũi kim châm cứu gãy'],
   codai:['răng sói xỏ dây','hòn đá lửa','túi muối nhỏ','vỏ ốc thổi được','sợi dây thắt nút đếm ngày','mảnh xương khắc hình','lông chim nhuộm đỏ']},
  ngoai_hinh:['vết bỏng nhỏ ở mu bàn tay','răng khểnh','một bên lông mày bị đứt','một lọn tóc bạc sớm','ngón út cong','giọng khàn dù còn trẻ','đi hơi nghiêng vai trái','móng tay luôn cắt sát','tai có ba lỗ xỏ nhưng không đeo gì','nốt ruồi ở cằm','da tay nứt nẻ quanh năm','cao nhưng hay khom','cười không lộ răng','tóc xoăn tự nhiên','mắt cận nhưng không chịu đeo kính','cổ tay có hình xăm đã mờ'],
@@ -985,6 +1124,8 @@ const GSPEC={
  hao_mon:['thư ký hội đồng quản trị','con riêng làm kế toán chi nhánh','quản gia ba đời của một gia tộc','luật sư thừa kế'],
  xuyen_nhanh:['người làm nhiệm vụ đã qua 99 thế giới, muốn nghỉ','hệ thống mới vào nghề, nói nhiều','nhân vật pháo hôi tự biết số phận','người giữ kho ký ức của các thế giới'],
  vo_han:['người chơi lớn tuổi rất cẩn thận','NPC phó bản tự nhận ra vòng lặp','người chơi chuyên đọc luật','người hướng dẫn tân thủ hay nói dối'],
+ dan_quoc:['ký giả viết bài dưới bút danh','thợ sửa máy hát trong ngõ tô giới','ca nữ phòng trà biết ba thứ tiếng','con thứ của một nhà buôn tơ lụa sa sút'],
+ tay_huyen:['người lùn mở lò rèn cho tinh linh','pháp sư học việc mù màu','thợ săn dị chủng sống một mình','thủ thư thư viện tàn tích'],
  doi_thuong:['chủ quán phở mở từ 4 giờ sáng','người làm bánh cho tiệm cưới, ghét ăn đồ ngọt','tài xế xe công nghệ ca đêm học tiếng Nhật','thủ thư thư viện quận sắp bị đóng cửa'],
  linh_di:['người thu dọn nhà người đã khuất','thợ khắc bia mộ','tài xế xe tang ca đêm','người trông đình làng','nhân viên trực đêm nhà xác bệnh viện huyện'],
  game:['người chơi chọn nghề nông dân trong game sinh tồn','NPC tiệm rèn tự nhận ra mình là NPC','người chơi bị kẹt ở map tân thủ ba năm','GM ca đêm của một server sắp đóng']};
@@ -1047,6 +1188,8 @@ const TROPES={
  hao_mon:['Tổng tài bá đạo','Hợp đồng hôn nhân','Ném thẻ đen','Mẹ chồng đưa tiền bảo rời xa con trai','Thiên kim thật giả','Mang thai bỏ trốn'],
  xuyen_nhanh:['Công lược nam chính mọi thế giới','Vả mặt nữ chính gốc','Hệ thống trừng phạt điện giật','Nam chính mọi thế giới là một người','Pháo hôi nghịch tập'],
  vo_han:['Nhân vật chính biết trước phó bản','Đại thần ẩn danh','Đồng đội phản bội để làm nền','Boss yêu nhân vật chính','Điểm số tăng vọt vô lý'],
+ dan_quoc:['Đại soái bá đạo','Hôn ước ép buộc rồi yêu thật','Thiên kim giả mạo','Gián điệp nằm vùng yêu kẻ thù','Thiếu gia ăn chơi giấu tài'],
+ tay_huyen:['Ma vương hồi sinh vô địch ngay','Thánh nữ thuần khiết một màu','Tinh linh cao quý ác một màu','Hệ thống thăng cấp','Xuyên không thành phản diện'],
  doi_thuong:['Người yêu cũ hối hận','Gia đình bên kia khắt khe, ép buộc','Quán nhỏ bỗng nổi tiếng trên mạng','Tai nạn bất ngờ để tạo kịch tính','Bệnh nan y cuối truyện'],
  linh_di:['Căn nhà cũ giá rẻ có ma','Mắt âm dương bẩm sinh','Đọc to từng điều trong bộ quy tắc','Ma nữ áo trắng tóc dài','Kết "tất cả chỉ là mơ"','Người thân hóa ra đã chết từ lâu'],
  game:['Hệ thống ban thưởng vô lý','Người chơi duy nhất được trọng sinh','Kỹ năng ẩn cấp SSS','NPC biết mình đang trong game','Bảng xếp hạng toàn cầu chấn động','Boss thầm thương nhân vật chính']};
@@ -1066,12 +1209,12 @@ $('#tropeAllOn').onclick=()=>{P.tropeAllow=[];saveTropes()};$('#tropeAllOff').on
 
 /* ---------- xúc xắc thế giới ---------- */
 const WPOOL={
- dia_danh:{modern:['một khu chợ đêm chỉ họp khi trời mưa','khu tập thể cũ sắp giải tỏa','bến xe khách liên tỉnh lúc ba giờ sáng','một tiệm sửa điện thoại kiêm quán nước','con hẻm có cây đa bị cấm chặt'],cotrang:['trạm dịch giữa hai châu','phường dệt ven sông','miếu thờ thần đất bỏ hoang','khu chợ đổi muối dưới chân thành','thư viện của một học quán sắp đóng cửa'],codai:['bãi muối trắng sau mùa lũ','hang đá có vách vẽ của tộc cũ','khe suối nước nóng giữa núi tuyết','bãi đá nơi các tộc đổi hàng','rừng thông có cây bị sét đánh cháy'],tinh_te:['trạm tiếp tế quỹ đạo tầng thấp','khu chợ đen trong khoang chở hàng cũ','nghĩa trang tàu chiến ngoài vành đai'],mat_the:['siêu thị cũ thành chợ đổi hàng','trạm bơm nước được ba phe tranh','sân thượng nuôi gà của căn cứ']},
- phe_phai:{modern:['hội buôn bán đồ cũ nắm tin tức cả thành phố','một nhóm bà bán xôi biết hết chuyện khu phố','công ty bảo hiểm đang âm thầm mua đất','câu lạc bộ người cao tuổi có quyền lớn bất ngờ'],cotrang:['phường hội thợ khắc dấu','một dòng họ buôn muối có quan hệ với quan thuế','hội người đưa thư giữ bí mật mọi nhà','học quán ngoài vòng triều đình'],codai:['nhóm thợ săn già không chịu nghe vu y','bộ lạc bên kia sông chỉ đổi hàng vào ngày trăng tròn','những người giữ lửa truyền đời'],tinh_te:['nghiệp đoàn thợ sửa cơ giáp','phe quân nhân giải ngũ đòi trợ cấp','một hãng truyền thông tinh võng thao túng dư luận'],mat_the:['hội đồng các trưởng tầng của căn cứ','nhóm nông dân nắm hạt giống','đội vận chuyển ngoài tường']},
- luat_le:{modern:['khu phố cấm treo đồ đỏ trước cửa vào tháng bảy','mọi giao dịch đất phải có người làm chứng ngoài họ','học sinh không được ra khỏi trường giờ trưa'],cotrang:['người bán thuốc phải đeo thẻ gỗ khắc tên','đêm rằm cấm đốt đèn quá giờ Hợi','đàn bà góa được tự đứng tên ruộng'],codai:['không ai được ăn trước người giữ lửa','thú săn đầu mùa phải chia cho người già trước','người lạ ngủ lại phải để vũ khí ngoài hang'],tinh_te:['công dân quá ba lần vi phạm bị hạ hạng tinh võng','cơ giáp dân sự không được lắp vũ khí năng lượng'],mat_the:['ai ra ngoài tường phải ký giấy tự chịu','điểm cống hiến không được chuyển cho người khác']},
- tien_te:{modern:['tiền mặt vẫn được ưa hơn chuyển khoản ở chợ','thẻ tích điểm của siêu thị được dùng như tiền lẻ'],cotrang:['tiền đồng xâu dây, một xâu trăm đồng','ngân phiếu của hai tiệm lớn được tin hơn bạc lẻ','đổi bằng gạo khi mất mùa'],codai:['muối, da thú và răng thú','lời hứa đổi công trước mặt vu y'],tinh_te:['tín dụng tinh tế và điểm quân công','năng lượng thạch thay tiền ở biên cảnh'],mat_the:['điểm cống hiến, đạn và pin','lương thực đóng hộp']},
+ dia_danh:{danquoc:['tô giới bên bờ sông','phố ngân hàng lát đá','vũ trường có sàn gỗ đàn hồi','ga xe lửa còn vết đạn','trường nữ học mái ngói đỏ','khu nhà kho ở bến tàu'],modern:['một khu chợ đêm chỉ họp khi trời mưa','khu tập thể cũ sắp giải tỏa','bến xe khách liên tỉnh lúc ba giờ sáng','một tiệm sửa điện thoại kiêm quán nước','con hẻm có cây đa bị cấm chặt'],cotrang:['trạm dịch giữa hai châu','phường dệt ven sông','miếu thờ thần đất bỏ hoang','khu chợ đổi muối dưới chân thành','thư viện của một học quán sắp đóng cửa'],codai:['bãi muối trắng sau mùa lũ','hang đá có vách vẽ của tộc cũ','khe suối nước nóng giữa núi tuyết','bãi đá nơi các tộc đổi hàng','rừng thông có cây bị sét đánh cháy'],tinh_te:['trạm tiếp tế quỹ đạo tầng thấp','khu chợ đen trong khoang chở hàng cũ','nghĩa trang tàu chiến ngoài vành đai'],mat_the:['siêu thị cũ thành chợ đổi hàng','trạm bơm nước được ba phe tranh','sân thượng nuôi gà của căn cứ']},
+ phe_phai:{danquoc:['quân phiệt phương Bắc','thương hội tô giới','hội kín buôn thuốc phiện','nhóm sinh viên in truyền đơn'],modern:['hội buôn bán đồ cũ nắm tin tức cả thành phố','một nhóm bà bán xôi biết hết chuyện khu phố','công ty bảo hiểm đang âm thầm mua đất','câu lạc bộ người cao tuổi có quyền lớn bất ngờ'],cotrang:['phường hội thợ khắc dấu','một dòng họ buôn muối có quan hệ với quan thuế','hội người đưa thư giữ bí mật mọi nhà','học quán ngoài vòng triều đình'],codai:['nhóm thợ săn già không chịu nghe vu y','bộ lạc bên kia sông chỉ đổi hàng vào ngày trăng tròn','những người giữ lửa truyền đời'],tinh_te:['nghiệp đoàn thợ sửa cơ giáp','phe quân nhân giải ngũ đòi trợ cấp','một hãng truyền thông tinh võng thao túng dư luận'],mat_the:['hội đồng các trưởng tầng của căn cứ','nhóm nông dân nắm hạt giống','đội vận chuyển ngoài tường']},
+ luat_le:{danquoc:['giới nghiêm sau mười giờ đêm','điện tín tính tiền theo từng chữ','vào tô giới phải trình giấy thông hành','báo chí phải qua kiểm duyệt trước khi in'],modern:['khu phố cấm treo đồ đỏ trước cửa vào tháng bảy','mọi giao dịch đất phải có người làm chứng ngoài họ','học sinh không được ra khỏi trường giờ trưa'],cotrang:['người bán thuốc phải đeo thẻ gỗ khắc tên','đêm rằm cấm đốt đèn quá giờ Hợi','đàn bà góa được tự đứng tên ruộng'],codai:['không ai được ăn trước người giữ lửa','thú săn đầu mùa phải chia cho người già trước','người lạ ngủ lại phải để vũ khí ngoài hang'],tinh_te:['công dân quá ba lần vi phạm bị hạ hạng tinh võng','cơ giáp dân sự không được lắp vũ khí năng lượng'],mat_the:['ai ra ngoài tường phải ký giấy tự chịu','điểm cống hiến không được chuyển cho người khác']},
+ tien_te:{danquoc:['đồng bạc','ngân phiếu ngân hàng tư','tiền xu đồng lẻ'],modern:['tiền mặt vẫn được ưa hơn chuyển khoản ở chợ','thẻ tích điểm của siêu thị được dùng như tiền lẻ'],cotrang:['tiền đồng xâu dây, một xâu trăm đồng','ngân phiếu của hai tiệm lớn được tin hơn bạc lẻ','đổi bằng gạo khi mất mùa'],codai:['muối, da thú và răng thú','lời hứa đổi công trước mặt vu y'],tinh_te:['tín dụng tinh tế và điểm quân công','năng lượng thạch thay tiền ở biên cảnh'],mat_the:['điểm cống hiến, đạn và pin','lương thực đóng hộp']},
  phong_tuc:['ngày đầu mùa ai cũng ăn một món đắng để "trả nợ" năm cũ','người chết được chôn cùng một món đồ họ ghét nhất','đám cưới phải có một người lạ ngồi mâm đầu','trẻ con được đặt tên tạm, đến mười tuổi mới có tên thật','ai nói dối trước bàn thờ phải tự cắt một lọn tóc'],
- mon_an:{modern:['bánh mì chấm sữa đặc ca đêm','canh chua nấu bằng trái bần','trà đá pha lá ổi'],cotrang:['cháo hạt sen nấu đường phèn','bánh nướng nhân mỡ hành','rượu nếp cái ủ trong ống tre'],codai:['thịt hun khói cuộn lá','cháo hạt cỏ dại','nước suối pha mật ong rừng'],tinh_te:['ống dinh dưỡng vị cam','rau thủy canh trồng trong khoang'],mat_the:['bánh quy hết hạn ba năm','canh nấm mọc trong tầng hầm']},
+ mon_an:{danquoc:['bánh bao nhân thịt ở quầy ga','cà phê đen trong tách sứ','cháo trắng với trứng muối','rượu Tây trong ly chân cao'],modern:['bánh mì chấm sữa đặc ca đêm','canh chua nấu bằng trái bần','trà đá pha lá ổi'],cotrang:['cháo hạt sen nấu đường phèn','bánh nướng nhân mỡ hành','rượu nếp cái ủ trong ống tre'],codai:['thịt hun khói cuộn lá','cháo hạt cỏ dại','nước suối pha mật ong rừng'],tinh_te:['ống dinh dưỡng vị cam','rau thủy canh trồng trong khoang'],mat_the:['bánh quy hết hạn ba năm','canh nấm mọc trong tầng hầm']},
  bien_co:['một trận lụt mười năm trước xóa sổ nửa vùng','vụ cháy kho lương chưa ai bị bắt','cuộc di cư lớn làm dân số tăng gấp đôi trong một năm','dịch bệnh ở gia súc khiến giá thịt tăng vọt','một vị quan hay trưởng lão bị cách chức vì chuyện nhỏ'],
  khi_hau:['gió mùa đông bắc thổi suốt ba tháng','mưa dầm làm mọi thứ mốc meo','nắng gắt nhưng đêm lạnh buốt','sương mù dày mỗi sáng sớm','mùa đông ngắn mà tuyết rất dày'],
  mau_thuan:['người cũ và dân mới đến tranh chỗ ở','thế hệ trẻ muốn bỏ nghề truyền thống','hai họ lớn tranh nguồn nước','tầng lớp giữa bị ép thuế nặng nhất','tin đồn một nhóm người bị đổ oan'],
@@ -1178,7 +1321,8 @@ const meId=()=>meProf()?.id||'_';const meName=()=>meProf()?.name||'Bạn';
 const ck=(kind,c)=>`${kind}:${P.id}:${c.id}:${meId()}`;
 async function loadKey(kind,c){let v=await idb.get(ck(kind,c));if(v!=null)return v;
   for(const old of[`${kind}:${P.id}:${c.id}`,`${kind}:${P.id}:${c.name}`]){const o=await idb.get(old);if(o!=null&&(!c.pair||c.pair===meId())){await idb.set(ck(kind,c),o);await idb.del(old);return o}}return null}
-const TXT={modern:`CÁCH NHẮN TIN (như người Việt nhắn thật):
+const TXT={danquoc:`CÁCH LIÊN LẠC (dân quốc): thư tay, điện tín ngắn gọn tính tiền theo chữ, hoặc nói qua điện thoại bàn. Lời lẽ thời đầu thế kỷ 20: lịch sự, có chút văn hoa, xưng hô theo vị thế gia tộc (thiếu gia, tiểu thư, tiên sinh, anh/em…). Mở đầu bằng loại liên lạc trong ngoặc vuông nếu không phải nói trực tiếp, ví dụ [Điện tín], [Thư tay]. Không emoji, không tiếng lóng hiện đại.`,
+modern:`CÁCH NHẮN TIN (như người Việt nhắn thật):
 - Theo đúng "Kiểu nhắn tin" và "Tin nhắn mẫu" trong mô tả của bạn nếu có; không có thì suy ra từ tuổi và tính cách.
 - Người nghiêm túc: câu đủ, có dấu câu, ít viết tắt. Người cà rỡn: được viết thường, viết tắt quen (ko, k, dc, z, ui, iu, hihi, ehe, vl khi đủ thân), kéo chữ nhẹ. Người lạnh: cụt, ít chữ.
 - Được tách thành 1-4 tin ngắn liên tiếp, MỖI TIN MỘT DÒNG.
@@ -1194,15 +1338,97 @@ const ST={ranh:'Đang rảnh',ban:'Đang bận',ngu:'Đang ngủ',vang:'Vắng m
 const nt=t=>{const[a,b]=String(t||'0:0').split(':');return pad(+a||0)+':'+pad(+b||0)};
 function nowSlot(){const L=chat?.day?.date===today()?chat.day.lich||[]:[];const t=hm();return L.find(x=>{const u=nt(x.tu),d=nt(x.den);return u<=d?(t>=u&&t<d):(t>=u||t<d)})||null}
 const asleep=()=>/ngu/.test(nowSlot()?.trang_thai||'');
+/* ---------- trang cá nhân kiểu mạng xã hội ---------- */
+const AVC={};const avKey=id=>'av:'+id;
+async function loadAvs(){await Promise.all(profs().map(async p=>{if(!(p.id in AVC))AVC[p.id]=(await idb.get(avKey(p.id)))||null}))}
+const hue=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+function avHTML(p){const a=AVC[p.id];if(a?.src)return `<img class="av" src="${esc(a.src)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${esc((p.name||'?')[0])}'}))">`;
+  const h=hue(p.id);return `<span class="av" style="background:linear-gradient(135deg,hsl(${h} 55% 52%),hsl(${(h+50)%360} 60% 38%))">${a?.anon?'':esc((dispName(p)||'?').trim()[0]||'?')}</span>`}
+const dispName=p=>p?.soc?.nick||p?.name||'';
+const linked=c=>!!meProf()&&(c.role==='phu'||c.pair===meId());
+function renderRow(){const me=meProf(),cs=charList(),mine=cs.filter(c=>c.role==='phu'||c.pair===meId()||!c.pair),rest=cs.filter(c=>!mine.includes(c));
+  const unread=new Set((NOTIFS||[]).filter(n=>!n.read&&n.pid===P.id&&n.cid).map(n=>n.cid));
+  const item=(c,cls)=>{const p=profById(c.id)||c;return `<button class="sti${C&&C.id===c.id?' on':''}${unread.has(c.id)?' ring':''}${cls}" data-sc="${esc(c.id)}" title="${esc(p.name)}">${p.soc?.status?`<span class="snote">${esc(p.soc.status)}</span>`:''}<span class="sav">${avHTML(p)}</span><span class="snm">${esc(dispName(p))}</span></button>`};
+  $('#sRow').innerHTML=(me?`<button class="sti" data-sme="${esc(me.id)}" title="Trang của bạn">${me.soc?.status?`<span class="snote">${esc(me.soc.status)}</span>`:''}<span class="sav">${avHTML(me)}</span><span class="snm">Bạn</span></button>`:'')+mine.map(c=>item(c,'')).join('')+rest.map(c=>item(c,' other')).join('')}
+async function selectChar(id){if(busy())return;const c=charList().find(x=>x.id===id);if(!c)return;P.lastC=c.id;const p=profById(c.id);
+  if(c.pair&&c.pair!==P.curMe&&profById(c.pair)){P.curMe=c.pair;toast(`Đã chuyển sang persona ${profById(c.pair).name}, vì ${c.name} đi cặp với người này.`)}
+  else if(!c.pair&&c.role==='np'&&meProf()){p.pair=meId();c.pair=p.pair;const me=meProf();toast(`Đã ghép ${c.name} với persona ${me.name}.`,{undo:async()=>{delete p.pair;await saveP();renderChars()}})}
+  await saveP();renderChars()}
+$('#sRow').onclick=e=>{const b=e.target.closest('.sti');if(!b)return;if(b.dataset.sme){openSP(profById(b.dataset.sme),true);return}if(C&&C.id===b.dataset.sc)openSP(profById(C.id));else selectChar(b.dataset.sc)};
+$('#cEmptyB').onclick=()=>{$('nav button[data-v=prof]').click()};
+const SPHelp0=()=>P.era==='modern'?'Chỉ chọn bài hát có thật mà bạn chắc chắn tồn tại (Việt hoặc quốc tế), hợp gu nhân vật; ca_si là người thể hiện thật. Không trích lời bài hát.':`Thời đại không có bài hát hiện đại: playlist là các ${SKIN[P.era].music} hợp thời đại (tên tự đặt, ca_si là người đàn hát hoặc "dân gian").`;
+const SPHelp=()=>`Playlist là bài hát hoặc bản nhạc CÓ THẬT, tra được trên Apple Music hay Spotify, ghi đúng tên bài và nghệ sĩ thật; hợp gu nhân vật và không khí thời đại: hiện đại thì nhạc họ hay nghe (Việt hoặc quốc tế); cổ trang, tu tiên, võ hiệp thì nhạc cổ phong, đàn tranh, sáo trúc, nhạc phim cổ trang có thật; dân quốc thì nhạc Thượng Hải xưa, jazz, cổ điển; cổ đại, fantasy thì nhạc phim, nhạc dân tộc, nhạc không lời có thật. Không bịa tên bài, không trích lời bài hát.`;
+const jsonp=(url,ms=9000)=>new Promise((ok,no)=>{const cb='jp'+Math.random().toString(36).slice(2),sc=document.createElement('script');const cl=()=>{clearTimeout(t);delete window[cb];sc.remove()};const t=setTimeout(()=>{cl();no(new Error('Hết giờ'))},ms);
+  window[cb]=d=>{cl();ok(d)};sc.onerror=()=>{cl();no(new Error('Không tải được'))};sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(sc)});
+async function findTrack(bai,ca){const q=[bai,ca].filter(Boolean).join(' ');
+  try{const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=6`);const r=(d.results||[]).find(x=>x.previewUrl);if(r)return{title:r.trackName,artist:r.artistName,preview:r.previewUrl,cover:(r.artworkUrl100||'').replace('100x100','300x300'),link:r.trackViewUrl,src:'Apple Music'}}catch{}
+  try{const d=await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&output=jsonp`);const r=(d.data||[]).find(x=>x.preview);if(r)return{title:r.title,artist:r.artist?.name,preview:r.preview,cover:r.album?.cover_medium,link:r.link,src:'Deezer'}}catch{}
+  return null}
+const AU=new Audio();AU.preload='none';let MQ={items:[],i:0,who:''};
+async function playAt(i){const it=MQ.items[i];if(!it)return;MQ.i=i;$('#mp').hidden=false;$('#mpT').textContent=it.bai;$('#mpA').textContent=(it.ca_si||'')+(MQ.who?' · playlist của '+MQ.who:'');$('#mpCov').removeAttribute('src');$('#mpPlay').textContent='…';
+  if(!it.tr){it.tr=await findTrack(it.bai,it.ca_si)||{none:true};if(spCur?.p?.soc)saveP()}
+  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(it.bai+' '+(it.ca_si||''));$('#mpYt').href=it.tr.link||yt;$('#mpYt').textContent=it.tr.src?'Nghe đủ bài':'Tìm trên YouTube';$('#mpYt2').href=yt;
+  if(it.tr.none){$('#mpPlay').textContent='▶';$('#mpA').textContent=(it.ca_si||'')+' · không có bản nghe thử, mở YouTube để nghe';return}
+  if(it.tr.cover)$('#mpCov').src=it.tr.cover;AU.src=it.tr.preview;try{await AU.play()}catch{$('#mpPlay').textContent='▶'}}
+function playList(items,start=0,who=''){MQ={items:items.map(x=>({...x})),i:start,who};MQ.src=items;playAt(start)}
+AU.onplay=()=>$('#mpPlay').textContent='⏸';AU.onpause=()=>$('#mpPlay').textContent='▶';AU.onended=()=>{if(MQ.i<MQ.items.length-1)playAt(MQ.i+1)};
+AU.ontimeupdate=()=>{$('#mpBar').style.width=(AU.duration?AU.currentTime/AU.duration*100:0)+'%'};
+$('#mpPlay').onclick=()=>{if(AU.src&&AU.paused)AU.play().catch(()=>{});else if(AU.src)AU.pause();else playAt(MQ.i)};$('#mpNext').onclick=()=>playAt((MQ.i+1)%Math.max(1,MQ.items.length));$('#mpX').onclick=()=>{AU.pause();$('#mp').hidden=true};
+async function socRefresh(p){const c=charList().find(x=>x.id===p.id);if(!c)return;const ch=C&&C.id===c.id&&chat?chat:{...blankChat(),...((await loadKey('chat',c))||{})};const sk=SKIN[P.era];
+  const sys=withCtx(c,ch,()=>sysChar(`\nViệc lúc này: cập nhật trang cá nhân trên ${sk.news} của bạn, đúng tính cách, lịch sinh hoạt và chuyện vừa xảy ra trong các tin nhắn gần đây. ${SPHelp()} Ảnh không lộ mặt người.
+Trả DUY NHẤT JSON: {"trang_thai":"ghi chú ngắn tối đa 60 ký tự, kiểu ghi chú trên ảnh đại diện","tam_trang":"vài chữ","dang_nghe":{"bai":"","ca_si":""},"tieu_su":"tối đa 120 ký tự, đúng giọng bạn","playlist":[{"bai":"","ca_si":""}],"bai_dang":[{"noi_dung":"","anh":"từ khóa tiếng Anh 3-6 chữ hoặc rỗng"}]}
+playlist 6-8 mục. bai_dang 0-2 bài mới, ngắn, có khi chỉ một câu.`));
+  const recent=ch.msgs.filter(m=>m.r!=='s').slice(-14).map(m=>(m.r==='u'?meName():c.name)+': '+m.t).join('\n');
+  const{text}=await gemini({label:'Trang cá nhân '+c.name,json:true,temp:1,system:sys,contents:[{role:'user',parts:[{text:'Tin nhắn gần đây:\n'+(recent||'(chưa có)')+'\nTrang hiện tại: '+JSON.stringify({trang_thai:p.soc?.status,tieu_su:p.soc?.bio})}]}]});
+  const j=parseJSON(text);p.soc={...(p.soc||{}),status:String(j.trang_thai||'').slice(0,80),mood:j.tam_trang||'',listen:j.dang_nghe?.bai?j.dang_nghe:null,bio:j.tieu_su||p.soc?.bio||'',playlist:(j.playlist||[]).filter(x=>x?.bai).slice(0,10),at:Date.now()};
+  const posts=(j.bai_dang||[]).filter(x=>x?.noi_dung);if(posts.length){(ch.world=ch.world||[]);for(const x of posts)ch.world.unshift({loai:`${c.name} đăng`,noi_dung:x.noi_dung,by:c.id,at:Date.now(),q:x.anh||null,phan_ung:[]});
+    if(ch===chat){await saveChat()}else await idb.set(ck('chat',c),ch)}
+  await saveP();renderRow()}
+async function aiAvatar(p){const c=charList().find(x=>x.id===p.id)||p;
+  const{text}=await gemini({label:'Chọn ảnh đại diện '+p.name,json:true,temp:1,system:`Bạn chọn ảnh đại diện mạng xã hội cho nhân vật, KHÔNG được có mặt người: đồ vật, con vật, khung cảnh, bàn tay, bóng lưng hoặc chi tiết hợp tính cách và thời đại (${G[P.genre].n}). Trả JSON {"anh":"từ khóa tiếng Anh 3-6 chữ"}.`,contents:[{role:'user',parts:[{text:profText(profById(p.id)||p).slice(0,3000)}]}]});
+  const q=parseJSON(text).anh;if(!q)throw new Error('Không nghĩ ra ảnh');const im=await findImage(q);if(!im)throw new Error('Chưa tìm được ảnh hợp, thử lại sau');
+  AVC[p.id]={src:im.thumb||im.src,credit:im.credit};await idb.set(avKey(p.id),AVC[p.id])}
+async function upAvatar(p,file){const bm=await createImageBitmap(file),k=Math.min(bm.width,bm.height),cv=document.createElement('canvas');cv.width=cv.height=256;
+  cv.getContext('2d').drawImage(bm,(bm.width-k)/2,(bm.height-k)/2,k,k,0,0,256,256);AVC[p.id]={src:cv.toDataURL('image/jpeg',.85)};await idb.set(avKey(p.id),AVC[p.id])}
+let spCur=null;
+async function openSP(p,isMe=false){if(!p)return;spCur={p,isMe};await loadAvs();const sk=SKIN[P.era],so=p.soc||{};
+  const c=!isMe&&charList().find(x=>x.id===p.id),ch=c?(C&&C.id===c.id&&chat?chat:((await loadKey('chat',c))||{})):null,posts=(ch?.world||[]).filter(w=>w.by===p.id).slice(0,10);
+  $('#spSheet').innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin:0 0 10px"><b>${isMe?'Trang của bạn':'Trang cá nhân'}</b><button class="ghost sm" data-sp="close" aria-label="Đóng">✕</button></div>
+   <div class="sphd"><span class="spav">${avHTML(p)}</span><div style="min-width:0"><div style="font-size:20px;font-weight:700">${esc(dispName(p))}</div><div class="mut" style="font-size:13px">${so.nick?esc(p.name)+' · ':''}${esc(ROLE1[p.role]||'')}${so.mood?' · '+esc(so.mood):''}</div>${so.status?`<div class="bub">${esc(so.status)}</div>`:''}</div></div>
+   <div class="row" style="margin:12px 0 0"><label class="ghost btnf">Đổi ảnh<input type="file" accept="image/*" data-sp="up" hidden></label>${isMe?'':'<button class="ghost sm" data-sp="ai">AI chọn ảnh</button>'}<button class="ghost sm" data-sp="anon">Ẩn danh</button>${isMe?'':'<button class="ghost sm" data-sp="chat">Nhắn tin</button>'}</div>
+   ${AVC[p.id]?.credit?`<p class="mut" style="font-size:11px;margin:4px 0 0">Ảnh: ${esc(AVC[p.id].credit)}</p>`:''}
+   <label for="spNick" style="margin-top:12px">${isMe?'Tên hiển thị':'Biệt danh bạn đặt cho '+esc(p.name)}</label><div class="row" style="flex-wrap:nowrap"><input id="spNick" value="${esc(so.nick||'')}" placeholder="${esc(p.name)}" style="flex:1"><button class="ghost sm" data-sp="nick">Lưu</button></div>
+   ${isMe?`<label for="spStat">Ghi chú trạng thái</label><input id="spStat" value="${esc(so.status||'')}" maxlength="80"><label for="spBio">Tiểu sử</label><textarea id="spBio" rows="2">${esc(so.bio||'')}</textarea><div class="row" style="margin-top:8px"><button class="pri sm" data-sp="mesave">Lưu trang</button></div>`
+     :`${so.bio?`<h4>Tiểu sử</h4><p style="margin:0">${esc(so.bio)}</p>`:''}${so.listen?`<h4>Đang nghe</h4><button class="pl" data-sp="listen" style="width:100%"><span>♪</span><span style="flex:1;text-align:left">${esc(so.listen.bai)}${so.listen.ca_si?' · '+esc(so.listen.ca_si):''}</span><span aria-hidden="true">▶</span></button>`:''}
+     <h4>Playlist</h4>${so.playlist?.length?`<div class="row" style="margin:0 0 4px"><button class="ghost sm" data-sp="playall">▶ Phát cả playlist</button><label class="row" style="margin:0;font-size:13px;color:var(--mut);flex-wrap:nowrap"><input type="checkbox" id="mAuto" style="width:auto"${LS.get('xt-mauto',true)?' checked':''}> Tự phát khi mở trang</label></div>`:''}${(so.playlist||[]).map((x,i)=>`<button class="pl" data-pl="${i}"><span class="n">${i+1}</span><span style="flex:1;text-align:left">${esc(x.bai)}</span><span class="mut">${esc(x.ca_si||'')}</span><span aria-hidden="true">▶</span></button>`).join('')||'<p class="mut" style="margin:0">Chưa có.</p>'}
+     <h4>Bài đăng</h4>${posts.map(w=>`<div class="post"><div class="mut" style="font-size:12px">${w.at?ago(w.at):''}</div>${esc(w.noi_dung)}</div>`).join('')||'<p class="mut" style="margin:0">Chưa đăng gì.</p>'}
+     <div class="row" style="margin-top:12px"><button class="pri sm" data-sp="ref">Làm mới trang</button><span class="mut" style="font-size:12px">${so.at?'cập nhật '+ago(so.at):'chưa cập nhật'}</span></div>`}`;
+  $('#spPanel').hidden=false;
+  if(!isMe&&LS.get('xt-mauto',true)&&!spCur.played){const pl=so.listen?[so.listen,...(so.playlist||[]).filter(x=>x.bai!==so.listen.bai)]:(so.playlist||[]);if(pl.length){spCur.played=true;playList(pl,0,dispName(p))}}
+  if(!isMe&&c&&linked(c)&&$('#auto').checked&&(!so.at||Date.now()-so.at>12*3600e3)&&!spCur.busy){spCur.busy=true;try{await socRefresh(p);if(spCur?.p===p&&!$('#spPanel').hidden)openSP(p)}catch(e){toast(e.message,{kind:'err'})}}}
+$('#spPanel').onclick=async e=>{if(e.target.id==='spPanel'){$('#spPanel').hidden=true;return}const pl=e.target.closest('[data-pl]');if(pl&&spCur){const p=spCur.p;playList(p.soc.playlist,+pl.dataset.pl,dispName(p));return}const b=e.target.closest('[data-sp]');if(!b||!spCur)return;const{p,isMe}=spCur,a=b.dataset.sp;
+  if(a==='close'){$('#spPanel').hidden=true;return}
+  if(a==='playall'||a==='listen'){const so=p.soc||{},pl=a==='listen'?[so.listen,...(so.playlist||[]).filter(x=>x.bai!==so.listen.bai)]:so.playlist;playList(pl,0,dispName(p));return}
+  if(a==='nick'){p.soc={...(p.soc||{}),nick:$('#spNick').value.trim()};await saveP();renderRow();renderPairNote();toast('Đã lưu tên hiển thị.');openSP(p,isMe);return}
+  if(a==='mesave'){p.soc={...(p.soc||{}),nick:$('#spNick').value.trim(),status:$('#spStat').value.trim(),bio:$('#spBio').value.trim()};await saveP();renderRow();toast('Đã lưu trang của bạn.');openSP(p,isMe);return}
+  if(a==='anon'){AVC[p.id]={anon:true};await idb.set(avKey(p.id),AVC[p.id]);renderRow();openSP(p,isMe);return}
+  if(a==='chat'){$('#spPanel').hidden=true;if(!C||C.id!==p.id)await selectChar(p.id);ctab='chat';showTab();return}
+  if(a==='ai'||a==='ref'){b.disabled=true;b.textContent='Đang làm…';try{a==='ai'?await aiAvatar(p):await socRefresh(p);renderRow();openSP(p,isMe)}catch(err){toast(err.message,{kind:'err'});b.disabled=false;b.textContent=a==='ai'?'AI chọn ảnh':'Làm mới trang'}}};
+$('#spPanel').addEventListener('change',e=>{if(e.target.id==='mAuto')LS.set('xt-mauto',e.target.checked)});
+$('#spPanel').onchange=async e=>{const f=e.target.closest('[data-sp=up]');if(!f||!f.files[0]||!spCur)return;try{await upAvatar(spCur.p,f.files[0]);renderRow();openSP(spCur.p,spCur.isMe);toast('Đã đổi ảnh đại diện.')}catch{toast('Không đọc được ảnh này.',{kind:'err'})}};
 function renderChars(){const cs=charList(),mes=byRole('me');if(P.curMe&&!mes.find(x=>x.id===P.curMe))P.curMe='';if(!P.curMe&&mes.length)P.curMe=mes[0].id;
   $('#meSel').innerHTML=mes.length?mes.map(m=>`<option value="${esc(m.id)}"${m.id===P.curMe?' selected':''}>${esc(m.name)}</option>`).join(''):'<option value="">Bạn (chưa có persona)</option>';
   const want=cs.find(c=>C&&c.id===C.id)||cs.find(c=>c.id===P.lastC)||cs[0]||null,keep=want&&chat&&C&&C.id===want.id&&chat._me===meId()?want:null;
   $('#cSel').innerHTML=cs.map(c=>`<option value="${esc(c.id)}"${want&&c.id===want.id?' selected':''}>${esc(c.name)}${c.role==='phu'?' (phụ)':''}</option>`).join('');
-  $('#cEmpty').hidden=!!cs.length;$('#cBody').hidden=!cs.length;
+  const ok=cs.length&&mes.length;$('#cEmpty').hidden=!!ok;$('#cBody').hidden=!ok;$('.pairbar').hidden=!mes.length;$('#pairNote').hidden=!ok;
+  $('#cEmptyT').textContent=!mes.length?'Bạn chưa có persona.':'Chưa có ai để trò chuyện.';
+  $('#cEmptyP').textContent=!mes.length?'Companion chỉ chạy khi có persona của bạn (nhân vật bạn đóng) được ghép cặp với đối phương. Chưa có persona thì nhân vật không nhắn tin, không đăng bài, không bù tin. Vào Hồ sơ tạo persona, hoặc gõ mô tả có nhắc "tôi đóng …" ở ô Yêu cầu bên Viết.':'Vào Hồ sơ tạo một đối phương và ghép cặp với persona của bạn, hoặc gõ mô tả vào ô Yêu cầu bên Viết, app sẽ tự tạo.';
+  loadAvs().then(renderRow);if(!ok){C=null;chat=null;renderRow();return}
+  {const w=cs.find(c=>C&&c.id===C.id)||cs.find(c=>c.id===P.lastC)||cs[0];if(w&&w.role==='np'&&!w.pair){const pp=profById(w.id);pp.pair=meId();w.pair=pp.pair;saveP();toast(`Đã ghép ${w.name} với persona ${meName()}.`,{undo:async()=>{delete pp.pair;await saveP();renderChars()}})}}
   $('[data-t=phone]').hidden=P.era!=='modern';$('[data-t=room]').hidden=P.genre!=='game';
   if((ctab==='phone'&&P.era!=='modern')||(ctab==='room'&&P.genre!=='game'))ctab='chat';loadGroup();if(keep&&chat._pid===P.id){C=keep;renderAllC();showTab()}else openC(want)}
-function renderPairNote(){const me=meProf();$('#pairNote').textContent=C?`${me?me.name+' (persona của bạn)':'Bạn'} ↔ ${C.name} (${ROLE1[C.role]||''}) · thế giới ${worldTitle()}`+(C.pair&&C.pair!==meId()?` · lưu ý: ${C.name} thường đi cặp với ${profById(C.pair)?.name||'persona khác'}, cuộc trò chuyện này được lưu riêng`:''):''}
-async function openC(c){C=c;chat=c?{...blankChat(),...((await loadKey('chat',c))||{}),_pid:P.id,_me:meId()}:null;renderPairNote();
+function renderPairNote(){const me=meProf();$('#pairNote').textContent=C?`${me?me.name+' (persona của bạn)':'Bạn'} ↔ ${dispName(profById(C.id))||C.name} (${ROLE1[C.role]||''}) · thế giới ${worldTitle()}`+(C.pair&&C.pair!==meId()?` · lưu ý: ${C.name} thường đi cặp với ${profById(C.pair)?.name||'persona khác'}, cuộc trò chuyện này được lưu riêng`:''):''}
+async function openC(c){C=c;setTimeout(renderRow,0);chat=c?{...blankChat(),...((await loadKey('chat',c))||{}),_pid:P.id,_me:meId()}:null;renderPairNote();
   phone=c?await loadKey('phone',c):null;phTab=null;renderAllC();showTab();if(!C)return;
   await ensureDay();const gone=chat.seen?Math.round((Date.now()-chat.seen)/3600e3):0;chat.seen=Date.now();await saveChat();
   const dm=(()=>{const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)})(),norm=s=>String(s||'').split(/[\/.-]/).map(x=>+x).slice(0,2).join('/'),yr=new Date().getFullYear(),sp=chat.special||{};
@@ -1211,12 +1437,13 @@ async function openC(c){C=c;chat=c?{...blankChat(),...((await loadKey('chat',c))
   if(gone>=4&&$('#auto').checked&&!asleep())say('',`\nNgười dùng vắng mặt khoảng ${gone} giờ. Gửi 1-2 tin như thể bạn đã nhắn trong lúc họ vắng (ghi giờ trong ngoặc vuông), kể chuyện trong ngày.`)}
 function renderAllC(){renderPairNote();renderAct();renderJr();renderChat();renderPhone();renderWorld();renderMem();renderDay();renderMoney();renderRoom();renderInbox();renderLive()}
 const saveChat=()=>C&&idb.set(ck('chat',C),chat);
-$('#cSel').onchange=async e=>{if(busy())return;const c=charList().find(x=>x.id===e.target.value);P.lastC=c.id;
-  if(c.pair&&c.pair!==P.curMe&&profById(c.pair)){P.curMe=c.pair;$('#meSel').value=c.pair;toast(`Đã chuyển sang persona ${profById(c.pair).name}, vì ${c.name} đi cặp với người này.`)}await saveP();openC(c)};
-$('#meSel').onchange=async e=>{P.curMe=e.target.value;await saveP();openC(C);toast('Bạn đang là '+meName()+'.')};
+$('#cSel').onchange=e=>selectChar(e.target.value);
+$('#meSel').onchange=async e=>{P.curMe=e.target.value;await saveP();renderChars();toast('Bạn đang là '+meName()+'.')};
 $('#cTabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;ctab=b.dataset.t;showTab();const m=b.closest('details');if(m)m.open=false};
 function showTab(){$$('#cTabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===ctab));const more=$('#cTabs .menu summary'),mb=$(`#cTabs .pop [data-t=${ctab}]`);more.textContent=mb?mb.textContent+' ▾':'Thêm ▾';more.style.background=mb?'var(--ink)':'';more.style.color=mb?'var(--bg)':'';for(const t of['chat','act','jr','day','phone','world','group','money','room','inbox','mem'])$('#t-'+t).hidden=t!==ctab;if(ctab==='inbox')renderInbox();if(ctab==='jr'&&chat?.jrNew){chat.jrNew=false;saveChat()}if(C)renderJr()}
-function sysChar(extra=''){const sk=SKIN[P.era],g=G[P.genre],s=nowSlot(),d=chat.day;
+function sysChar(extra=''){const me=meName(),lines=String(P.xungho||'').split('\n').filter(l=>C&&(l.includes(C.name)||(me&&l.includes(me))));
+  return sysChar0(extra)+(lines.length?`\n\nXƯNG HÔ (bắt buộc giữ đúng, không tự đổi sang tao/mày hay tôi/cậu; chỉ đổi khi đang có lý do rõ trong cuộc trò chuyện như cãi nhau, rồi quay lại):\n${lines.join('\n')}`:`\n\nXƯNG HÔ: giữ đúng cách xưng hô đã dùng trong các tin trước, không nhảy qua lại.`)}
+function sysChar0(extra=''){const sk=SKIN[P.era],g=G[P.genre],s=nowSlot(),d=chat.day;
   const me=meProf();
   return `Bạn nhập vai ${C.name} trong thế giới "${worldTitle()}" (${g.n}). Mô tả: ${C.desc||'(chưa có)'}.
 NGƯỜI ĐANG NÓI CHUYỆN VỚI BẠN: ${me?profText(me):'người dùng (chưa có hồ sơ)'}. Mọi chỗ ghi "người dùng" dưới đây chính là ${me?me.name:'người này'}. Chỉ nói chuyện với đúng người này, không nhầm sang ai khác.
@@ -1252,7 +1479,7 @@ async function say(userText,extra=''){if(!C)return null;
   if(!contents.length||contents[0].role!=='user')contents.unshift({role:'user',parts:[{text:'(bắt đầu)'}]});
   if(contents[contents.length-1].role!=='user')contents.push({role:'user',parts:[{text:'(chờ nhân vật phản hồi)'}]});
   const who=C,m={r:'c',t:'…',sc:!!chat.scene};chat.msgs.push(m);renderChat();
-  try{const{text}=await gemini({label:C.name+' đang nhắn',system:sysChar(extra),contents,temp:1.1,onText:t=>{m.t=t;if(C===who){const el=$('#msgs').lastElementChild;if(el){el.classList.remove('typing');el.textContent=t}}}});const sp=splitImg(text.trim());m.t=sp.t;m.q=chat.scene?null:sp.q;
+  try{const{text}=await gemini({label:C.name+' đang nhắn',system:sysChar(extra),contents,temp:1.1,onText:t=>{m.t=t;if(C===who){const el=$('#msgs').lastElementChild;if(el){el.classList.remove('typing');el.textContent=t}}}});const sp=splitImg((FOREIGN.test(text)?await fixForeign(text):text).trim());m.t=sp.t;m.q=chat.scene?null:sp.q;
     if(!chat.scene&&!quiz){const parts=m.t.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(parts.length>1){m.t=parts[0];const q=m.q;m.q=null;
       for(let i=1;i<parts.length;i++){const n={r:'c',t:'…'};chat.msgs.push(n);if(C===who)renderChat();await new Promise(r=>setTimeout(r,450+Math.min(1400,parts[i].length*25)));n.t=parts[i];if(i===parts.length-1)n.q=q;if(C===who)renderChat()}}}
     if(quiz){const ok=/\[ĐÚNG\]/i.test(m.t);m.t=m.t.replace(/\[(ĐÚNG|SAI)\]\s*/gi,'');if(ok)quiz.score++;quiz.n++;if(quiz.n>5){chat.quiz=null;const b0=chat.close;chat.close=Math.min(100,chat.close+quiz.score);checkUnlock(b0,chat.close);addMem(`Chơi đố nhau với ${C.name}: đúng ${quiz.score}/5.`,'Trò chơi');$('#close').value=chat.close}}}
@@ -1290,7 +1517,7 @@ $('#day').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=ch
 const SPONT=['cuộc gọi nhỡ rồi nhắn giải thích','tin nhắn thoại (viết lời thoại, ghi chú giọng điệu trong ngoặc)','gửi {photo} kèm một câu, nhớ có dòng [ẢNH: …]','thiệp mời dự một buổi gặp mặt hoặc sự kiện','chia sẻ {music} và nói vì sao nó khiến nhớ người dùng','bất ngờ đề nghị gặp ngay hôm nay','nhắc một ngày đặc biệt hoặc kỷ niệm','kể một chuyện vừa xảy ra trong ngày','gửi lại cho người dùng một món quà nhỏ hoặc {money} kèm lời nhắn'];
 /* nhân vật khác (cùng thế giới, cùng persona) tự nhắn, hiện ở chuông thông báo */
 function withCtx(c,ch,fn){const a=C,b=chat;C=c;chat=ch;try{return fn()}finally{C=a;chat=b}}
-async function bgSpont(kind){const me=meId(),others=charList().filter(c=>c.id!==C?.id&&(!c.pair||c.pair===me));if(!others.length)return false;
+async function bgSpont(kind){if(!meProf())return false;const me=meId(),others=charList().filter(c=>c.id!==C?.id&&linked(c));if(!others.length)return false;
   const c=pick(others),ch=await loadKey('chat',c);if(!ch||!(ch.msgs||[]).some(m=>m.r==='u'))return false;const full={...blankChat(),...ch};
   if(withCtx(c,full,()=>asleep()))return false;
   const contents=[];for(const m of full.msgs.slice(-20).filter(m=>m.r!=='s')){const role=m.r==='u'?'user':'model',last=contents[contents.length-1];if(last&&last.role===role)last.parts[0].text+='\n'+m.t;else contents.push({role,parts:[{text:m.t}]})}
@@ -1304,9 +1531,9 @@ const AWAY_MIN=2*3600e3,AWAY_MAX_CHARS=3;let catching=false;
 const hhmm=t=>new Date(t).toLocaleTimeString('vi',{hour:'2-digit',minute:'2-digit'});
 function markActive(){if(!document.hidden)LS.set('xt-active',Date.now())}
 setInterval(markActive,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)LS.set('xt-active',Date.now());else catchUp()});
-async function catchUp(){if(catching||!P||!$('#auto').checked)return;const last=LS.get('xt-active',0),now=Date.now();if(!last||now-last<AWAY_MIN){markActive();return}
+async function catchUp(){if(catching||!P||!$('#auto').checked||!meProf())return;const last=LS.get('xt-active',0),now=Date.now();if(!last||now-last<AWAY_MIN){markActive();return}
   catching=true;LS.set('xt-active',now);const from=Math.max(last,now-24*3600e3),me=meId(),meN=meName(),sk=SKIN[P.era];
-  try{const cand=[];for(const c of charList()){if(c.pair&&c.pair!==me)continue;const ch=await loadKey('chat',c);if(ch&&(ch.msgs||[]).some(m=>m.r==='u'))cand.push([c,{...blankChat(),...ch}])}
+  try{const cand=[];for(const c of charList()){if(!linked(c))continue;const ch=await loadKey('chat',c);if(ch&&(ch.msgs||[]).some(m=>m.r==='u'))cand.push([c,{...blankChat(),...ch}])}
     cand.sort((a,b)=>(b[1].seen||0)-(a[1].seen||0));const pickN=cand.slice(0,AWAY_MAX_CHARS);if(!pickN.length)return;
     const jb=jobStart('Bù tin lúc bạn vắng ('+pickN.length+' nhân vật)','');let total=0;
     for(const[c,ch]of pickN){
@@ -1327,7 +1554,7 @@ Trả DUY NHẤT JSON: {"tin":[{"gio":"HH:MM trong khoảng vắng","noi":"nội
     jobEnd(jb);if(total)toast(`Trong lúc bạn vắng có ${total} tin nhắn mới. Xem ở chuông thông báo.`,{act:['Xem',()=>$('#bell').click()]})}
   finally{catching=false}}
 let nextAt=Date.now()+rand();if(location.hostname==='localhost')window.__xt={bgSpont,addNotif,catchUp};function rand(){return(20+Math.random()*40)*60000}
-setInterval(async()=>{if(!C||abort)return;renderLive();maybeSneak();
+setInterval(async()=>{if(!C||abort||!chat)return;renderLive();if(!linked(C))return;maybeSneak();
   if(chat.day?.date!==today())return ensureDay();
   if(chat.pending&&!asleep()){chat.pending=false;const who=C;const m=await say('','\nBạn vừa thức dậy, thấy các tin người dùng gửi lúc bạn ngủ. Trả lời họ và kể ngắn chuyện xảy ra trong lúc đó.');if(m?.r==='c')notify(who.name,m.t.slice(0,120),{cid:who.id,me:meId(),who:who.name});return}
   if(!$('#auto').checked||asleep()||Date.now()<nextAt)return;nextAt=Date.now()+rand();const sk=SKIN[P.era];
@@ -1417,16 +1644,17 @@ function renderMem(){$('#mem').innerHTML=(chat?.mem||[]).map((m,i)=>[m,i]).rever
 $('#mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;chat.mem.splice(b.dataset.i,1);saveChat();renderMem()};
 
 /* ---------- cài đặt ---------- */
-function renderSet(){const s=S();{const u=LS.get('xt-usage',{});const c=u.date===today()?u.c||{}:{};$('#useMsg').textContent=Object.keys(c).length?'Lượt gọi hôm nay: '+Object.entries(c).map(([m,n])=>`${m} ${n}`).join(' · '):'Hôm nay chưa gọi lượt nào.'}for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink'])$('#'+k).value=s[k];$('#wake').checked=s.wake;$('#autoAsk').checked=s.autoAsk!==false;$('#imgStrict').checked=s.imgStrict;
+function renderSet(){const s=S();{const u=LS.get('xt-usage',{});const c=u.date===today()?u.c||{}:{};$('#useMsg').textContent=Object.keys(c).length?'Lượt gọi hôm nay: '+Object.entries(c).map(([m,n])=>`${m} ${n}`).join(' · '):'Hôm nay chưa gọi lượt nào.'}for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink','gWrite2','gPlan','writeMode','orKey'])$('#'+k).value=s[k];$('#wake').checked=s.wake;$('#autoAsk').checked=s.autoAsk!==false;$('#planOn').checked=s.planOn!==false;$('#auditOn').checked=s.auditOn!==false;$('#imgStrict').checked=s.imgStrict;
   $('#nMsg').textContent='Notification'in window?({granted:'Đã bật',denied:'Bị chặn trong cài đặt trình duyệt',default:''}[Notification.permission]):'Trình duyệt không hỗ trợ'}
-$('#sSave').onclick=()=>{const s={};for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink'])s[k]=$('#'+k).value.trim();s.wake=$('#wake').checked;s.autoAsk=$('#autoAsk').checked;s.imgStrict=$('#imgStrict').checked;LS.set('xt-set',s);$('#sMsg').textContent='Đã lưu.';setTimeout(()=>$('#sMsg').textContent='',2000)};
+$('#sSave').onclick=()=>{const s={};for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink','gWrite2','gPlan','writeMode','orKey'])s[k]=$('#'+k).value.trim();s.wake=$('#wake').checked;s.autoAsk=$('#autoAsk').checked;s.planOn=$('#planOn').checked;s.auditOn=$('#auditOn').checked;s.imgStrict=$('#imgStrict').checked;LS.set('xt-set',s);$('#sMsg').textContent='Đã lưu.';setTimeout(()=>$('#sMsg').textContent='',2000)};
 $('#gLoad').onclick=async()=>{const k=$('#gKey').value.trim();if(!k){$('#sMsg').textContent='Nhập key trước.';return}
   try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key='+encodeURIComponent(k));const d=await r.json();if(!r.ok)throw new Error(d.error?.message||r.status);
     const ms=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''));
     $('#gList').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');const gen=ms.filter(m=>/^gemini-/.test(m)&&!/embed|tts|image|audio|live|vision/.test(m)).sort().reverse();
     const lite=gen.find(m=>/flash-lite/.test(m)&&!/preview|exp/.test(m))||gen.find(m=>/flash-lite/.test(m));if(!$('#gFast').value&&lite)$('#gFast').value=lite;
     if(!$('#gBack').value)$('#gBack').value=gen.filter(m=>/flash/.test(m)&&m!==$('#gModel').value&&m!==$('#gFast').value&&!/preview|exp/.test(m)).slice(0,2).join(', ');
-    $('#sMsg').textContent=ms.length+' model. Đã gợi ý model việc nhẹ và dự phòng, xem lại rồi bấm Lưu.'}catch(e){$('#sMsg').textContent='Lỗi: '+e.message}};
+    const full=gen.filter(m=>/flash/.test(m)&&!/lite|preview|exp/.test(m)&&m!==$('#gModel').value);if(full.length){$('#gWrite2').value=full.slice(0,3).join(', ');if(!$('#gPlan').value||!ms.includes($('#gPlan').value))$('#gPlan').value=full[0]}
+    $('#sMsg').textContent=ms.length+' model. Đã gợi ý model viết phụ, dàn ý, việc nhẹ và dự phòng, xem lại rồi bấm Lưu.'}catch(e){$('#sMsg').textContent='Lỗi: '+e.message}};
 $('#nOn').onclick=async()=>{if(!('Notification'in window))return;await Notification.requestPermission();renderSet()};
 $('#exp').onclick=async()=>{const ks=await idb.keys(),o={};for(const k of ks)o[k]=await idb.get(k);o['xt-chips']=chips;o['xt-mythemes']=LS.get('xt-mythemes',{});o['xt-theme']=LS.get('xt-theme',null);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='xuong-truyen-'+new Date().toLocaleDateString('sv')+'.json';a.click()};
@@ -1449,14 +1677,44 @@ const THEMES={
 };
 let myThemes=LS.get('xt-mythemes',{}),TH=LS.get('xt-theme',{name:'Mặc định',font:'Literata',size:18});
 const curVars=()=>({...THEMES['Giấy ấm'],...(THEMES[TH.name]||myThemes[TH.name]||{}),...(TH.custom||{})});
-function applyTheme(){const r=document.documentElement,v=THEMES[TH.name]===null&&!TH.custom?null:curVars();
+/* ---------- theme từ ảnh ---------- */
+const hex=(r,g,b)=>'#'+[r,g,b].map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join('');
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function hsl(h,s,l){s=Math.max(0,Math.min(1,s));l=Math.max(0,Math.min(1,l));const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return hex(f(0)*255,f(8)*255,f(4)*255)}
+const lum=hx=>{const c=[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function palette(img){const cv=document.createElement('canvas');cv.width=cv.height=48;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,48,48);const d=g.getImageData(0,0,48,48).data,px=[];
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>200)px.push([d[i],d[i+1],d[i+2]]);if(!px.length)throw new Error('Ảnh trống');
+  let ce=[0,1,2,3,4,5].map(k=>px[Math.floor(k*px.length/6)].slice());let as=[];
+  for(let it=0;it<10;it++){const sum=ce.map(()=>[0,0,0,0]);as=px.map(p=>{let bi=0,bd=1e9;ce.forEach((c,j)=>{const dd=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(dd<bd){bd=dd;bi=j}});const S=sum[bi];S[0]+=p[0];S[1]+=p[1];S[2]+=p[2];S[3]++;return bi});ce=sum.map((S,j)=>S[3]?[S[0]/S[3],S[1]/S[3],S[2]/S[3]]:ce[j])}
+  const cnt=ce.map((_,j)=>as.filter(x=>x===j).length);const cl=ce.map((c,j)=>({hsl:rgb2hsl(...c),n:cnt[j]})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  const avgL=cl.reduce((t,x)=>t+x.hsl[2]*x.n,0)/px.length,dark=avgL<.45,base=cl[0].hsl,h=base[0];
+  const accC=cl.slice().sort((a,b)=>b.hsl[1]*Math.sqrt(b.n)-a.hsl[1]*Math.sqrt(a.n))[0].hsl;let ah=accC[0],as2=Math.max(.45,Math.min(.85,accC[1]));
+  const bg=dark?hsl(h,Math.min(base[1],.3),.09):hsl(h,Math.min(base[1],.35),.94),card=dark?hsl(h,Math.min(base[1],.28),.13):hsl(h,Math.min(base[1],.3),.985);
+  const ink=dark?hsl(h,.15,.91):hsl(h,.25,.12),mut=dark?hsl(h,.1,.66):hsl(h,.1,.4),line=dark?hsl(h,.15,.22):hsl(h,.2,.85);
+  let al=dark?.62:.42,acc=hsl(ah,as2,al);for(let k=0;k<12&&contrast(acc,card)<4.5;k++){al+=dark?.03:-.03;acc=hsl(ah,as2,al)}
+  return{bg,card,ink,mut,line,acc,acc2:dark?hsl(ah,.4,.2):hsl(ah,.6,.9),nav:dark?hsl(h,.2,.05):hsl(h,.25,.12),navInk:dark?hsl(h,.15,.91):hsl(h,.25,.95)}}
+async function themeFrom(blob,label){const img=await createImageBitmap(blob);const v=palette(img);let n=label,i=2;while(myThemes[n]||THEMES[n])n=label+' '+i++;
+  myThemes[n]=v;LS.set('xt-mythemes',myThemes);TH={...TH,name:n,custom:null};LS.set('xt-theme',TH);
+  if($('#thBgOn').checked){const cv=document.createElement('canvas'),k=Math.min(1,1100/Math.max(img.width,img.height));cv.width=img.width*k;cv.height=img.height*k;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);await idb.set('bgimg',cv.toDataURL('image/jpeg',.72));TH.bg=true}else{TH.bg=false}
+  LS.set('xt-theme',TH);applyTheme();renderTheme();$('#thMsg').textContent='Đã tạo và áp dụng theme "'+n+'".'}
+async function applyBg(){if(TH.bg){const u=await idb.get('bgimg');if(u){document.body.style.setProperty('--bgimg',`url(${u})`);document.body.classList.add('bgimg');return}}document.body.classList.remove('bgimg')}
+$('#thBgOn').onchange=async e=>{if(!e.target.checked){TH.bg=false;LS.set('xt-theme',TH);applyBg()}else if(await idb.get('bgimg')){TH.bg=true;LS.set('xt-theme',TH);applyBg()}};
+$('#thImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await themeFrom(f,'Từ ảnh')}catch(err){$('#thMsg').textContent='Không đọc được ảnh: '+err.message}e.target.value=''};
+$('#thFind').onclick=async()=>{const q=$('#thQ').value.trim();if(!q)return;$('#thMsg').textContent='Đang tìm ảnh…';
+  try{let en=q;try{const{text}=await gemini({label:'Dịch từ khóa ảnh',json:true,temp:0,system:'Dịch cụm từ tìm ảnh sang tiếng Anh ngắn gọn. Trả JSON {"q":"..."}',contents:[{role:'user',parts:[{text:q}]}]});en=parseJSON(text).q||q}catch{}
+    const L=(await searchImgs(en)).slice(0,12);$('#thPics').innerHTML=L.map((x,i)=>`<button data-i="${i}" title="${esc(x.credit)}"><img src="${esc(x.thumb)}" alt="" loading="lazy"></button>`).join('');$('#thPics')._L=L;$('#thMsg').textContent=L.length?'Chạm vào một ảnh để lấy màu.':'Không thấy ảnh nào.'}
+  catch(err){$('#thMsg').textContent='Lỗi tìm ảnh: '+err.message}};
+$('#thPics').onclick=async e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=$('#thPics')._L[+b.dataset.i];$('#thMsg').textContent='Đang đọc màu…';
+  try{const r=await fetch(x.thumb);if(!r.ok)throw new Error(r.status);await themeFrom(await r.blob(),$('#thQ').value.trim().slice(0,24)||'Từ ảnh')}catch(err){$('#thMsg').textContent='Ảnh này không cho đọc màu, chọn ảnh khác hoặc dùng ảnh của bạn.'}};
+function applyTheme(){applyBg();const r=document.documentElement,v=THEMES[TH.name]===null&&!TH.custom?null:curVars();
   for(const[k]of TV)v?r.style.setProperty('--'+k,v[k]):r.style.removeProperty('--'+k);
-  if(v){const c=v.bg.replace('#',''),l=(parseInt(c.slice(0,2),16)*299+parseInt(c.slice(2,4),16)*587+parseInt(c.slice(4,6),16)*114)/1000;r.style.colorScheme=l<128?'dark':'light';$('meta[name=theme-color]').content=v.nav}else{r.style.colorScheme='';$('meta[name=theme-color]').content='#1d1b19'}
+  if(v){const c=v.bg.replace('#',''),l=(parseInt(c.slice(0,2),16)*299+parseInt(c.slice(2,4),16)*587+parseInt(c.slice(4,6),16)*114)/1000;r.style.colorScheme=l<128?'dark':'light';r.classList.toggle('dark',l<128);$('meta[name=theme-color]').content=v.nav}else{r.style.colorScheme='';$('meta[name=theme-color]').content='#1d1b19'}
   r.style.setProperty('--rf',`"${TH.font}"`);r.style.setProperty('--rs',(+TH.size||18)+'px')}
 function renderTheme(){const all={...THEMES,...myThemes};
   $('#thList').innerHTML=Object.keys(all).map(n=>`<button class="chip${n===TH.name&&!TH.custom?' on':''}" data-n="${esc(n)}">${esc(n)}</button>${myThemes[n]?`<button class="chip ghost" data-del="${esc(n)}" aria-label="Xóa theme ${esc(n)}">Xóa</button>`:''}`).join('');
   const v=curVars();$('#thEdit').innerHTML=TV.map(([k,t])=>`<label class="row" style="flex-wrap:nowrap"><input type="color" data-k="${k}" value="${v[k]}" style="width:48px;padding:2px;min-height:40px"> ${t}</label>`).join('');
-  $('#thFont').value=TH.font;$('#thSize').value=TH.size}
+  $('#thFont').value=TH.font;$('#thSize').value=TH.size;$('#thBgOn').checked=!!TH.bg}
 $('#thList').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const d=b.dataset.del;
   if(d){delete myThemes[d];LS.set('xt-mythemes',myThemes);if(TH.name===d)TH.name='Mặc định'}
   else{TH.name=b.dataset.n;delete TH.custom}LS.set('xt-theme',TH);applyTheme();renderTheme()};
