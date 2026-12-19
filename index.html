@@ -381,6 +381,7 @@ body.bgimg{background-image:linear-gradient(color-mix(in srgb,var(--bg) 82%,tran
       <label for="gKey">API key AI Studio</label><input id="gKey" type="password" autocomplete="off">
       <label for="gModel">Model viết chương</label><div class="row"><input id="gModel" list="gList" style="flex:1"><button id="gLoad">Tải danh sách model</button></div><datalist id="gList"></datalist>
       <p class="mut" id="useMsg" style="margin:6px 0 0"></p>
+      <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="allModels" style="width:auto"> Tự xếp các model miễn phí của key vào việc hợp nó: Flash để viết, Gemma 4 lập dàn ý và soát, Flash-Lite làm việc nhẹ (bấm Tải danh sách model một lần)</label>
       <label for="gWrite2">Model viết phụ: cùng viết khi model chính hết lượt (bản Flash thường, không dùng bản lite)</label><input id="gWrite2" list="gList" placeholder="gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash">
       <label for="writeMode">Cách chia lượt viết</label><select id="writeMode"><option value="prio">Ưu tiên model chính, hết lượt mới chuyển (giọng văn đều nhất)</option><option value="alt">Xen kẽ: mỗi mốc một model (đỡ hao model chính)</option></select>
       <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="planOn" style="width:auto"> Đọc kỹ yêu cầu và lập dàn ý trước khi viết (dùng model khác, không tốn lượt model chính)</label>
@@ -406,7 +407,8 @@ body.bgimg{background-image:linear-gradient(color-mix(in srgb,var(--bg) 82%,tran
       <label for="cPct">Sửa tối đa (% số đoạn)</label><input id="cPct" type="number" min="5" max="60"></details>
       <details class="fold"><summary>Ảnh trong truyện</summary>
       <p class="mut">Không dùng ảnh AI. App tìm ảnh chụp thật trên mạng, rồi Gemini xem từng ảnh để loại ảnh giống AI tạo, ảnh lộ rõ mặt người, ảnh có chữ hay logo.</p>
-      <label for="imgSrc">Nguồn ảnh</label><select id="imgSrc"><option value="openverse">Openverse (không cần key, ít lượt)</option><option value="pexels">Pexels (key miễn phí, ảnh đẹp hơn)</option></select>
+      <label for="imgSrc">Nguồn ảnh</label><select id="imgSrc"><option value="openverse">Openverse (không cần key, ít lượt)</option><option value="pexels">Pexels (key miễn phí, ảnh đẹp hơn)</option><option value="mix">Ảnh thật trước, không có thì AI tạo ảnh giống thật</option><option value="ai">Luôn để AI tạo ảnh giống thật (Pollinations, miễn phí)</option></select>
+      <p class="mut" style="font-size:12px;margin:4px 0 0">Ảnh AI tạo bằng Pollinations (miễn phí, không cần key, khoảng 1 ảnh mỗi 15 giây). Gemini kiểm từng ảnh: phải trông như ảnh chụp thật, không có người, không có chữ.</p>
       <label for="pexKey">API key Pexels</label><input id="pexKey" type="password" autocomplete="off">
       <label class="row" style="color:var(--ink);flex-wrap:nowrap"><input type="checkbox" id="imgStrict" style="width:auto"> Chỉ hiện ảnh đã kiểm được (bỏ ảnh mà Gemini không xem được)</label></details>
       <details class="fold"><summary>Chạy nền &amp; thông báo</summary>
@@ -444,11 +446,12 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=index
 const tx=async(m,f)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('kv',m);const q=f(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
 return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k)),keys:()=>tx('readonly',s=>s.getAllKeys())}})();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const DEF={gKey:'',gModel:'gemini-3.8-flash',gTemp:1,cKey:'',cModel:'claude-sonnet-5-5',cPct:30,wake:true,fixBy:'duo',gFix:'',gFast:'gemini-3.5-flash-lite',gBack:'gemini-3.1-flash-lite, gemini-3.5-flash',r2Prov:'',r2Key:'',r2Model:'',imgSrc:'openverse',pexKey:'',imgStrict:true,chapLen:6000,autoAsk:true,wThink:'medium',gWrite2:'gemini-3.6-flash, gemini-3.7-flash, gemini-3.5-flash',gPlan:'gemini-3.5-flash',planOn:true,auditOn:true,writeMode:'prio',orKey:''};
+const DEF={gKey:'',gModel:'gemini-3.8-flash',gTemp:1,cKey:'',cModel:'claude-sonnet-5-5',cPct:30,wake:true,fixBy:'duo',gFix:'',gFast:'gemini-3.5-flash-lite',gBack:'gemini-3.1-flash-lite, gemma-4-26b-a4b-it, gemma-4-31b-it',r2Prov:'',r2Key:'',r2Model:'',imgSrc:'openverse',pexKey:'',imgStrict:true,chapLen:6000,autoAsk:true,wThink:'medium',gWrite2:'gemini-3.6-flash, gemini-3.7-flash, gemini-3.5-flash',gPlan:'gemma-4-31b-it',planOn:true,auditOn:true,allModels:true,writeMode:'prio',orKey:''};
 const S=()=>({...DEF,...LS.get('xt-set',{})});
 /* chuyển cài đặt cũ sang cách chia việc mới: 3.7 và 3.8 ít lượt nên không làm dàn ý, soát, việc nhẹ */
 {const o=LS.get('xt-set',null);if(o&&!o._m2){if(!o.gPlan||o.gPlan==='gemini-3.7-flash')o.gPlan='gemini-3.5-flash';if(!o.gWrite2||/^gemini-3\.7-flash/.test(o.gWrite2))o.gWrite2='gemini-3.6-flash, gemini-3.7-flash, gemini-3.5-flash';
-  if(o.gBack&&/3\.(7|8)-flash/.test(o.gBack))o.gBack=String(o.gBack).split(',').map(x=>x.trim()).filter(x=>!/3\.(7|8)-flash/.test(x)).join(', ');o._m2=1;LS.set('xt-set',o)}}
+  if(o.gBack&&/3\.(7|8)-flash/.test(o.gBack))o.gBack=String(o.gBack).split(',').map(x=>x.trim()).filter(x=>!/3\.(7|8)-flash/.test(x)).join(', ');o._m2=1;LS.set('xt-set',o)}
+  if(o&&!o._m3){if(!o.gPlan||/^gemini-3\.[5-8]-flash$/.test(o.gPlan))o.gPlan='gemma-4-31b-it';o.gBack=[...String(o.gBack||'').split(',').map(x=>x.trim()).filter(x=>x&&(/lite|gemma/.test(x))),'gemma-4-26b-a4b-it','gemma-4-31b-it'].filter((x,i,a)=>a.indexOf(x)===i).join(', ');o._m3=1;LS.set('xt-set',o)}}
 
 /* ---------- quy tắc & thẻ thể loại ---------- */
 const BASE=`QUY TẮC VĂN PHONG (luôn áp dụng):
@@ -530,18 +533,33 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* chọn model theo việc, tự chuyển khi quá tải */
 /* hạn mức ngày của Gemini đặt lại lúc 0h giờ Thái Bình Dương (khoảng 15h giờ Việt Nam) */
 const COOL={};const coolMs=m=>Math.max(0,(COOL[m]||0)-Date.now());const cool=(m,ms)=>{COOL[m]=Date.now()+ms};
-const pday=()=>new Date(Date.now()-8*3600e3).toISOString().slice(0,10);const isOut=m=>LS.get('xt-out',{})[m]===pday();const markOut=m=>{const o=LS.get('xt-out',{});o[m]=pday();LS.set('xt-out',o)};
+const pday=()=>new Date(Date.now()-8*3600e3).toISOString().slice(0,10);const isOut=m=>LS.get('xt-out',{})[m]===pday()||(LS.get('xt-nofree',{})[m]||0)>Date.now();const markNoFree=m=>{const o=LS.get('xt-nofree',{});o[m]=Date.now()+7*864e5;LS.set('xt-nofree',o)};const markOut=m=>{const o=LS.get('xt-out',{});o[m]=pday();LS.set('xt-out',o)};
 const lst=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
-function writers(){const s=S();return[...new Set([s.gModel,...lst(s.gWrite2??DEF.gWrite2)])].filter(Boolean)}
-function modelChain(kind,force){const s=S(),fast=s.gFast||DEF.gFast,back=lst(s.gBack||DEF.gBack);let L;
-  if(kind==='write'){const w=writers();L=force?[force,...w.filter(m=>m!==force)]:w}
-  else if(kind==='plan')L=[force||s.gPlan||DEF.gPlan,...writers().slice(1),fast];
-  else L=[force||fast,...back.filter(m=>m!==s.gModel)];
-  L=[...new Set(L)].filter(Boolean);let ok=L.filter(m=>!isOut(m));ok=[...ok.filter(m=>!coolMs(m)),...ok.filter(m=>coolMs(m)).sort((a,b)=>coolMs(a)-coolMs(b))];
+const NOTTEXT=/omni|veo|imagen|image|banana|tts|audio|live|embed|transcrib|robot|computer|video|vision/i;
+function writers(){const s=S();return[...new Set([s.gModel,...lst(s.gWrite2??DEF.gWrite2)])].filter(m=>m&&!NOTTEXT.test(m))}
+/* dùng triệt để mọi model của key: tự xếp vào ba nhóm theo loại và đời model */
+const SKIPM=/aqa|learnlm|native|preview-tts|exp-image/i;
+const ver=m=>{const x=m.match(/(\d+(?:\.\d+)?)/);return x?parseFloat(x[1]):0};
+const prev=m=>/preview|exp/.test(m)?1:0;
+function pools(){const ms=LS.get('xt-models',[]).filter(m=>!NOTTEXT.test(m)&&!SKIPM.test(m)&&!/pro|preview|exp|ultra/i.test(m));
+  const lite=ms.filter(m=>/^gemini-.*lite/.test(m)&&ver(m)>=3).sort((a,b)=>prev(a)-prev(b)||ver(b)-ver(a));
+  const gem=ms.filter(m=>/^gemma-4/.test(m)).sort((a,b)=>ver(b)-ver(a)||(parseInt(b.match(/(\d+)b/)?.[1]||0)-parseInt(a.match(/(\d+)b/)?.[1]||0)));
+  const big=gem.filter(m=>(parseInt(m.match(/(\d+)b/)?.[1]||0))>=12&&!/e\d+b|nano/.test(m)),small=gem.filter(m=>!big.includes(m));
+  const fl=ms.filter(m=>/^gemini-[\d.]+-flash$/.test(m)&&ver(m)>=3).sort((a,b)=>ver(b)-ver(a)),hy=ms.filter(m=>/^gemini-4-hydrogen$/.test(m));
+  return{wr:[...fl,...hy],plan:[...big,...lite],light:[...lite,...big,...small]}}
+const usePool=()=>S().allModels!==false&&LS.get('xt-models',[]).length>0;
+function modelChain(kind,force,all){const s=S(),fast=s.gFast||DEF.gFast,back=lst(s.gBack||DEF.gBack),P0=usePool()?pools():{wr:[],plan:[],light:[]};let L;
+  const W=[...writers(),...P0.wr.filter(m=>!writers().includes(m))];
+  if(kind==='write')L=force?[force,...W.filter(m=>m!==force)]:W;
+  else if(kind==='plan')L=[force||s.gPlan||DEF.gPlan,...back.filter(m=>/gemma/.test(m)),...P0.plan,fast,...back.filter(m=>!/gemma/.test(m))].filter(m=>!W.includes(m));
+  else L=[force||fast,...back,...P0.light].filter(m=>!W.includes(m));
+  if(kind!=='write'&&!L.length)L=writers().slice(-1);
+  L=[...new Set(L)].filter(m=>m&&!NOTTEXT.test(m));if(all)return L;let ok=L.filter(m=>!isOut(m));ok=[...ok.filter(m=>!coolMs(m)),...ok.filter(m=>coolMs(m)).sort((a,b)=>coolMs(a)-coolMs(b))];
   if(kind==='write'&&!force&&L[0]!==ok[0]&&ok.length)toast(`${L[0]} đã hết lượt hôm nay (đặt lại khoảng 15h), đang viết bằng ${ok[0]}.`,{ms:5000});return ok.length?ok:L}
 const THINK=[{thinkingLevel:'low'},{thinkingBudget:512},null];
-function countUse(model){const u=LS.get('xt-usage',{});if(u.date!==today())Object.assign(u,{date:today(),c:{}});u.c=u.c||{};u.c[model]=(u.c[model]||0)+1;LS.set('xt-usage',u)}
+function countUse(model){const u=LS.get('xt-usage',{});if(u.date!==pday())Object.assign(u,{date:pday(),c:{}});u.c=u.c||{};u.c[model]=(u.c[model]||0)+1;LS.set('xt-usage',u)}
 const LANG=`NGÔN NGỮ (bắt buộc): chỉ dùng tiếng Việt cho mọi chữ bạn viết ra. Không chèn chữ Hán, kana, chữ Hàn, pinyin hay câu tiếng Anh vào lời văn và lời thoại; thuật ngữ nước ngoài thì dịch sang tiếng Việt hoặc dùng từ Hán Việt. Ngoại lệ: tên riêng đã có trong truyện, từ mượn đã quen dùng (ok, wifi, app…), và dòng [ẢNH: …] khi được yêu cầu.`;
+const isDaily=t=>{const rd=parseFloat(t.match(/"retryDelay":\s*"([\d.]+)s"/)?.[1]||'NaN');if(Number.isFinite(rd)&&rd<=300)return false;if(/PerMinute|per minute/i.test(t))return false;return /PerDay|per day/i.test(t)};
 async function gemini1({system,contents,onText,signal,json,temp,model,light,think,canSkip},job){
   const s=S();if(!s.gKey)throw new Error('Chưa có API key Gemini (vào Cài đặt).');
   const tk='xt-think:'+model;let ti=light?LS.get(tk,0):2,waited=false,noWT=false;
@@ -553,10 +571,10 @@ async function gemini1({system,contents,onText,signal,json,temp,model,light,thin
     catch(e){if(e.name==='AbortError')throw e;const er=new Error('Mất kết nối tới Gemini');er.retry=true;throw er}
     countUse(model);
     if(!r.ok){const t=await r.text();if(r.status===400&&/thinking/i.test(t)){if(THINK[ti]){ti++;LS.set(tk,ti);continue}if(!light&&!noWT&&body.generationConfig.thinkingConfig){noWT=true;continue}}
-      if(r.status===429&&!/PerDay|per day|daily/i.test(t)&&canSkip){const sec=Math.min(90,Math.ceil(parseFloat(t.match(/"retryDelay":\s*"([\d.]+)s"/)?.[1]||'40')));cool(model,sec*1000);const er=new Error(`${model} hết lượt trong phút`);er.retry=true;er.minute=true;throw er}
-      if(r.status===429&&!/PerDay|per day|daily/i.test(t)&&!waited){const sec=Math.min(60,Math.ceil(parseFloat(t.match(/"retryDelay":\s*"([\d.]+)s"/)?.[1]||'20')));waited=true;
+      if(r.status===429&&!isDaily(t)&&canSkip){const sec=Math.min(90,Math.ceil(parseFloat(t.match(/"retryDelay":\s*"([\d.]+)s"/)?.[1]||'40')));cool(model,sec*1000);const er=new Error(`${model} hết lượt trong phút`);er.retry=true;er.minute=true;throw er}
+      if(r.status===429&&!isDaily(t)&&!waited){const sec=Math.min(60,Math.ceil(parseFloat(t.match(/"retryDelay":\s*"([\d.]+)s"/)?.[1]||'20')));waited=true;
         for(let k=sec;k>0;k--){if(signal?.aborted)throw new DOMException('aborted','AbortError');jobSet(job,{note:`hết lượt trong phút, thử lại sau ${k} giây`});await sleep(1000)}jobSet(job,{note:''});continue}
-      const er=new Error(`Gemini ${model} ${r.status}: `+(t.match(/"message":\s*"([^"]+)/)?.[1]||t).slice(0,200));er.daily=/PerDay|per day|daily/i.test(t);er.retry=[404,429,500,502,503,504].includes(r.status)||/overload|high demand|UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(t);if(er.retry&&!er.daily)cool(model,r.status===404?6*3600e3:120000);throw er}
+      const er=new Error(`Gemini ${model} ${r.status}: `+(t.match(/"message":\s*"([^"]+)/)?.[1]||t).slice(0,200));er.daily=r.status===429&&isDaily(t);if(r.status===429&&/limit["']?\s*[:=]\s*0\b|"limit":\s*"?0"?[,}]/i.test(t)){markNoFree(model);er.retry=true;er.nofree=true;throw er}er.retry=[404,429,500,502,503,504].includes(r.status)||/overload|high demand|UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(t);if(er.retry&&!er.daily)cool(model,r.status===404?6*3600e3:120000);throw er}
     const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='',finish='';
     for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
       while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;
@@ -581,7 +599,7 @@ async function oaiGen({system,contents,onText,signal,json,temp,model},job){const
   if(!text){const er=new Error(model+' không trả chữ nào');er.retry=true;throw er}return{text,finish:'STOP',model}}
 async function gemini(o){const kind=o.kind||'light',chain=modelChain(kind,o.model),job=jobStart(o.label||'Gemini',chain[0]);
   try{for(let i=0;;i++){try{jobSet(job,{model:chain[i],note:''});return await(/^(or|groq):/.test(chain[i])?oaiGen({...o,model:chain[i]},job):gemini1({...o,model:chain[i],light:kind==='light',think:o.think||(kind==='plan'?'high':undefined),canSkip:i<chain.length-1},job))}
-    catch(e){if(e.daily)markOut(chain[i]);if(e.name==='AbortError'||!e.retry||i>=chain.length-1)throw e;const why=e.daily?'hết lượt hôm nay':e.minute?'hết lượt trong phút':'đang quá tải';jobSet(job,{note:`${short(chain[i])} ${why}, chuyển sang ${short(chain[i+1])}`,n:0});if(kind==='write'||e.daily)toast(`${short(chain[i])} ${why}, chuyển sang ${short(chain[i+1])}.`,{ms:4000});await sleep(300)}}}
+    catch(e){if(e.daily)markOut(chain[i]);if(e.name==='AbortError'||!e.retry||i>=chain.length-1)throw e;const why=e.nofree?'không có trong gói miễn phí':e.daily?'hết lượt hôm nay':e.minute?'hết lượt trong phút':'đang quá tải';jobSet(job,{note:`${short(chain[i])} ${why}, chuyển sang ${short(chain[i+1])}`,n:0});if(kind==='write'||e.daily)toast(`${short(chain[i])} ${why}, chuyển sang ${short(chain[i+1])}.`,{ms:4000});await sleep(300)}}}
   finally{jobEnd(job)}}
 async function claude({system,user,onText,signal,max=20000}){
   const s=S();if(!s.cKey)throw new Error('Chưa có API key Anthropic (vào Cài đặt).');
@@ -746,7 +764,25 @@ LOGIC: nguyên nhân đi trước kết quả; nhân vật chỉ biết điều 
 ĐỊNH DẠNG (dùng có chừng mực, đúng chỗ): *nghiêng* cho suy nghĩ nội tâm nguyên văn hoặc từ cần nhấn nhẹ; **đậm** rất hiếm, cho chữ in trên vật hoặc tiếng hét; giao diện hệ thống, bảng game, thông báo nhiệm vụ đặt trên dòng riêng trong ngoặc 【…】; tin nhắn, thư, ghi chú được trích nguyên văn thì mỗi dòng bắt đầu bằng "> ".`,
     P.xungho&&`BẢNG XƯNG HÔ (bắt buộc giữ đúng; chỉ đổi khi truyện có lý do rõ như cãi nhau, giận, thân hơn, và đổi xong phải nhất quán, không nhảy qua lại giữa tôi/cậu, tao/mày, anh/em):\n${P.xungho}`,
     styleCard()&&`THẺ VĂN PHONG (giữ đúng giọng này dù bạn là model nào):\n${styleCard()}`,
+    refRule(),`CHỦ ĐỘNG: không chỉ làm đúng yêu cầu. Thêm tình tiết nhỏ có lý, chi tiết cài cắm cho sau này, phản ứng bất ngờ nhưng đúng tính cách. Kết đoạn bằng một móc câu khiến người đọc muốn đọc tiếp (không kết bằng tóm tắt hay bài học).`,
     tropeRule(),P.style&&`ĐOẠN VĂN MẪU (bắt chước giọng văn, nhịp câu; không chép nội dung):\n${P.style}`,on.length&&'YÊU CẦU THÊM:\n- '+on.map(c=>c.p).join('\n- ')].filter(Boolean).join('\n\n')}
+/* kỹ thuật học từ tác phẩm Trung Quốc tiêu biểu từng thể loại: chỉ học cách viết, không chép tình tiết, tên, câu */
+const REF={
+ co_trang:`Lang Gia Bảng: mưu kế nhiều tầng, thông tin hé dần, thân phận giấu kín, thoại hai tầng nghĩa. Khánh Dư Niên: quyền mưu nặng nhưng giọng kể có hài khô. Trâm Trung Lục: phá án trong bối cảnh cổ, manh mối bày ra công bằng.`,
+ huyen_huyen:`Phàm Nhân Tu Tiên: nhân vật cẩn trọng, tài nguyên khan hiếm, mỗi bước tiến là một phép tính sinh tồn. Tru Tiên: ranh giới chính tà mờ, cảnh sắc thơ đi cùng bi kịch. Thiên Quan Tứ Phúc: hồi ức đan xen hiện tại, chi tiết cài từ sớm được trả về rất muộn, hài trong bi.`,
+ vo_hiep:`Kim Dung: võ công gắn với tính cách và lịch sử, giang hồ có kinh tế và lễ nghĩa. Cổ Long: thoại cực ngắn, một câu một dòng, cảnh chờ đợi trước trận đánh dài hơn trận đánh.`,
+ dien_van:`Minh Lan truyện: chuyện nhà là bàn cờ, quy củ hậu trạch, việc vặt sinh hoạt hé lộ tính người. Điền văn hay: tiền bạc, mùa vụ, giá cả tính cụ thể; mỗi chương một việc nhỏ làm xong.`,
+ doi_thuong:`Bên Nhau Trọn Đời: nhảy thời gian, hồi tưởng chen đúng lúc, tình cảm lộ qua hành động. Vụng Trộm Không Thể Giấu: chi tiết thường ngày, trêu chọc làm động lực. Thầm Yêu Quất Sinh Hoài Nam: nội tâm tinh, quan sát người khác bằng chi tiết nhỏ.`,
+ linh_di:`Đạo Mộ Bút Ký: kiến thức nghề làm nên độ tin, bí ẩn bóc từng lớp, nỗi sợ đến từ im lặng và cái thiếu. Quỷ Xuy Đăng: giọng kể dân gian, thuật ngữ nghề, chuyện ma đan với chuyện người.`,
+ vo_han:`Toàn Cầu Cao Khảo: phó bản như đề thi, hài và ấm xen lúc căng nhất, tình cảm lộ qua hành động bảo vệ. Vô Hạn Khủng Bố: đội hình nhiều vai, trí mưu quyết định hơn sức mạnh, hy sinh có trọng lượng. Tử Vong Vạn Hoa Đồng: mỗi phó bản là một câu đố có luật.`,
+ tinh_te:`Sư Sĩ Truyền Thuyết: cơ giáp tả bằng chi tiết kỹ thuật và cảm giác điều khiển, nhân vật tự học gian khổ, xuất thân đáy xã hội. Tinh tế hay: chính trị liên bang, hậu cần, khoảng cách không gian làm thành thời gian.`,
+ game:`Toàn Chức Cao Thủ: thao tác và chiến thuật tả rõ đến từng phím, đồng đội mỗi người một tật, thắng nhờ hiểu game chứ không nhờ may.`,
+ mat_the:`Mạt thế hay: sinh tồn xoay quanh nước, thuốc, đạn, chỗ ngủ; căn cứ có chính trị và sổ sách; lòng người đáng sợ ngang quái vật.`,
+ trinh_tham:`Phá Vân: điều tra nhiều tầng, đồng đội đấu trí, quá khứ của thám tử gắn với vụ án. Góc Khuất Bí Mật (Tử Kim Trần): người thường gây án, động cơ đời thường, nhiều góc nhìn, sự thật lộ dần qua từng nhân chứng.`,
+ dan_quoc:`Kim Phấn Thế Gia, Tiếu Tiếu Nhân Duyên (Trương Hận Thủy): đại gia tộc suy tàn, ân tình dính với tiền bạc, phố phường sống động. Kinh Hoa Yên Vân (Lâm Ngữ Đường): nhiều thế hệ, lịch sử đi xuyên qua bữa cơm gia đình.`,
+ tay_huyen:`Quỷ Bí Chi Chủ (Mực Thích Lặn Nước): con đường phi phàm có cái giá rõ, bí ẩn hé từng lớp, nhân vật ghi chép và suy luận, không khí thời kỳ hơi nước tả bằng đồ vật.`,
+ xuyen_nhanh:`Xuyên nhanh hay: mỗi thế giới nhỏ một luật và một giọng riêng, có mạch chính xuyên suốt các thế giới, cái giá của việc rời đi được nhắc lại.`};
+const refRule=()=>REF[P.genre]?`HỌC KỸ THUẬT TỪ TÁC PHẨM TIÊU BIỂU (chỉ học cách dựng, nhịp, cài cắm; tuyệt đối không chép tình tiết, tên riêng, câu chữ):\n${REF[P.genre]}`:'';
 const STYLE0={
  dan_quoc:`Ngôi ba bám sát một nhân vật, nội tâm lạnh mà sắc. Câu dài nhiều tầng, nhịp chậm, từ Hán Việt trang trọng xen so sánh cổ điển (như lụa, như mảnh sứ vỡ), nhưng một câu không chồng quá ba tính từ Hán Việt. Không gian dựng bằng đồ vật đúng thời: máy hát, thảm, kính màu, xe hơi, đèn pha, mùi trầm, mùi thuốc súng. Ngoại hình có vài dấu hiệu nhận diện cố định (nốt ruồi, kiểu mắt, nhẫn) và nhắc lại đúng lúc cao trào, không lặp mỗi đoạn. Tương phản giữa vẻ ngoài và bên trong. Xen hồi ức ngắn để giải thích vết thương cũ. Thoại trong ngoặc kép, ngắn, nhiều ẩn ý, xưng hô theo vị thế gia tộc. Kết cảnh bằng một hình ảnh mang tính biểu tượng.`,
  doi_thuong:`Câu ngắn, động từ mạnh, nhịp nhanh. Chi tiết nghèo khó cụ thể: giá tiền, đồ cũ sứt mẻ, mùi bếp, mùi cầu thang, tiếng động tượng thanh. Thoại bằng gạch đầu dòng (—), khẩu ngữ, cộc, có thể chửi thề nhẹ khi hợp nhân vật. Tình cảm thể hiện bằng hành động thể chất và việc vặt (nấu ăn, trả tiền, gõ trán) thay cho lời nói. Tin nhắn, lịch làm việc trích nguyên văn. Ngắt cảnh bằng ***. Xưng hô giữa hai người cố định trong suốt cảnh (đã tao–mày thì giữ tao–mày), chỉ đổi khi có lý do rõ.`,
@@ -765,15 +801,17 @@ $('#pXH').onchange=async e=>{P.xungho=e.target.value.trim();await saveP();toast(
 $('#pMem').onchange=async e=>{P.mem=e.target.value;await saveP();memEst();toast('Đã đổi bộ nhớ của thế giới này.')};
 function prevText(ch){const i=chapters.indexOf(ch);return chapters.slice(0,i).map(c=>`## ${c.title}\n${clean(c.text||'')}`).join('\n\n').slice(-memN())}
 const PLANSYS=`Bạn là biên tập viên kiêm người lập dàn ý cho tiểu thuyết tiếng Việt. Đọc THẬT KỸ yêu cầu của tác giả, đối chiếu thiết lập, hồ sơ, bảng xưng hô, tóm tắt và đoạn cuối truyện, rồi lập dàn ý chi tiết cho đoạn sắp viết. Không viết văn, chỉ lập kế hoạch.
-Trả JSON: {"phai_co":["mọi điều tác giả yêu cầu, tách từng ý cụ thể, giữ nguyên tên, số, thứ tự, giọng điệu tác giả muốn"],"nhip":[{"canh":"tên cảnh ngắn","khong_gian":"địa điểm, giờ, ánh sáng, âm thanh, mùi, nhiệt độ cụ thể","dien_bien":"ai làm gì, theo thứ tự, vì sao","noi_tam":"điều nhân vật nghĩ mà không nói ra","thoai":"điểm phải có trong thoại"}],"lien_mach":["sự thật từ phần trước phải giữ đúng"],"xung_ho":["A gọi B là …, tự xưng …"],"tranh":["điều dễ sai hoặc sáo cần tránh ở đoạn này"]}
+Phân tích thêm những gì yêu cầu ngầm đòi hỏi (không khí, cảm xúc, nhịp), và đọc THẺ VĂN PHONG để dàn ý hợp giọng đó. Phần tả phải cụ thể đến mức người viết chỉ việc chép vào: đồ vật, chất liệu, màu, âm thanh, mùi đúng thời đại và bối cảnh.
+Trả JSON: {"phai_co":["mọi điều tác giả yêu cầu, tách từng ý cụ thể, giữ nguyên tên, số, thứ tự, giọng điệu tác giả muốn"],"ngam_y":["điều yêu cầu không nói ra nhưng cần có: không khí, cảm xúc chủ đạo, nhịp nhanh chậm"],"nhip":[{"canh":"tên cảnh ngắn","khong_gian":"địa điểm, giờ, ánh sáng, âm thanh, mùi, nhiệt độ cụ thể","chi_tiet_ta":["3-6 chi tiết tả đắt giá, cụ thể, chưa dùng ở phần trước"],"dien_bien":"ai làm gì, theo thứ tự, vì sao","noi_tam":"điều nhân vật nghĩ mà không nói ra","thoai":"điểm phải có trong thoại"}],"lien_mach":["sự thật từ phần trước phải giữ đúng"],"xung_ho":["A gọi B là …, tự xưng …"],"tranh":["điều dễ sai hoặc sáo cần tránh ở đoạn này"],"chu_dong":["2-4 đề xuất bạn TỰ thêm mà tác giả chưa nói: tình tiết nhỏ, xung đột phụ, chi tiết cài cắm, phản ứng bất ngờ đúng tính cách"],"moc_ket":"móc câu cho cuối đoạn"}
+Đừng thụ động: học kỹ thuật dựng truyện của các tác phẩm Trung Quốc tiêu biểu cùng thể loại được nêu (chỉ học cách làm), để đề xuất nhịp và cài cắm hay hơn.
 Khoảng một nhịp cho mỗi 800-1200 từ cần viết. Logic chặt: nguyên nhân trước kết quả, nhân vật chỉ biết điều họ đã biết. Chỗ nào tác giả không nói, đề xuất hướng hợp lý và ít sáo nhất.`;
 async function makePlan(ch,ask,minW,cur){const g=G[P.genre];
-  const u=[`THỂ LOẠI: ${g.n}`,P.world&&`THIẾT LẬP:\n${P.world.slice(0,8000)}`,profs().length&&`HỒ SƠ:\n${allProfText().slice(0,12000)}`,P.xungho&&`BẢNG XƯNG HÔ:\n${P.xungho}`,P.plot&&`TÓM TẮT CỐT TRUYỆN:\n${P.plot.slice(-8000)}`,
+  const u=[`THỂ LOẠI: ${g.n}`,refRule(),styleCard()&&`THẺ VĂN PHONG:\n${styleCard()}`,P.world&&`THIẾT LẬP:\n${P.world.slice(0,8000)}`,profs().length&&`HỒ SƠ:\n${allProfText().slice(0,12000)}`,P.xungho&&`BẢNG XƯNG HÔ:\n${P.xungho}`,P.plot&&`TÓM TẮT CỐT TRUYỆN:\n${P.plot.slice(-8000)}`,
     cur&&`ĐOẠN CUỐI TRUYỆN:\n${cur.slice(-5000)}`,`YÊU CẦU CỦA TÁC GIẢ CHO ĐOẠN NÀY CỦA "${ch.title}":\n${ask||'(không có yêu cầu riêng, tự phát triển tiếp hợp lý)'}`,minW&&`ĐỘ DÀI CẦN VIẾT: khoảng ${minW} từ`].filter(Boolean).join('\n\n');
   const{text}=await gemini({kind:'plan',label:'Đọc yêu cầu, lập dàn ý',json:true,temp:.7,system:PLANSYS,contents:[{role:'user',parts:[{text:u}]}]});const j=parseJSON(text);
-  const L=[];if(j.phai_co?.length)L.push('PHẢI CÓ:\n- '+j.phai_co.join('\n- '));
-  if(j.nhip?.length)L.push('NHỊP:\n'+j.nhip.map((x,i)=>`${i+1}. ${x.canh||''}\n   Không gian: ${x.khong_gian||''}\n   Diễn biến: ${x.dien_bien||''}${x.noi_tam?'\n   Nội tâm: '+x.noi_tam:''}${x.thoai?'\n   Thoại: '+x.thoai:''}`).join('\n'));
-  if(j.lien_mach?.length)L.push('LIỀN MẠCH:\n- '+j.lien_mach.join('\n- '));if(j.xung_ho?.length)L.push('XƯNG HÔ:\n- '+j.xung_ho.join('\n- '));if(j.tranh?.length)L.push('TRÁNH:\n- '+j.tranh.join('\n- '));
+  const L=[];if(j.phai_co?.length)L.push('PHẢI CÓ:\n- '+j.phai_co.join('\n- '));if(j.ngam_y?.length)L.push('NGẦM Ý CẦN TOÁT RA:\n- '+j.ngam_y.join('\n- '));
+  if(j.nhip?.length)L.push('NHỊP:\n'+j.nhip.map((x,i)=>`${i+1}. ${x.canh||''}\n   Không gian: ${x.khong_gian||''}${x.chi_tiet_ta?.length?'\n   Chi tiết tả: '+x.chi_tiet_ta.join('; '):''}\n   Diễn biến: ${x.dien_bien||''}${x.noi_tam?'\n   Nội tâm: '+x.noi_tam:''}${x.thoai?'\n   Thoại: '+x.thoai:''}`).join('\n'));
+  if(j.lien_mach?.length)L.push('LIỀN MẠCH:\n- '+j.lien_mach.join('\n- '));if(j.xung_ho?.length)L.push('XƯNG HÔ:\n- '+j.xung_ho.join('\n- '));if(j.tranh?.length)L.push('TRÁNH:\n- '+j.tranh.join('\n- '));if(j.chu_dong?.length)L.push('CHỦ ĐỘNG THÊM:\n- '+j.chu_dong.join('\n- '));if(j.moc_ket)L.push('MÓC KẾT: '+j.moc_ket);
   return L.join('\n\n')}
 const STOPW=new Set('và của là có không những các một đã đang sẽ cho ở thì mà này đó với như trong ra vào lên xuống lại cũng rồi nữa thôi chỉ được bị khi nào gì ai ta nó em anh chị tôi tao mày cậu hắn người cái con hơn rất quá vẫn còn từ đến theo trên dưới sau trước nhưng nên vì để mình chúng họ đi bên nơi lúc'.split(' '));
 const DUPW=new Set('trong của là và những các một đã đang sẽ cho ở thì mà với như được bị này'.split(' '));
@@ -1065,10 +1103,10 @@ $('#uGo').onclick=async()=>{const ch=chapters.find(c=>c.id===$('#uCh').value);if
 $('#bGo').onclick=async()=>{const t=$('#bIn').value.trim();if(!t)return;$('#bGo').disabled=true;await autoUpdate(t,'mô tả bạn gõ',{force:true});$('#bGo').disabled=false;if(P.autoUpd!=='ask')$('#bIn').value=''};
 
 /* ---------- ảnh thật từ mạng + bộ lọc ---------- */
-const IMGRULE=`Khi gửi hoặc đăng ảnh, thêm một dòng [ẢNH: từ khóa tiếng Anh 3-6 từ] mô tả ảnh thật để tìm trên mạng. Ảnh tuyệt đối không lộ mặt người: chỉ bóng người ngược sáng (silhouette), nhìn từ sau lưng, một phần tóc, bàn tay, đôi chân, đồ vật, đồ ăn, góc phòng, đường phố, phong cảnh, bầu trời. Hợp thời đại và bối cảnh (cổ trang, cổ đại thì dùng tranh thủy mặc, kiến trúc cổ, thiên nhiên).`;
+const IMGRULE=`Khi gửi hoặc đăng ảnh, thêm một dòng [ẢNH: mô tả tiếng Anh 4-10 từ] tả cảnh trong ảnh (đồ vật, nơi chốn, ánh sáng), dùng để tìm hoặc tạo ảnh giống ảnh chụp thật. Ảnh tuyệt đối không lộ mặt người: chỉ bóng người ngược sáng (silhouette), nhìn từ sau lưng, một phần tóc, bàn tay, đôi chân, đồ vật, đồ ăn, góc phòng, đường phố, phong cảnh, bầu trời. Hợp thời đại và bối cảnh (cổ trang, cổ đại thì dùng tranh thủy mặc, kiến trúc cổ, thiên nhiên).`;
 const AIWORDS=/\b(ai[- ]?generated|ai[- ]?art|midjourney|stable ?diffusion|dall[- ]?e|generative|neural|3d ?render|rendering|cgi|digital art|illustration)\b/i;
 const imgCache={};
-async function searchImgs(q){const s=S();
+async function searchImgs(q){const s={...S()};if(s.imgSrc==='ai'||s.imgSrc==='mix')s.imgSrc=s.pexKey?'pexels':'openverse';
   if(s.imgSrc==='pexels'&&s.pexKey){const r=await fetch('https://api.pexels.com/v1/search?per_page=20&query='+encodeURIComponent(q),{headers:{Authorization:s.pexKey}});if(!r.ok)throw new Error('Pexels '+r.status);
     return((await r.json()).photos||[]).map(p=>({src:p.src.large,thumb:p.src.medium,credit:p.photographer+' · Pexels',link:p.url,text:p.alt||''}))}
   const r=await fetch('https://api.openverse.org/v1/images/?mature=false&page_size=20&q='+encodeURIComponent(q));if(!r.ok)throw new Error('Openverse '+r.status+(r.status===429?' (hết lượt, thử lại sau hoặc dùng Pexels)':''));
@@ -1078,7 +1116,18 @@ async function checkImg(c,q){try{const r=await fetch(c.thumb);if(!r.ok)return nu
   const{text}=await gemini({label:'Kiểm ảnh',json:true,temp:0,system:'Bạn kiểm duyệt ảnh cho truyện. Trả lời trung thực, khắt khe.',contents:[{role:'user',parts:[{inlineData:{mimeType:b.type||'image/jpeg',data:await toB64(b)}},
     {text:`Ảnh dự định dùng cho: "${q}". Trả JSON {"ai":true nếu ảnh trông do AI tạo, render 3D hoặc tranh vẽ kỹ thuật số giả ảnh chụp,"mat_ro":true nếu thấy rõ khuôn mặt người có thể nhận ra,"chu":true nếu có chữ, logo, watermark lớn,"hop":điểm 0-10 mức hợp với mô tả}`}]}]});
   const j=parseJSON(text);return !j.ai&&!j.mat_ro&&!j.chu&&(+j.hop||0)>=5}catch{return null}}
-async function findImage(q,skip=[]){const key=q.toLowerCase();let list=imgCache[key];if(!list)list=imgCache[key]=(await searchImgs(q)).filter(c=>!AIWORDS.test(c.text));
+/* ---------- ảnh AI giống thật, không có người ---------- */
+let genAt=0;
+const genURL=(q,seed)=>`https://image.pollinations.ai/prompt/${encodeURIComponent(q+', realistic candid photograph, shot on 35mm film, natural light, true-to-life colors, fine detail, empty scene, no people, no humans, no person, no face, no hands, no text, no watermark')}?width=768&height=768&model=flux&nologo=true&seed=${seed}`;
+async function checkGen(blob,q){try{const{text}=await gemini({label:'Kiểm ảnh AI',json:true,temp:0,system:'Bạn kiểm duyệt ảnh cho truyện. Trả lời trung thực, khắt khe.',contents:[{role:'user',parts:[{inlineData:{mimeType:blob.type||'image/jpeg',data:await toB64(blob)}},
+    {text:`Ảnh dự định dùng cho: "${q}". Trả JSON {"nguoi":true nếu có người, bóng người, mặt, tay chân người hay tượng hình người,"chu":true nếu có chữ, logo, watermark,"that":điểm 0-10 mức trông như ảnh chụp thật (không giống tranh vẽ, render, nhựa bóng, chi tiết méo),"hop":điểm 0-10 mức hợp với mô tả}`}]}]});
+  const j=parseJSON(text);return !j.nguoi&&!j.chu&&(+j.that||0)>=7&&(+j.hop||0)>=5}catch{return null}}
+async function genImage(q,tries=2){for(let k=0;k<tries;k++){const wait=genAt+16000-Date.now();if(wait>0)await sleep(wait);genAt=Date.now();
+    const seed=Math.floor(Math.random()*1e9),url=genURL(q,seed);let b;try{const r=await fetch(url);if(!r.ok)continue;b=await r.blob();if(!/^image\//.test(b.type))continue}catch{continue}
+    const ok=await checkGen(b,q);if(ok===false)continue;lastUnchecked=ok===null;return{src:url,thumb:url,link:'https://pollinations.ai',credit:'Ảnh AI tạo (Pollinations)',ai:true}}
+  return null}
+async function findImage(q,skip=[]){const src=S().imgSrc;if(src==='ai')return genImage(q);if(src==='mix'){const r=await findImage0(q,skip);return r||genImage(q)}return findImage0(q,skip)}
+async function findImage0(q,skip=[]){const key=q.toLowerCase();let list=imgCache[key];if(!list)list=imgCache[key]=(await searchImgs(q)).filter(c=>!AIWORDS.test(c.text));
   const cand=list.filter(c=>!skip.includes(c.src)).sort(()=>Math.random()-.5).slice(0,2);let loose=null,nul=0;
   for(const c of cand){const ok=await checkImg(c,q);if(ok===true){lastUnchecked=false;return c}if(ok===null){nul++;if(!loose)loose=c}}
   lastUnchecked=cand.length>0&&nul===cand.length;return S().imgStrict?null:loose}
@@ -1652,25 +1701,35 @@ function renderMem(){$('#mem').innerHTML=(chat?.mem||[]).map((m,i)=>[m,i]).rever
 $('#mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;chat.mem.splice(b.dataset.i,1);saveChat();renderMem()};
 
 /* ---------- cài đặt ---------- */
-function renderUse(){const u=LS.get('xt-usage',{}),c=u.date===today()?u.c||{}:{},s=S();
-  const rows=[['Viết chương',modelChain('write')],['Dàn ý, soát',modelChain('plan')],['Việc nhẹ (chat, hồ sơ…)',modelChain('light')]];
-  const st=m=>isOut(m)?'<span style="color:var(--acc)">hết lượt hôm nay, mở lại khoảng 15h</span>':coolMs(m)?`đang nghỉ ${Math.ceil(coolMs(m)/1000)} giây`:'sẵn sàng';
-  $('#useMsg').innerHTML='<b>Chia việc và tình trạng hôm nay</b>'+rows.map(([t,L])=>`<div style="margin-top:6px"><span style="color:var(--ink)">${t}:</span> ${L.map((m,i)=>`${i?'→ ':''}${esc(short(m))} <span style="font-size:12px">(${c[m]||0} lượt, ${st(m)})</span>`).join(' ')}</div>`).join('')}
-function renderSet(){const s=S();renderUse();for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink','gWrite2','gPlan','writeMode','orKey'])$('#'+k).value=s[k];$('#wake').checked=s.wake;$('#autoAsk').checked=s.autoAsk!==false;$('#planOn').checked=s.planOn!==false;$('#auditOn').checked=s.auditOn!==false;$('#imgStrict').checked=s.imgStrict;
+const QUOTA=m=>/gemma-4/.test(m)?1500:/flash-lite/.test(m)?500:/flash|hydrogen/.test(m)?20:null;
+function renderUse(){const u=LS.get('xt-usage',{}),c=u.date===pday()?u.c||{}:{},s=S();
+  const rows=[['Viết chương',modelChain('write',0,1)],['Dàn ý, soát',modelChain('plan',0,1)],['Việc nhẹ (chat, hồ sơ…)',modelChain('light',0,1)]];
+  const pl=pools(),tot=LS.get('xt-models',[]).length;
+  const sum=tot?`<div style="font-size:12px;margin-top:4px">Key có ${tot} model. ${usePool()?`Chỉ dùng model miễn phí: ${pl.wr.length} bản Flash viết (Hydrogen để cuối), ${pl.plan.length} model dàn ý và soát (Gemma 4, Flash-Lite), ${pl.light.length} model việc nhẹ. Bỏ qua bản Pro, preview, đời cũ và các model ảnh, video, giọng nói, nhúng.`:'Đang chỉ dùng các model ghi trong ô.'}</div>`:'';
+  const st=m=>(LS.get('xt-nofree',{})[m]||0)>Date.now()?'không có trong gói miễn phí':isOut(m)?'<span style="color:var(--acc)">hết lượt hôm nay, mở lại khoảng 15h</span>':coolMs(m)?`đang nghỉ ${Math.ceil(coolMs(m)/1000)} giây`:'sẵn sàng';
+  $('#useMsg').innerHTML='<b>Chia việc và tình trạng hôm nay</b> <button class="ghost sm" id="useReset">Thử lại các model bị đánh dấu</button><div style="font-size:12px">Lượt theo ngày của Google đặt lại lúc 0h giờ Thái Bình Dương, tức khoảng 15h giờ Việt Nam (mùa hè khoảng 14h). Số lượt ở đây đếm từ mốc đó. Hạn mức sau dấu / là số người dùng gói miễn phí đo được (Google không còn công bố): Flash khoảng 20 lượt một ngày, Flash-Lite khoảng 500, Gemma 4 khoảng 1.500.</div>'+sum+rows.map(([t,L])=>`<div style="margin-top:6px"><span style="color:var(--ink)">${t}:</span> ${L.slice(0,10).map((m,i)=>`${i?'→ ':''}${esc(short(m))} <span style="font-size:12px">(${c[m]||0}${QUOTA(m)?'/'+QUOTA(m):''} lượt, ${st(m)})</span>`).join(' ')}${L.length>10?` <span style="font-size:12px">và ${L.length-10} model nữa</span>`:''}</div>`).join('')}
+document.addEventListener('click',e=>{if(e.target.id==='useReset'){LS.set('xt-out',{});LS.set('xt-nofree',{});for(const k in COOL)delete COOL[k];renderUse();toast('Đã bỏ đánh dấu. Lần gọi tới app sẽ thử lại từ model đầu tiên.')}});
+async function refreshModels(){const s=S();if(!s.gKey||Date.now()-LS.get('xt-models-at',0)<3*864e5)return;
+  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key='+encodeURIComponent(s.gKey));const d=await r.json();if(!r.ok)return;
+    LS.set('xt-models',(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')));LS.set('xt-models-at',Date.now())}catch{}}
+setTimeout(refreshModels,3000);
+function renderSet(){const s=S();renderUse();for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink','gWrite2','gPlan','writeMode','orKey'])$('#'+k).value=s[k];$('#wake').checked=s.wake;$('#autoAsk').checked=s.autoAsk!==false;$('#planOn').checked=s.planOn!==false;$('#allModels').checked=s.allModels!==false;$('#auditOn').checked=s.auditOn!==false;$('#imgStrict').checked=s.imgStrict;
   $('#nMsg').textContent='Notification'in window?({granted:'Đã bật',denied:'Bị chặn trong cài đặt trình duyệt',default:''}[Notification.permission]):'Trình duyệt không hỗ trợ'}
-$('#sSave').onclick=()=>{const s={};for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink','gWrite2','gPlan','writeMode','orKey'])s[k]=$('#'+k).value.trim();s.wake=$('#wake').checked;s.autoAsk=$('#autoAsk').checked;s.planOn=$('#planOn').checked;s.auditOn=$('#auditOn').checked;s.imgStrict=$('#imgStrict').checked;LS.set('xt-set',s);$('#sMsg').textContent='Đã lưu.';setTimeout(()=>$('#sMsg').textContent='',2000)};
+$('#sSave').onclick=()=>{const s={};for(const k of['gKey','gModel','gFast','gBack','gTemp','cKey','cModel','cPct','fixBy','gFix','imgSrc','pexKey','r2Prov','r2Key','r2Model','chapLen','wThink','gWrite2','gPlan','writeMode','orKey'])s[k]=$('#'+k).value.trim();s.wake=$('#wake').checked;s.autoAsk=$('#autoAsk').checked;s.planOn=$('#planOn').checked;s.allModels=$('#allModels').checked;s.auditOn=$('#auditOn').checked;s.imgStrict=$('#imgStrict').checked;LS.set('xt-set',s);$('#sMsg').textContent='Đã lưu.';setTimeout(()=>$('#sMsg').textContent='',2000)};
 $('#gLoad').onclick=async()=>{const k=$('#gKey').value.trim();if(!k){$('#sMsg').textContent='Nhập key trước.';return}
   try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key='+encodeURIComponent(k));const d=await r.json();if(!r.ok)throw new Error(d.error?.message||r.status);
-    const ms=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''));
-    $('#gList').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');const gen=ms.filter(m=>/^gemini-/.test(m)&&!/embed|tts|image|audio|live|vision/.test(m)).sort().reverse();
+    const ms=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''));LS.set('xt-models',ms);LS.set('xt-models-at',Date.now());
+    $('#gList').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');const gen=ms.filter(m=>/^gemini-/.test(m)&&!NOTTEXT.test(m)).sort().reverse();
     const stable=m=>!/preview|exp/.test(m),lites=gen.filter(m=>/flash-lite/.test(m)&&stable(m)),gem=ms.filter(m=>/^gemma-/.test(m)&&!/embed|nano|e2b|e4b|1b/.test(m)).sort().reverse();
     const full=gen.filter(m=>/flash/.test(m)&&!/lite/.test(m)&&stable(m)&&m!==$('#gModel').value);
     const rank=m=>m.includes('3.6')?0:m.includes('3.7')?1:2;const co=full.slice().sort((a,b)=>rank(a)-rank(b)||b.localeCompare(a));
-    if(co.length)$('#gWrite2').value=co.slice(0,3).join(', ');
-    const plan=full.find(m=>m.includes('3.5'))||co[co.length-1];if(plan)$('#gPlan').value=plan;
-    if(lites[0])$('#gFast').value=lites[0];
-    $('#gBack').value=[...lites.slice(1),...gem.slice(0,2),...full.filter(m=>m===plan)].join(', ');
-    $('#sMsg').textContent=ms.length+' model. Đã chia lại việc: viết bằng '+short($('#gModel').value)+' rồi tới '+co.slice(0,3).map(short).join(', ')+'; dàn ý và soát bằng '+short(plan||'')+'; việc nhẹ bằng '+[$('#gFast').value,...$('#gBack').value.split(',')].map(x=>short(x.trim())).filter(Boolean).join(', ')+'. Xem lại rồi bấm Lưu.'}catch(e){$('#sMsg').textContent='Lỗi: '+e.message}};
+    const P0=pools(),co2=P0.wr.filter(m=>m!==$('#gModel').value);if(co2.length)$('#gWrite2').value=co2.join(', ');
+    let plan=full.find(m=>m.includes('3.5'))||co[co.length-1];
+    if(P0.light[0])$('#gFast').value=P0.light[0];
+    const g4=ms.filter(m=>/^gemma-4/.test(m)&&!/e2b|e4b|nano/.test(m)).sort((a,b)=>(/31b/.test(b)?1:0)-(/31b/.test(a)?1:0)),gall=[...g4,...gem.filter(m=>!g4.includes(m))];
+    const P1=pools();if(P1.plan[0])$('#gPlan').value=P1.plan[0];const hyd=ms.filter(m=>/^gemini-4-hydrogen/.test(m)&&stable(m));
+    $('#gBack').value=P0.light.slice(1,4).join(', ');
+    $('#sMsg').textContent=ms.length+' model. Đã chia lại việc: viết bằng '+short($('#gModel').value)+' rồi tới '+co2.map(short).join(', ')+'; dàn ý và soát bằng '+short($('#gPlan').value)+'; việc nhẹ bằng '+[$('#gFast').value,...$('#gBack').value.split(',')].map(x=>short(x.trim())).filter(Boolean).join(', ')+'. Xem lại rồi bấm Lưu.'}catch(e){$('#sMsg').textContent='Lỗi: '+e.message}};
 $('#nOn').onclick=async()=>{if(!('Notification'in window))return;await Notification.requestPermission();renderSet()};
 $('#exp').onclick=async()=>{const ks=await idb.keys(),o={};for(const k of ks)o[k]=await idb.get(k);o['xt-chips']=chips;o['xt-mythemes']=LS.get('xt-mythemes',{});o['xt-theme']=LS.get('xt-theme',null);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='xuong-truyen-'+new Date().toLocaleDateString('sv')+'.json';a.click()};
