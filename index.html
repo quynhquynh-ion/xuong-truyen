@@ -1315,7 +1315,8 @@ function gainClose(){const d=today();chat.gain=chat.gain?.date===d?chat.gain:{da
   checkUnlock(before,chat.close);$('#close').value=chat.close}
 
 /* ---------- nhân vật ---------- */
-const charList=()=>[...byRole('np'),...byRole('phu')].map(p=>({id:p.id,name:p.name,role:p.role,pair:p.pair,desc:profText(p).slice(p.name.length+2)}));
+/* Companion chỉ dành cho nhân vật chính (đối phương); nhân vật phụ chỉ sống trong truyện */
+const charList=()=>byRole('np').map(p=>({id:p.id,name:p.name,role:p.role,pair:p.pair,desc:profText(p).slice(p.name.length+2)}));
 const meProf=()=>{const L=byRole('me');return L.find(x=>x.id===P.curMe)||null};
 const meId=()=>meProf()?.id||'_';const meName=()=>meProf()?.name||'Bạn';
 const ck=(kind,c)=>`${kind}:${P.id}:${c.id}:${meId()}`;
@@ -1345,8 +1346,8 @@ const hue=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
 function avHTML(p){const a=AVC[p.id];if(a?.src)return `<img class="av" src="${esc(a.src)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${esc((p.name||'?')[0])}'}))">`;
   const h=hue(p.id);return `<span class="av" style="background:linear-gradient(135deg,hsl(${h} 55% 52%),hsl(${(h+50)%360} 60% 38%))">${a?.anon?'':esc((dispName(p)||'?').trim()[0]||'?')}</span>`}
 const dispName=p=>p?.soc?.nick||p?.name||'';
-const linked=c=>!!meProf()&&(c.role==='phu'||c.pair===meId());
-function renderRow(){const me=meProf(),cs=charList(),mine=cs.filter(c=>c.role==='phu'||c.pair===meId()||!c.pair),rest=cs.filter(c=>!mine.includes(c));
+const linked=c=>!!meProf()&&c.role==='np'&&c.pair===meId();
+function renderRow(){const me=meProf(),cs=charList(),mine=cs.filter(c=>c.pair===meId()||!c.pair),rest=cs.filter(c=>!mine.includes(c));
   const unread=new Set((NOTIFS||[]).filter(n=>!n.read&&n.pid===P.id&&n.cid).map(n=>n.cid));
   const item=(c,cls)=>{const p=profById(c.id)||c;return `<button class="sti${C&&C.id===c.id?' on':''}${unread.has(c.id)?' ring':''}${cls}" data-sc="${esc(c.id)}" title="${esc(p.name)}">${p.soc?.status?`<span class="snote">${esc(p.soc.status)}</span>`:''}<span class="sav">${avHTML(p)}</span><span class="snm">${esc(dispName(p))}</span></button>`};
   $('#sRow').innerHTML=(me?`<button class="sti" data-sme="${esc(me.id)}" title="Trang của bạn">${me.soc?.status?`<span class="snote">${esc(me.soc.status)}</span>`:''}<span class="sav">${avHTML(me)}</span><span class="snm">Bạn</span></button>`:'')+mine.map(c=>item(c,'')).join('')+rest.map(c=>item(c,' other')).join('')}
@@ -1422,7 +1423,7 @@ function renderChars(){const cs=charList(),mes=byRole('me');if(P.curMe&&!mes.fin
   $('#cSel').innerHTML=cs.map(c=>`<option value="${esc(c.id)}"${want&&c.id===want.id?' selected':''}>${esc(c.name)}${c.role==='phu'?' (phụ)':''}</option>`).join('');
   const ok=cs.length&&mes.length;$('#cEmpty').hidden=!!ok;$('#cBody').hidden=!ok;$('.pairbar').hidden=!mes.length;$('#pairNote').hidden=!ok;
   $('#cEmptyT').textContent=!mes.length?'Bạn chưa có persona.':'Chưa có ai để trò chuyện.';
-  $('#cEmptyP').textContent=!mes.length?'Companion chỉ chạy khi có persona của bạn (nhân vật bạn đóng) được ghép cặp với đối phương. Chưa có persona thì nhân vật không nhắn tin, không đăng bài, không bù tin. Vào Hồ sơ tạo persona, hoặc gõ mô tả có nhắc "tôi đóng …" ở ô Yêu cầu bên Viết.':'Vào Hồ sơ tạo một đối phương và ghép cặp với persona của bạn, hoặc gõ mô tả vào ô Yêu cầu bên Viết, app sẽ tự tạo.';
+  $('#cEmptyP').textContent=!mes.length?'Companion chỉ chạy khi có persona của bạn (nhân vật bạn đóng) được ghép cặp với đối phương. Chưa có persona thì nhân vật không nhắn tin, không đăng bài, không bù tin. Vào Hồ sơ tạo persona, hoặc gõ mô tả có nhắc "tôi đóng …" ở ô Yêu cầu bên Viết.':'Companion chỉ hiện nhân vật chính (đối phương). Vào Hồ sơ tạo một đối phương và ghép cặp với persona của bạn, hoặc gõ mô tả vào ô Yêu cầu bên Viết, app sẽ tự tạo.';
   loadAvs().then(renderRow);if(!ok){C=null;chat=null;renderRow();return}
   {const w=cs.find(c=>C&&c.id===C.id)||cs.find(c=>c.id===P.lastC)||cs[0];if(w&&w.role==='np'&&!w.pair){const pp=profById(w.id);pp.pair=meId();w.pair=pp.pair;saveP();toast(`Đã ghép ${w.name} với persona ${meName()}.`,{undo:async()=>{delete pp.pair;await saveP();renderChars()}})}}
   $('[data-t=phone]').hidden=P.era!=='modern';$('[data-t=room]').hidden=P.genre!=='game';
